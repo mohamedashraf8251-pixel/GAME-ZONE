@@ -37,6 +37,185 @@ canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:12px auto;backg
 [dir=rtl] body{font-family:Cairo,Inter,sans-serif}[dir=rtl] .score-row .score-value{text-align:left}
 
 .stage.embed-shell{max-width:none;margin:0;padding:0;background:none;border:0;box-shadow:none}.embed-shell{width:100%;text-align:right;background:linear-gradient(145deg,#15192d,#101322);border:1px solid #ffffff18;border-radius:16px;padding:14px;box-shadow:0 18px 50px #0003}.embed-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 4px 13px}.embed-head>div{display:grid;gap:2px}.embed-head b{font-size:17px}.embed-head small,.embed-foot{font-size:11px;color:var(--muted)}.embed-head .btn{margin:0;white-space:nowrap}.embed-frame{display:block;width:100%;height:min(72vh,680px);min-height:520px;border:0;border-radius:12px;background:#080b15}.embed-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 4px 2px}.embed-foot a{color:#b5a4ff;font-weight:700}
+
+/* Imported game controls and boards. Existing GAME ZONE layout styles are preserved. */
+
+.btn{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;border-radius:14px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 10px 28px -10px var(--pink);transition:transform .15s,box-shadow .15s}
+
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px var(--pink)}
+
+.btn.big{font-size:19px;padding:14px 32px;margin:0}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin-bottom:6px}
+
+.bar span{background:var(--cell);border-radius:12px;padding:5px 14px}
+
+.bar b{color:var(--ink);font-size:19px}
+
+.msg{min-height:30px;font-weight:800;font-size:18px;margin:8px 0}
+
+.sub{color:var(--mut);font-size:14px;margin:8px 0}
+
+.seg{display:inline-flex;background:var(--cell);border-radius:14px;padding:4px;gap:4px}
+
+.seg button{background:none;border:0;color:var(--mut);font:inherit;font-weight:700;padding:6px 16px;border-radius:10px;cursor:pointer}
+
+.seg .on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
+
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;width:min(100%,340px);margin:14px auto}
+
+.xo button{aspect-ratio:1;background:var(--cell);border:1px solid var(--bd);border-radius:20px;font:800 clamp(38px,12vw,58px)/1 'Tajawal',sans-serif;color:var(--ink);cursor:pointer;transition:background .15s,transform .15s}
+
+.xo button:hover{background:var(--glass2);transform:scale(1.03)}
+
+.xo .x{color:var(--pink);text-shadow:0 0 22px rgba(255,77,141,.6)}
+
+.xo .o{color:var(--mint);text-shadow:0 0 22px rgba(46,230,166,.6)}
+
+.xo .win{background:var(--glass2);border-color:var(--amber);box-shadow:0 0 24px -4px var(--amber)}
+
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr;width:min(100%,370px);margin:14px auto}
+
+.mc{aspect-ratio:1;border-radius:16px;border:1px solid var(--bd);background:linear-gradient(145deg,rgba(139,92,246,.55),rgba(255,77,141,.45));color:#fff;font-size:clamp(26px,9vw,40px);cursor:pointer}
+
+.mc.up,.mc.ok{animation:flip .3s}
+
+.mc.up{background:#fff;color:#000}
+
+.mc.ok{background:rgba(46,230,166,.28);border-color:var(--mint);color:var(--ink)}
+
+canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:14px auto;background:#0b1226;border:1px solid var(--bd);border-radius:18px;touch-action:none;box-shadow:var(--shadow)}
+
+.pad{display:none;direction:ltr;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:8px}
+
+.pad button{background:var(--cell);border:1px solid var(--bd);border-radius:14px;color:var(--ink);font-size:22px;cursor:pointer}
+
+.pad .u{grid-column:2}
+.pad .l{grid-column:1;grid-row:2}
+.pad .dn{grid-column:2;grid-row:2}
+.pad .r{grid-column:3;grid-row:2}
+.pad{display:grid}
+
+.b48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;width:min(100%,370px);margin:14px auto;background:var(--cell);padding:8px;border-radius:20px;touch-action:none}
+
+.b48 div{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:clamp(20px,7vw,30px);color:#101a2e;background:var(--cell)}
+
+.duel{display:flex;justify-content:center;gap:24px;margin:16px 0 0}
+
+.duel div{background:var(--cell);border-radius:20px;padding:10px 22px;min-width:110px}
+
+.duel p{font-size:56px;line-height:1.3}
+.duel small{color:var(--mut)}
+
+.rps{display:flex;gap:10px;justify-content:center}
+
+.rps button{width:84px;height:84px;font-size:40px;background:var(--cell);border:1px solid var(--bd);border-radius:22px;cursor:pointer;transition:transform .15s,background .15s}
+
+.rps button:hover{background:var(--glass2);transform:translateY(-3px)}
+
+.gs{display:flex;gap:8px;justify-content:center;margin:10px 0}
+
+.gs input{width:140px;font:700 20px 'Tajawal',sans-serif;text-align:center;border-radius:14px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);padding:8px}
+
+.gs .btn{margin:0}
+
+.hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:36px;margin:8px 0}
+
+.hist span{background:var(--cell);border-radius:10px;padding:2px 10px;font-size:14px}
+
+.mol{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;width:min(100%,330px);margin:14px auto}
+
+.mol button{aspect-ratio:1;font-size:clamp(34px,11vw,48px);background:var(--cell);border:1px solid var(--bd);border-radius:24px;cursor:pointer}
+
+.mol button.up{background:rgba(255,200,61,.28);border-color:var(--amber);animation:flip .2s}
+
+.tpad{display:none;gap:8px;justify-content:center;direction:ltr;margin-top:8px}
+
+.tpad button{width:56px;height:52px;background:var(--cell);border:1px solid var(--bd);border-radius:14px;color:var(--ink);font-size:20px;cursor:pointer}
+.tpad{display:flex}
+
+.ms{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;direction:ltr;width:min(100%,360px);margin:14px auto}
+
+.ms button{aspect-ratio:1;border:1px solid var(--bd);border-radius:8px;background:linear-gradient(145deg,rgba(139,92,246,.45),rgba(76,195,255,.3));font:800 clamp(14px,4.5vw,19px) 'Tajawal',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+
+.ms button.o{background:var(--cell);cursor:default}
+
+.ms button.bomb{background:rgba(255,77,141,.5)}
+
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:ltr;width:min(100%,380px);margin:14px auto;background:#2b3a82;padding:8px;border-radius:18px}
+
+.c4 button{aspect-ratio:1;border:0;border-radius:50%;background:#0b1226;cursor:pointer;padding:0}
+
+.c4 .p1{background:var(--pink)}
+.c4 .p2{background:var(--amber)}
+
+.c4 .win{box-shadow:0 0 0 3px #fff,0 0 18px #fff}
+
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr;width:min(100%,300px);margin:14px auto}
+
+.sm button{aspect-ratio:1;border:0;border-radius:24px;background:var(--c);opacity:.4;cursor:pointer;transition:opacity .1s,box-shadow .1s}
+
+.sm button.lit{opacity:1;box-shadow:0 0 36px var(--c)}
+
+.sl{display:grid;gap:8px;direction:ltr;width:min(100%,340px);margin:14px auto;background:var(--cell);padding:8px;border-radius:18px}
+
+.sl button{aspect-ratio:1;border:0;border-radius:14px;font:800 clamp(20px,7vw,30px) 'Tajawal',sans-serif;color:#fff;background:linear-gradient(135deg,var(--violet),var(--sky));cursor:pointer;padding:0}
+
+.sl button.z{visibility:hidden}
+
+.rx{width:100%;height:240px;border:0;border-radius:26px;font:800 24px 'Tajawal',sans-serif;background:var(--cell);color:var(--ink);cursor:pointer;margin:14px 0 6px;user-select:none}
+
+.hw{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+
+.hw span{width:34px;height:44px;border-bottom:3px solid var(--mut);font:800 28px/44px 'Tajawal',sans-serif}
+
+.kb{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0}
+
+.kb button{padding:6px 0;border-radius:10px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font:700 18px 'Tajawal',sans-serif;cursor:pointer}
+
+.kb button:disabled{opacity:.3;cursor:default}
+
+.bigq{font:clamp(44px,14vw,72px)/1.3 'Lalezar',sans-serif;margin:14px 0;direction:ltr}
+
+.sw{display:flex;gap:10px;justify-content:center}
+
+.sw button{width:70px;height:70px;border-radius:20px;border:0;background:var(--c);cursor:pointer}
+
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}
+
+.opts button{padding:14px 0;border-radius:16px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font:800 26px 'Tajawal',sans-serif;cursor:pointer}
+
+.opts button:hover{background:var(--glass2)}
+
+.lg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;direction:ltr;width:min(100%,340px);margin:14px auto}
+
+.lg button{aspect-ratio:1;border:0;border-radius:14px;background:var(--cell);cursor:pointer;transition:background .15s,box-shadow .15s}
+
+.lg button.on{background:var(--amber);box-shadow:0 0 22px -2px var(--amber)}
+
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:ltr;width:min(100%,300px);margin:14px auto;background:var(--cell);padding:8px;border-radius:18px}
+
+.sd button{aspect-ratio:1;border:0;border-radius:10px;background:var(--glass2);color:var(--ink);font:800 26px 'Tajawal',sans-serif;cursor:pointer;padding:0}
+
+.sd .fx{background:var(--cell);color:var(--mut)}
+.sd .sel{outline:3px solid var(--amber)}
+.sd .bad{color:var(--pink)}
+
+.np{display:flex;gap:8px;justify-content:center}
+
+.np button{width:52px;height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font:800 20px 'Tajawal',sans-serif;cursor:pointer}
+
+.og{display:grid;gap:6px;direction:ltr;width:min(100%,340px);margin:14px auto;min-height:60px}
+
+.og button{aspect-ratio:1;border:0;border-radius:10px;cursor:pointer;padding:0}
+
+.pc{width:120px;height:170px;margin:14px auto;background:#fff;color:#101a2e;border-radius:16px;display:grid;place-items:center;font:800 54px 'Tajawal',sans-serif;box-shadow:var(--shadow);direction:ltr}
+
+.pc.r{color:#e11d48}
+
+.stk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px auto;max-width:320px;direction:ltr}
+
+.stk i{width:10px;height:56px;border-radius:4px;background:var(--amber)}
 </style>
 </head>
 <body>
@@ -59,7 +238,7 @@ canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:12px auto;backg
   </section>
   <section class="ticker"><div><span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦ <span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦</div></section>
   <section class="section wrap" id="games">
-    <div class="section-heading"><div><div class="eyebrow"><span class="dash"></span> منطقة الألعاب</div><h2>اختار <span class="gradient">لعبتك.</span></h2><p>ألعاب HTML5 جاهزة بتشتغل داخل الموقع. اختار لعبتك وابدأ فورًا.</p></div><div class="game-tools"><label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="ابحث عن لعبة..."></label><select class="filter" id="gameFilter" aria-label="تصفية الألعاب"><option value="all">كل الألعاب</option><option value="puzzle">ألغاز</option><option value="classic">كلاسيك</option><option value="strategy">استراتيجية</option><option value="casual">خفيفة</option><option value="arcade">أركيد</option><option value="racing">سباق</option><option value="adventure">مغامرات</option><option value="adventure">مغامرات</option></select></div></div>
+    <div class="section-heading"><div><div class="eyebrow"><span class="dash"></span> منطقة الألعاب</div><h2>اختار <span class="gradient">لعبتك.</span></h2><p>ألعاب HTML5 جاهزة بتشتغل داخل الموقع. اختار لعبتك وابدأ فورًا.</p></div><div class="game-tools"><label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="ابحث عن لعبة..."></label><select class="filter" id="gameFilter" aria-label="تصفية الألعاب"><option value="all">كل الألعاب</option><option value="puzzle">ألغاز</option><option value="classic">كلاسيك</option><option value="strategy">استراتيجية</option><option value="casual">خفيفة</option><option value="arcade">أركيد</option><option value="racing">سباق</option><option value="adventure">مغامرات</option></select></div></div>
     <div class="grid" id="grid"></div>
   </section>
   <section class="feature-band" id="features"><div class="wrap feature-inner"><div class="feature-copy"><div class="eyebrow"><span class="dash"></span> ليه GAME ZONE؟</div><h2>استراحة صغيرة.<br><span class="gradient">انتصار كبير.</span></h2><p>ألعاب خفيفة وسريعة للحظات اللي بين كل حاجة والتانية. افتح الموقع من الموبايل أو الكمبيوتر والعب فورًا.</p></div><div class="feature-list"><div class="feature-item"><span>⚡</span><div><b>العب فورًا</b><p>افتح اللعبة وابدأ على طول، من غير تحميل.</p></div></div><div class="feature-item"><span>🎯</span><div><b>حطّم رقمك</b><p>أفضل نتائجك بتتحفظ على نفس الجهاز.</p></div></div><div class="feature-item"><span>📱</span><div><b>على كل الشاشات</b><p>تجربة مناسبة للموبايل والكمبيوتر.</p></div></div></div></div></section>
@@ -67,8 +246,203 @@ canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:12px auto;backg
 </main>
 <section id="view" class="wrap" hidden><div class="view-top"><h2 id="vt"></h2><a class="back" href="#games">الرجوع للألعاب ←</a></div><div class="stage" id="stage"></div></section>
 <footer><a class="brand" href="#"><span class="brand-mark">G<span>Z</span></span><span>GAME<span class="brand-accent">ZONE</span></span></a><p>صنع للاعبين. جاهز للمستوى اللي بعده.</p><span>© 2026 GAME ZONE</span></footer>
+<script>try{var t=localStorage.getItem('gh_theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--bg:#090e22;--ink:#f3f1ff;--mut:#a3a9cf;--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.12);--bd:rgba(255,255,255,.13);--cell:rgba(255,255,255,.09);--shadow:0 24px 60px -24px rgba(0,0,0,.7);--violet:#8b5cf6;--pink:#ff4d8d;--mint:#2ee6a6;--amber:#ffc83d;--sky:#4cc3ff;color-scheme:dark}
+[data-theme=light]{--bg:#f1f0fb;--ink:#17163a;--mut:#5c5f86;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.98);--bd:rgba(23,22,58,.12);--cell:rgba(23,22,58,.07);--shadow:0 24px 50px -28px rgba(60,50,140,.4);color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1}
+.bg i{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:var(--violet);top:-16vmax;right:-10vmax}
+.bg i:nth-child(2){background:var(--pink);bottom:-22vmax;left:-12vmax;animation-delay:-8s}
+.bg i:nth-child(3){background:var(--sky);width:28vmax;height:28vmax;top:42%;left:38%;opacity:.2;animation-delay:-14s}
+[data-theme=light] .bg i{opacity:.26}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.wrap{max-width:1040px;margin:0 auto;padding:16px 18px 40px}
+.nav{position:sticky;top:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:20px;padding:8px 10px 8px 14px;box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;font:26px/1 'Lalezar',sans-serif}
+.logo span{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--pink));font-size:20px}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font-size:18px;cursor:pointer}
+.icon-btn:hover{background:var(--glass2)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center;padding:56px 0 28px}
+.hero h1{font:clamp(44px,8vw,84px)/1.08 'Lalezar',sans-serif;letter-spacing:-.5px}
+.hero p{color:var(--mut);font-size:19px;max-width:30em;margin:16px 0 26px}
+.btn{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border:0;border-radius:14px;padding:11px 22px;font:inherit;font-weight:800;cursor:pointer;margin-top:8px;box-shadow:0 10px 28px -10px var(--pink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px var(--pink)}
+.btn.big{font-size:19px;padding:14px 32px;margin:0}
+.art{position:relative;height:320px}
+.art b{position:absolute;width:112px;height:112px;border-radius:30px;display:grid;place-items:center;font-size:54px;background:var(--glass);border:1px solid var(--bd);backdrop-filter:blur(14px);box-shadow:var(--shadow);animation:float 6s ease-in-out infinite alternate}
+.art b:nth-child(1){top:0;right:10%;rotate:-8deg}
+.art b:nth-child(2){top:40px;left:6%;rotate:10deg;animation-delay:-2s}
+.art b:nth-child(3){bottom:6px;right:22%;rotate:6deg;animation-delay:-4s}
+.art b:nth-child(4){bottom:70px;left:28%;rotate:-12deg;animation-delay:-1s}
+@keyframes float{to{transform:translateY(-18px)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:44px}
+.stats div{background:var(--glass);border:1px solid var(--bd);border-radius:20px;padding:14px 18px;backdrop-filter:blur(12px)}
+.stats b{display:block;font:34px/1.2 'Lalezar',sans-serif}
+.stats span{color:var(--mut);font-size:14px}
+.sec{font:34px/1.2 'Lalezar',sans-serif;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ic{display:grid;place-items:center;width:84px;height:84px;border-radius:24px;font-size:42px;background:linear-gradient(135deg,var(--c),var(--c2));box-shadow:0 14px 30px -12px var(--c);transition:transform .25s}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;background:var(--glass);border:1px solid var(--bd);border-radius:var(--r,26px);padding:20px;backdrop-filter:blur(14px);transition:transform .2s,border-color .2s;--mx:50%;--my:0}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 30%,transparent),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{transform:translateY(-5px);border-color:var(--c)}
+.card:hover::before{opacity:1}
+.card:hover .ic{transform:rotate(-6deg) scale(1.06)}
+.card .ic{margin-bottom:10px}
+.card b{font:26px/1.2 'Lalezar',sans-serif}
+.card>span{color:var(--mut);font-size:15px;min-height:50px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags em{font-style:normal;font-size:12px;font-weight:700;background:var(--cell);padding:1px 10px;border-radius:99px;color:var(--mut)}
+.ft{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.ft small{font-weight:700;font-size:13px;color:var(--c)}
+.ft small.dim{color:var(--mut);font-weight:400}
+.go{font-style:normal;font-weight:800;font-size:14px;padding:4px 16px;border-radius:99px;background:linear-gradient(135deg,var(--c),var(--c2));color:#101a2e}
+.back{display:inline-block;margin:26px 0 16px;background:var(--glass);border:1px solid var(--bd);border-radius:14px;padding:6px 16px;font-weight:700;backdrop-filter:blur(10px)}
+.back:hover{background:var(--glass2)}
+.gv{display:grid;grid-template-columns:1fr minmax(0,470px);gap:22px;align-items:start}
+.info{background:var(--glass);border:1px solid var(--bd);border-radius:28px;padding:24px;backdrop-filter:blur(14px)}
+.info .ic{width:72px;height:72px;font-size:36px;border-radius:20px}
+.info h2{font:38px/1.2 'Lalezar',sans-serif;margin:14px 0 4px}
+.info p{color:var(--mut)}
+.info h3{font-size:17px;margin:20px 0 6px}
+.info ol{padding-right:20px;color:var(--mut)}
+.info li{margin:4px 0}
+.more{display:flex;gap:8px;flex-wrap:wrap}
+.more a{background:var(--cell);border-radius:12px;padding:5px 14px;font-weight:700;font-size:15px}
+.more a:hover{background:var(--glass2)}
+.stage{background:var(--glass);border:1px solid var(--bd);border-radius:28px;padding:20px;text-align:center;box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mut);font-size:14px;margin-bottom:6px}
+.bar span{background:var(--cell);border-radius:12px;padding:5px 14px}
+.bar b{color:var(--ink);font-size:19px}
+.msg{min-height:30px;font-weight:800;font-size:18px;margin:8px 0}
+.sub{color:var(--mut);font-size:14px;margin:8px 0}
+.seg{display:inline-flex;background:var(--cell);border-radius:14px;padding:4px;gap:4px}
+.seg button{background:none;border:0;color:var(--mut);font:inherit;font-weight:700;padding:6px 16px;border-radius:10px;cursor:pointer}
+.seg .on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff}
+.xo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;width:min(100%,340px);margin:14px auto}
+.xo button{aspect-ratio:1;background:var(--cell);border:1px solid var(--bd);border-radius:20px;font:800 clamp(38px,12vw,58px)/1 'Tajawal',sans-serif;color:var(--ink);cursor:pointer;transition:background .15s,transform .15s}
+.xo button:hover{background:var(--glass2);transform:scale(1.03)}
+.xo .x{color:var(--pink);text-shadow:0 0 22px rgba(255,77,141,.6)}
+.xo .o{color:var(--mint);text-shadow:0 0 22px rgba(46,230,166,.6)}
+.xo .win{background:var(--glass2);border-color:var(--amber);box-shadow:0 0 24px -4px var(--amber)}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr;width:min(100%,370px);margin:14px auto}
+.mc{aspect-ratio:1;border-radius:16px;border:1px solid var(--bd);background:linear-gradient(145deg,rgba(139,92,246,.55),rgba(255,77,141,.45));color:#fff;font-size:clamp(26px,9vw,40px);cursor:pointer}
+.mc.up,.mc.ok{animation:flip .3s}
+.mc.up{background:#fff;color:#000}
+.mc.ok{background:rgba(46,230,166,.28);border-color:var(--mint);color:var(--ink)}
+@keyframes flip{from{transform:rotateY(90deg) scale(.85)}}
+canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:14px auto;background:#0b1226;border:1px solid var(--bd);border-radius:18px;touch-action:none;box-shadow:var(--shadow)}
+.pad{display:none;direction:ltr;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:8px}
+.pad button{background:var(--cell);border:1px solid var(--bd);border-radius:14px;color:var(--ink);font-size:22px;cursor:pointer}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .dn{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+@media (pointer:coarse){.pad{display:grid}}
+.b48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;width:min(100%,370px);margin:14px auto;background:var(--cell);padding:8px;border-radius:20px;touch-action:none}
+.b48 div{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:clamp(20px,7vw,30px);color:#101a2e;background:var(--cell)}
+.duel{display:flex;justify-content:center;gap:24px;margin:16px 0 0}
+.duel div{background:var(--cell);border-radius:20px;padding:10px 22px;min-width:110px}
+.duel p{font-size:56px;line-height:1.3}.duel small{color:var(--mut)}
+.rps{display:flex;gap:10px;justify-content:center}
+.rps button{width:84px;height:84px;font-size:40px;background:var(--cell);border:1px solid var(--bd);border-radius:22px;cursor:pointer;transition:transform .15s,background .15s}
+.rps button:hover{background:var(--glass2);transform:translateY(-3px)}
+.gs{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.gs input{width:140px;font:700 20px 'Tajawal',sans-serif;text-align:center;border-radius:14px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);padding:8px}
+.gs .btn{margin:0}
+.hist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:36px;margin:8px 0}
+.hist span{background:var(--cell);border-radius:10px;padding:2px 10px;font-size:14px}
+.mol{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;width:min(100%,330px);margin:14px auto}
+.mol button{aspect-ratio:1;font-size:clamp(34px,11vw,48px);background:var(--cell);border:1px solid var(--bd);border-radius:24px;cursor:pointer}
+.mol button.up{background:rgba(255,200,61,.28);border-color:var(--amber);animation:flip .2s}
+.chips{display:flex;gap:8px;margin:-4px 0 16px;flex-wrap:wrap}
+.chips button{font:inherit;font-weight:700;background:var(--glass);border:1px solid var(--bd);color:var(--mut);border-radius:99px;padding:4px 16px;cursor:pointer}
+.chips .on{background:linear-gradient(135deg,var(--violet),var(--pink));color:#fff;border-color:transparent}
+.tpad{display:none;gap:8px;justify-content:center;direction:ltr;margin-top:8px}
+.tpad button{width:56px;height:52px;background:var(--cell);border:1px solid var(--bd);border-radius:14px;color:var(--ink);font-size:20px;cursor:pointer}
+@media (pointer:coarse){.tpad{display:flex}}
+.ms{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;direction:ltr;width:min(100%,360px);margin:14px auto}
+.ms button{aspect-ratio:1;border:1px solid var(--bd);border-radius:8px;background:linear-gradient(145deg,rgba(139,92,246,.45),rgba(76,195,255,.3));font:800 clamp(14px,4.5vw,19px) 'Tajawal',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.ms button.o{background:var(--cell);cursor:default}
+.ms button.bomb{background:rgba(255,77,141,.5)}
+.c4{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;direction:ltr;width:min(100%,380px);margin:14px auto;background:#2b3a82;padding:8px;border-radius:18px}
+.c4 button{aspect-ratio:1;border:0;border-radius:50%;background:#0b1226;cursor:pointer;padding:0}
+.c4 .p1{background:var(--pink)}.c4 .p2{background:var(--amber)}
+.c4 .win{box-shadow:0 0 0 3px #fff,0 0 18px #fff}
+.sm{display:grid;grid-template-columns:1fr 1fr;gap:12px;direction:ltr;width:min(100%,300px);margin:14px auto}
+.sm button{aspect-ratio:1;border:0;border-radius:24px;background:var(--c);opacity:.4;cursor:pointer;transition:opacity .1s,box-shadow .1s}
+.sm button.lit{opacity:1;box-shadow:0 0 36px var(--c)}
+.sl{display:grid;gap:8px;direction:ltr;width:min(100%,340px);margin:14px auto;background:var(--cell);padding:8px;border-radius:18px}
+.sl button{aspect-ratio:1;border:0;border-radius:14px;font:800 clamp(20px,7vw,30px) 'Tajawal',sans-serif;color:#fff;background:linear-gradient(135deg,var(--violet),var(--sky));cursor:pointer;padding:0}
+.sl button.z{visibility:hidden}
+.rx{width:100%;height:240px;border:0;border-radius:26px;font:800 24px 'Tajawal',sans-serif;background:var(--cell);color:var(--ink);cursor:pointer;margin:14px 0 6px;user-select:none}
+.hw{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.hw span{width:34px;height:44px;border-bottom:3px solid var(--mut);font:800 28px/44px 'Tajawal',sans-serif}
+.kb{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0}
+.kb button{padding:6px 0;border-radius:10px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font:700 18px 'Tajawal',sans-serif;cursor:pointer}
+.kb button:disabled{opacity:.3;cursor:default}
+.bigq{font:clamp(44px,14vw,72px)/1.3 'Lalezar',sans-serif;margin:14px 0;direction:ltr}
+.sw{display:flex;gap:10px;justify-content:center}
+.sw button{width:70px;height:70px;border-radius:20px;border:0;background:var(--c);cursor:pointer}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:ltr}
+.opts button{padding:14px 0;border-radius:16px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font:800 26px 'Tajawal',sans-serif;cursor:pointer}
+.opts button:hover{background:var(--glass2)}
+.catsec{margin-bottom:36px}
+.catsec h3{font:28px/1.2 'Lalezar',sans-serif;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.catsec h3 small{font:400 14px 'Tajawal',sans-serif;color:var(--mut)}
+.ci{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--glass);border:1px solid var(--bd);font-size:20px}
+.lg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;direction:ltr;width:min(100%,340px);margin:14px auto}
+.lg button{aspect-ratio:1;border:0;border-radius:14px;background:var(--cell);cursor:pointer;transition:background .15s,box-shadow .15s}
+.lg button.on{background:var(--amber);box-shadow:0 0 22px -2px var(--amber)}
+.sd{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:ltr;width:min(100%,300px);margin:14px auto;background:var(--cell);padding:8px;border-radius:18px}
+.sd>div{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.sd button{aspect-ratio:1;border:0;border-radius:10px;background:var(--glass2);color:var(--ink);font:800 26px 'Tajawal',sans-serif;cursor:pointer;padding:0}
+.sd .fx{background:var(--cell);color:var(--mut)}.sd .sel{outline:3px solid var(--amber)}.sd .bad{color:var(--pink)}
+.np{display:flex;gap:8px;justify-content:center}
+.np button{width:52px;height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--cell);color:var(--ink);font:800 20px 'Tajawal',sans-serif;cursor:pointer}
+.og{display:grid;gap:6px;direction:ltr;width:min(100%,340px);margin:14px auto;min-height:60px}
+.og button{aspect-ratio:1;border:0;border-radius:10px;cursor:pointer;padding:0}
+.pc{width:120px;height:170px;margin:14px auto;background:#fff;color:#101a2e;border-radius:16px;display:grid;place-items:center;font:800 54px 'Tajawal',sans-serif;box-shadow:var(--shadow);direction:ltr}
+.pc.r{color:#e11d48}
+.stk{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:16px auto;max-width:320px;direction:ltr}
+.stk i{width:10px;height:56px;border-radius:4px;background:var(--amber)}
+footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.art{display:none}.gv{grid-template-columns:1fr}.stage{order:-1}.stats b{font-size:28px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <nav class="nav"><a class="logo" href="#"><span>🎮</span>ركن اللعب</a><button class="icon-btn" id="theme" aria-label="تبديل الوضع الفاتح والغامق">🌙</button></nav>
+  <main id="home">
+    <section class="hero">
+      <div>
+        <h1>ألعاب خفيفة، وتحدٍّ حقيقي</h1>
+        <p>ألعاب خفيفة للموبايل والكمبيوتر. من غير تسجيل ولا تحميل، وأرقامك القياسية بتتحفظ على جهازك.</p>
+        <button class="btn big" id="cta">ابدأ اللعب</button>
+      </div>
+      <div class="art" aria-hidden="true"><b>⭕</b><b>🧠</b><b>🐍</b><b>🔢</b></div>
+    </section>
+    <section class="stats" aria-label="إحصائياتك">
+      <div><b id="st-n">4</b><span>ألعاب متاحة</span></div>
+      <div><b id="st-plays">0</b><span>مرات اللعب</span></div>
+      <div><b id="st-rec">0</b><span>ألعاب سجّلت فيها رقم</span></div>
+    </section>
+    <h2 class="sec" id="games">كل الألعاب</h2>
+    <div class="chips" id="chips"></div>
+    <div id="grid"></div>
+  </main>
+  <section id="view" hidden>
+    <a class="back" href="#">الرجوع للألعاب</a>
+    <div class="gv"><aside class="info" id="vinfo"></aside><div class="stage" id="stage"></div></div>
+  </section>
+  <footer>ركن اللعب · ألعاب مجانية، ونتايجك بتتحفظ على جهازك بس.</footer>
+</div>
 <script>
-
 const get=k=>{try{return localStorage.getItem('gh_'+k)}catch(e){return null}};
 const set=(k,v)=>{try{localStorage.setItem('gh_'+k,v)}catch(e){}};
 const $=(el,s)=>el.querySelector(s);
@@ -87,7 +461,7 @@ function xo(el){
     m.textContent=msg||(mode==='ai'?'دورك (X)':'دور '+t);
     s.textContent=mode==='ai'?`أنت ${sc.X} · الكمبيوتر ${sc.O} · تعادل ${sc.d}`:`X ${sc.X} · O ${sc.O} · تعادل ${sc.d}`;
   }
-  function end(){const w=win(b,t);if(w){sc[t]++;over=true;draw(w,mode==='ai'?(t==='X'?'كسبت!':'الكمبيوتر كسب'):'كسب '+t);return true}
+  function end(){const w=win(b,t);if(w){sc[t]++;over=true;draw(w,mode==='ai'?(t==='X'?'كسبت!':'الكمبيوتر كسب'):'كسب '+t);if(mode!=='ai'||t==='X')confetti();return true}
     if(b.every(Boolean)){sc.d++;over=true;draw(null,'تعادل');return true}return false}
   function play(i){
     if(over||b[i]||(mode==='ai'&&t==='O'))return;
@@ -126,7 +500,7 @@ function mem(el){
     const [[i1,b1],[i2,b2]]=op;op=[];
     if(cs[i1]===cs[i2]){
       b1.classList.replace('up','ok');b2.classList.replace('up','ok');ok++;
-      if(ok===E.length){mm.textContent='برافو! خلصت في '+mv+' حركة';if(!best||mv<best){best=mv;set('mem',best);$(el,'#bm').textContent=best;mm.textContent+=' (رقم قياسي)'}}
+      if(ok===E.length){mm.textContent='برافو! خلصت في '+mv+' حركة';confetti();if(!best||mv<best){best=mv;set('mem',best);$(el,'#bm').textContent=best;mm.textContent+=' (رقم قياسي)'}}
     }else{
       lock=true;setTimeout(()=>{[b1,b2].forEach(x=>{x.classList.remove('up');x.textContent='?'});lock=false},800);
     }
@@ -149,7 +523,7 @@ function snake(el){
     if(!run||!started)return;
     d=nd;const h={x:s[0].x+d.x,y:s[0].y+d.y};
     if(h.x<0||h.y<0||h.x>=N||h.y>=N||s.some(p=>p.x===h.x&&p.y===h.y)){
-      run=false;if(sc>best){best=sc;set('snake',best);bsE.textContent=best}
+      run=false;if(sc>best){best=sc;set('snake',best);bsE.textContent=best;if(sc>=5)confetti()}
       msg.textContent='خسرت! نقاطك '+sc;draw();return}
     s.unshift(h);
     if(h.x===f.x&&h.y===f.y){sc++;scE.textContent=sc;food()}else s.pop();
@@ -207,7 +581,7 @@ function g2048(el){
     if(!moved)return;
     score+=gain;add();render();
     if(score>best){best=score;set('2048',best);$(el,'#bs').textContent=best}
-    if(g.includes(2048)&&!gm.textContent)gm.textContent='وصلت لـ 2048! كمّل لو تقدر';
+    if(g.includes(2048)&&!gm.textContent){gm.textContent='وصلت لـ 2048! كمّل لو تقدر';confetti()};
     if(stuck()){over=true;gm.textContent='خلصت الحركات. نقاطك '+score}
   }
   function reset(){g=Array(16).fill(0);score=0;over=false;gm.textContent='';add();add();render()}
@@ -223,88 +597,797 @@ function g2048(el){
   return()=>document.removeEventListener('keydown',key);
 }
 
-
-/* ---------- ألعاب إضافية ---------- */
-function reactionGame(el){
-  el.innerHTML='<div class="game-box"><h3>اختبار سرعة رد الفعل ⚡</h3><p id="rxMsg">اضغط ابدأ، واستنى اللون الأخضر ثم اضغط بأسرع ما تقدر.</p><div id="rxPad" style="height:190px;border-radius:18px;background:#34384f;display:grid;place-items:center;font-size:24px;font-weight:800;cursor:pointer;margin:18px 0">جاهز؟</div><button class="primary" id="rxStart">ابدأ الاختبار</button><p>أفضل وقت: <b id="rxBest">--</b></p></div>';
-  const pad=el.querySelector('#rxPad'),msg=el.querySelector('#rxMsg'),start=el.querySelector('#rxStart'),best=el.querySelector('#rxBest');
-  let state='idle',timer=null,go=0;
-  best.textContent=localStorage.getItem('gz_reaction')?localStorage.getItem('gz_reaction')+' ms':'--';
-  function begin(){clearTimeout(timer);state='wait';pad.style.background='#b94b55';pad.textContent='استنى اللون الأخضر...';msg.textContent='ممنوع الضغط بدري!';start.disabled=true;timer=setTimeout(()=>{state='go';go=performance.now();pad.style.background='#25a66a';pad.textContent='اضغط الآن!';msg.textContent='يلا بسرعة!'},1200+Math.random()*3000)}
-  start.onclick=begin;
-  pad.onclick=()=>{if(state==='wait'){clearTimeout(timer);state='idle';pad.style.background='#34384f';pad.textContent='بدري أوي!';msg.textContent='ضغطت قبل الإشارة. جرّب تاني.';start.disabled=false}else if(state==='go'){const ms=Math.round(performance.now()-go);state='done';pad.style.background='#34384f';pad.textContent=ms+' ms';msg.textContent='نتيجتك: '+ms+' مللي ثانية';const old=Number(localStorage.getItem('gz_reaction'))||99999;if(ms<old){localStorage.setItem('gz_reaction',ms);best.textContent=ms+' ms'}start.disabled=false}};
-  return()=>clearTimeout(timer);
-}
-function whackGame(el){
-  el.innerHTML='<div class="game-box"><h3>اضرب الهدف 🎯</h3><p>اجمع أكبر عدد من النقاط خلال 30 ثانية.</p><div style="display:flex;justify-content:space-between;margin:12px 0"><b>النقاط: <span id="whScore">0</span></b><b>الوقت: <span id="whTime">30</span></b></div><div id="whGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div><button class="primary" id="whStart" style="margin-top:16px">ابدأ الجولة</button><p id="whMsg"></p></div>';
-  const grid=el.querySelector('#whGrid'),scoreEl=el.querySelector('#whScore'),timeEl=el.querySelector('#whTime'),btn=el.querySelector('#whStart'),msg=el.querySelector('#whMsg');
-  let score=0,left=30,active=-1,clock=null,mover=null;
-  grid.innerHTML=Array.from({length:9},(_,i)=>'<button data-i="'+i+'" style="height:86px;border:0;border-radius:14px;background:#252a43;font-size:30px;cursor:pointer">·</button>').join('');
-  const cells=[...grid.children];
-  function move(){cells.forEach(c=>c.textContent='·');active=Math.floor(Math.random()*9);cells[active].textContent='🎯'}
-  function end(){clearInterval(clock);clearInterval(mover);active=-1;cells.forEach(c=>c.textContent='·');btn.disabled=false;msg.textContent='انتهت الجولة! نتيجتك '+score+' نقطة.';const old=Number(localStorage.getItem('gz_whack'))||0;if(score>old)localStorage.setItem('gz_whack',score)}
-  btn.onclick=()=>{score=0;left=30;scoreEl.textContent=0;timeEl.textContent=30;msg.textContent='';btn.disabled=true;move();mover=setInterval(move,750);clock=setInterval(()=>{left--;timeEl.textContent=left;if(left<=0)end()},1000)};
-  grid.onclick=e=>{const b=e.target.closest('button');if(!b||!btn.disabled)return;const i=Number(b.dataset.i);if(i===active){score++;scoreEl.textContent=score;move()}};
-  return()=>{clearInterval(clock);clearInterval(mover)};
-}
-function rpsGame(el){
-  el.innerHTML='<div class="game-box"><h3>حجر ورقة مقص ✊</h3><p>اختار حركتك والعب ضد الكمبيوتر.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="primary" data-v="حجر">✊ حجر</button><button class="primary" data-v="ورقة">✋ ورقة</button><button class="primary" data-v="مقص">✌️ مقص</button></div><h3 id="rpsResult">اختار وابدأ!</h3><p>أنت: <b id="rpsYou">0</b> | الكمبيوتر: <b id="rpsCpu">0</b></p><button id="rpsReset">تصفير النتيجة</button></div>';
-  let you=0,cpu=0;const result=el.querySelector('#rpsResult');
-  const choices=['حجر','ورقة','مقص'];
-  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const a=b.dataset.v,c=choices[Math.floor(Math.random()*3)];let t='تعادل!';if(a!==c){if((a==='حجر'&&c==='مقص')||(a==='ورقة'&&c==='حجر')||(a==='مقص'&&c==='ورقة')){you++;t='كسبت الجولة!'}else{cpu++;t='الكمبيوتر كسب الجولة.'}}result.textContent='أنت: '+a+' | الكمبيوتر: '+c+'، '+t;el.querySelector('#rpsYou').textContent=you;el.querySelector('#rpsCpu').textContent=cpu});
-  el.querySelector('#rpsReset').onclick=()=>{you=cpu=0;el.querySelector('#rpsYou').textContent='0';el.querySelector('#rpsCpu').textContent='0';result.textContent='اختار وابدأ!'};
-}
-function quizGame(el){
-  const bank=[['ما عاصمة مصر؟',['القاهرة','الإسكندرية','أسوان'],0],['كم عدد أضلاع المثلث؟',['2','3','4'],1],['ما الكوكب المعروف بالأحمر؟',['الزهرة','المريخ','زحل'],1],['ناتج 8 × 7؟',['54','56','64'],1],['أي حيوان يُلقب بملك الغابة؟',['النمر','الفيل','الأسد'],2],['ما أكبر محيط؟',['الهادئ','الأطلسي','الهندي'],0],['كم دقيقة في الساعة؟',['30','60','90'],1],['ما الغاز الذي تحتاجه النباتات؟',['الأكسجين','ثاني أكسيد الكربون','الهيليوم'],1]];
-  let questions=bank.slice().sort(()=>Math.random()-.5),index=0,score=0;
-  function draw(){if(index>=questions.length){el.innerHTML='<div class="game-box"><h3>خلصت المسابقة! 🏆</h3><p>نتيجتك: '+score+' من '+questions.length+'</p><button class="primary" id="qAgain">العب تاني</button></div>';el.querySelector('#qAgain').onclick=()=>{questions=bank.slice().sort(()=>Math.random()-.5);index=score=0;draw()};const old=Number(localStorage.getItem('gz_quiz'))||0;if(score>old)localStorage.setItem('gz_quiz',score);return}
-  const q=questions[index];el.innerHTML='<div class="game-box"><p>السؤال '+(index+1)+' من '+questions.length+'</p><h3>'+q[0]+'</h3><div id="qOpts" style="display:grid;gap:10px">'+q[1].map((v,i)=>'<button class="primary" data-a="'+i+'">'+v+'</button>').join('')+'</div><p id="qFeedback"></p></div>';
-  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(el.querySelector('[data-a][disabled]'))return;const ok=Number(b.dataset.a)===q[2];if(ok)score++;el.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);el.querySelector('#qFeedback').textContent=ok?'إجابة صحيحة!':'الإجابة الصحيحة: '+q[1][q[2]];const next=document.createElement('button');next.className='primary';next.textContent='التالي';next.onclick=()=>{index++;draw()};el.querySelector('#qOpts').after(next)})}
-  draw();
-}
-
-/* ---------- كتالوج الألعاب ---------- */
-const games=[];;
-const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),vt=$(document,'#vt'),grid=$(document,'#grid');
-let stop=null;
-function renderHome(){
-  grid.innerHTML='';
-  filterGameCards();
-}
-function filterGameCards(){
-  const search=(document.getElementById('gameSearch')?.value||'').trim().toLowerCase();
-  const category=document.getElementById('gameFilter')?.value||'all';
-  let shown=0;
-  grid.querySelectorAll('.card').forEach(card=>{
-    const matches=card.textContent.toLowerCase().includes(search);
-    const categoryMatches=category==='all'||card.dataset.category===category;
-    card.hidden=!(matches&&categoryMatches);
-    if(!card.hidden)shown++;
+/* ---------- حجر ورقة مقص ---------- */
+function rps(el){
+  const O=[['🪨','حجر'],['📄','ورقة'],['✂️','مقص']];
+  let w=0,l=0,d=0,st=0,best=+get('rps')||0,busy=false;
+  el.innerHTML=`<div class="bar"><span>فوز: <b id="w">0</b></span><span>تعادل: <b id="d">0</b></span><span>خسارة: <b id="l">0</b></span></div>
+  <div class="duel"><div><small>إنت</small><p id="me">❔</p></div><div><small>الكمبيوتر</small><p id="cp">❔</p></div></div>
+  <p class="msg" id="m">اختار حركتك</p>
+  <div class="rps">${O.map((o,i)=>`<button data-i="${i}" aria-label="${o[1]}">${o[0]}</button>`).join('')}</div>
+  <p class="sub">أطول سلسلة فوز: <b id="bs">${best}</b> · السلسلة الحالية: <b id="st">0</b></p><button class="btn" id="r">صفّر النتيجة</button>`;
+  const q=s=>$(el,s);
+  function show(){q('#w').textContent=w;q('#d').textContent=d;q('#l').textContent=l;q('#st').textContent=st}
+  el.querySelectorAll('.rps button').forEach(b=>b.onclick=()=>{
+    if(busy)return;busy=true;
+    const i=+b.dataset.i,c=Math.random()*3|0;
+    q('#me').textContent=O[i][0];q('#cp').textContent='❔';q('#m').textContent='...';
+    setTimeout(()=>{
+      q('#cp').textContent=O[c][0];
+      if(i===c){d++;q('#m').textContent='تعادل'}
+      else if((i-c+3)%3===1){w++;st++;q('#m').textContent='كسبت!';
+        if(st>best){best=st;set('rps',best);q('#bs').textContent=best;if(st>=3)confetti()}}
+      else{l++;st=0;q('#m').textContent='الكمبيوتر كسب'}
+      show();busy=false;
+    },350);
   });
-  let empty=document.getElementById('noGames');
-  if(!empty){empty=document.createElement('p');empty.id='noGames';empty.textContent=games.length?'ملقيناش ألعاب مطابقة لبحثك.':'مفيش ألعاب مضافة حاليًا. واجهة GAME ZONE جاهزة لإضافة الألعاب لاحقًا.';empty.style.cssText='text-align:center;color:var(--muted);padding:24px';grid.after(empty)}
-  empty.hidden=shown>0;
+  q('#r').onclick=()=>{w=l=d=st=0;q('#me').textContent=q('#cp').textContent='❔';q('#m').textContent='اختار حركتك';show()};
 }
-document.getElementById('gameSearch')?.addEventListener('input',filterGameCards);
-document.getElementById('gameFilter')?.addEventListener('change',filterGameCards);
-document.getElementById('profileBtn')?.addEventListener('click',()=>{alert('نظام الحسابات هيتضاف في المرحلة القادمة.');});
-function route(){
-  const g=games.find(x=>x.id===location.hash.slice(1));
-  if(stop){stop();stop=null}
-  if(!g){home.hidden=false;view.hidden=true;document.title='GAME ZONE';renderHome();return}
-  home.hidden=true;view.hidden=false;vt.textContent=g.n;document.title=g.n+' - GAME ZONE';
-  stage.innerHTML='';
-  if(g.embed){
-    stage.className='stage embed-shell';
-    const src='https://html5.gamedistribution.com/'+g.embed+'/?gd_sdk_referrer_url='+encodeURIComponent(location.href);
-    stage.innerHTML=`<div class="embed-head"><div><b>${g.n}</b><small>اللعبة شغالة داخل GAME ZONE</small></div><button class="btn" id="gameFullscreen" type="button">⛶ ملء الشاشة</button></div><iframe class="embed-frame" id="gameFrame" src="${src}" title="${g.n}" allow="autoplay; fullscreen; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="embed-foot"><span>لو التحميل اتأخر، استنى لحظات وجرب تاني.</span><span>محتوى اللعبة مستضاف لدى ناشرها.</span></div>`;
-    const frame=stage.querySelector('#gameFrame');
-    stage.querySelector('#gameFullscreen').onclick=()=>{if(frame.requestFullscreen)frame.requestFullscreen();else if(frame.webkitRequestFullscreen)frame.webkitRequestFullscreen()};
-  }else{stage.className='stage';stop=g.init(stage,g)||null}
-  scrollTo(0,0);
-}
-addEventListener('hashchange',route);route();
 
-</script>
+/* ---------- خمّن الرقم ---------- */
+function guess(el){
+  let n,tries,done,best=+get('guess')||0;
+  el.innerHTML=`<div class="bar"><span>المحاولات: <b id="t">0</b></span><span>أفضل نتيجة: <b id="bs">${best||'-'}</b></span></div>
+  <p class="sub">أنا مفكّر في رقم من 1 لـ 100. تقدر تجيبه؟</p><p class="msg" id="m"></p>
+  <div class="gs"><input id="in" type="number" inputmode="numeric" min="1" max="100" placeholder="اكتب رقم" aria-label="تخمينك"><button class="btn" id="go">خمّن</button></div>
+  <div class="hist" id="h"></div><button class="btn" id="r">لعبة جديدة</button>`;
+  const inp=$(el,'#in'),m=$(el,'#m'),h=$(el,'#h'),tE=$(el,'#t'),bsE=$(el,'#bs');
+  function reset(){n=Math.random()*100+1|0;tries=0;done=false;tE.textContent=0;m.textContent='';h.innerHTML='';inp.value='';inp.focus()}
+  function go(){
+    if(done)return;
+    const v=+inp.value;
+    if(!inp.value||!Number.isInteger(v)||v<1||v>100){m.textContent='اكتب رقم من 1 لـ 100';return}
+    tries++;tE.textContent=tries;inp.value='';
+    const sp=document.createElement('span');
+    if(v===n){done=true;m.textContent=`صح! الرقم ${n}، في ${tries} محاولة`;sp.textContent=v+' ✓';
+      if(!best||tries<best){best=tries;set('guess',best);bsE.textContent=best}confetti()}
+    else{m.textContent=v<n?'الرقم أكبر من كده':'الرقم أصغر من كده';sp.textContent=v+(v<n?' ⬆':' ⬇')}
+    h.append(sp);inp.focus();
+  }
+  $(el,'#go').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  $(el,'#r').onclick=reset;reset();
+}
+
+/* ---------- اضرب الخلد ---------- */
+function mole(el){
+  let sc,time,run=false,cur=-1,best=+get('mole')||0,t1,t2;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الوقت: <b id="tm">30</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="mol" id="g"></div><p class="msg" id="m">اضغط ابدأ وامسك الخلد قبل ما يهرب</p><button class="btn" id="st">ابدأ</button>`;
+  const g=$(el,'#g'),scE=$(el,'#sc'),tmE=$(el,'#tm'),m=$(el,'#m');
+  const hs=[...Array(9)].map((_,i)=>{const b=document.createElement('button');b.textContent='🕳️';b.setAttribute('aria-label','حفرة '+(i+1));
+    b.onclick=()=>{if(run&&i===cur){sc++;scE.textContent=sc;hide()}};g.append(b);return b});
+  function hide(){if(cur>=0){hs[cur].textContent='🕳️';hs[cur].classList.remove('up')}cur=-1}
+  function pop(){
+    if(!run)return;hide();
+    let i;do{i=Math.random()*9|0}while(i===cur);
+    cur=i;hs[i].textContent='🐹';hs[i].classList.add('up');
+    t2=setTimeout(pop,450+Math.random()*400);
+  }
+  function end(){
+    run=false;clearInterval(t1);clearTimeout(t2);hide();
+    m.textContent='خلص الوقت! نقاطك '+sc;
+    if(sc>best){best=sc;set('mole',best);$(el,'#bs').textContent=best;if(sc>=10)confetti()}
+  }
+  $(el,'#st').onclick=()=>{
+    clearInterval(t1);clearTimeout(t2);hide();
+    sc=0;time=30;run=true;scE.textContent=0;tmE.textContent=30;m.textContent='يلا!';
+    t1=setInterval(()=>{time--;tmE.textContent=time;if(time<=0)end()},1000);pop();
+  };
+  return()=>{run=false;clearInterval(t1);clearTimeout(t2)};
+}
+
+/* ---------- الطائر ---------- */
+function flappy(el){
+  const W=360,H=480,G=140,BX=90,R=14,PW=54;
+  let best=+get('flappy')||0,y,vy,pipes,sc,fr,st,dead=0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="لعبة الطائر"></canvas>
+  <p class="sub">اضغط على الشاشة أو المسافة عشان تطير</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),bsE=$(el,'#bs');
+  function reset(){y=H/2;vy=0;pipes=[];sc=0;fr=0;st=0;scE.textContent=0;draw()}
+  function flap(){if(st===2){if(Date.now()-dead>500)reset();return}st=1;vy=-7}
+  function tick(){
+    if(st!==1)return;
+    fr++;vy+=.45;y+=vy;
+    if(fr%90===1)pipes.push({x:W,g:G/2+40+Math.random()*(H-G-80)});
+    pipes.forEach(p=>p.x-=2.6);
+    if(pipes.length&&pipes[0].x<-PW)pipes.shift();
+    pipes.forEach(p=>{if(!p.s&&p.x+PW<BX-R){p.s=1;sc++;scE.textContent=sc}});
+    const hit=y-R<0||y+R>H||pipes.some(p=>BX+R>p.x&&BX-R<p.x+PW&&(y-R<p.g-G/2||y+R>p.g+G/2));
+    if(hit){st=2;dead=Date.now();if(sc>best){best=sc;set('flappy',best);bsE.textContent=best;if(sc>=5)confetti()}}
+    draw();
+  }
+  function draw(){
+    const gr=c.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#0b1226');gr.addColorStop(1,'#25356e');
+    c.fillStyle=gr;c.fillRect(0,0,W,H);
+    c.fillStyle='#2ee6a6';
+    pipes.forEach(p=>{c.beginPath();c.roundRect(p.x,-10,PW,p.g-G/2+10,8);c.fill();c.beginPath();c.roundRect(p.x,p.g+G/2,PW,H,8);c.fill()});
+    c.fillStyle='#ffc83d';c.beginPath();c.arc(BX,y,R,0,7);c.fill();
+    c.fillStyle='#101a2e';c.beginPath();c.arc(BX+5,y-4,3,0,7);c.fill();
+    c.fillStyle='#ff4d8d';c.beginPath();c.moveTo(BX+R-2,y);c.lineTo(BX+R+9,y+3);c.lineTo(BX+R-2,y+6);c.fill();
+    c.fillStyle='#fff';c.textAlign='center';c.font="800 44px Tajawal,sans-serif";c.fillText(sc,W/2,64);
+    c.font="700 20px Tajawal,sans-serif";
+    if(st===0)c.fillText('اضغط للبدء',W/2,H/2+70);
+    if(st===2)c.fillText('خسرت! اضغط للإعادة',W/2,H/2+70);
+  }
+  const key=e=>{if(e.key===' '||e.key==='ArrowUp'||e.key==='w'){e.preventDefault();flap()}};
+  document.addEventListener('keydown',key);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();flap()});
+  const t=setInterval(tick,1000/60);
+  $(el,'#r').onclick=reset;reset();
+  return()=>{clearInterval(t);document.removeEventListener('keydown',key)};
+}
+
+/* ---------- تتريس ---------- */
+function tetris(el){
+  const C=10,R=20,S=24;
+  const SH=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]];
+  const CO=['#4cc3ff','#ffc83d','#a78bfa','#2ee6a6','#ff4d8d','#5aa9ff','#ff8a5c'];
+  let b,p,sc,ln,over,paused,t,best=+get('tetris')||0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الخطوط: <b id="ln">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <canvas width="${C*S}" height="${R*S}" style="width:min(100%,240px);aspect-ratio:1/2"></canvas><p class="msg" id="m"></p>
+  <div class="tpad"><button data-k="L" aria-label="يسار">◀</button><button data-k="U" aria-label="لف">⟳</button><button data-k="R" aria-label="يمين">▶</button><button data-k="D" aria-label="تحت">▼</button><button data-k="H" aria-label="إسقاط">⏬</button></div>
+  <p class="sub">الأسهم للتحريك واللف، المسافة للإسقاط، P للإيقاف</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lnE=$(el,'#ln'),m=$(el,'#m');
+  const hit=(mx,x,y)=>mx.some((r,j)=>r.some((v,i)=>v&&(x+i<0||x+i>=C||y+j>=R||(y+j>=0&&b[y+j][x+i]))));
+  const rot=mx=>mx[0].map((_,i)=>mx.map(r=>r[i]).reverse());
+  function spawn(){const i=Math.random()*7|0;p={m:SH[i],c:CO[i],x:3,y:0};if(hit(p.m,p.x,p.y))finish()}
+  function finish(){over=true;m.textContent='خلصت! نقاطك '+sc;if(sc>best){best=sc;set('tetris',best);$(el,'#bs').textContent=best;if(sc>=500)confetti()}}
+  function lock(){
+    p.m.forEach((r,j)=>r.forEach((v,i)=>{if(v&&p.y+j>=0)b[p.y+j][p.x+i]=p.c}));
+    let n=0;b=b.filter(r=>r.some(v=>!v)||(n++,false));
+    while(b.length<R)b.unshift(Array(C).fill(0));
+    if(n){sc+=[0,100,300,500,800][n];ln+=n;scE.textContent=sc;lnE.textContent=ln}
+    spawn();
+  }
+  function step(){if(!hit(p.m,p.x,p.y+1))p.y++;else lock();draw()}
+  function loop(){clearTimeout(t);if(!over&&!paused)step();t=setTimeout(loop,Math.max(90,600-(ln/10|0)*55))}
+  function act(k){
+    if(over||paused)return;
+    if(k==='L'&&!hit(p.m,p.x-1,p.y))p.x--;
+    if(k==='R'&&!hit(p.m,p.x+1,p.y))p.x++;
+    if(k==='U'){const r=rot(p.m);for(const o of[0,-1,1,-2,2])if(!hit(r,p.x+o,p.y)){p.m=r;p.x+=o;break}}
+    if(k==='D')step();
+    if(k==='H'){while(!hit(p.m,p.x,p.y+1))p.y++;lock()}
+    draw();
+  }
+  function draw(){
+    c.fillStyle='#0b1226';c.fillRect(0,0,C*S,R*S);
+    const cell=(x,y,col)=>{c.fillStyle=col;c.beginPath();c.roundRect(x*S+1,y*S+1,S-2,S-2,5);c.fill()};
+    b.forEach((r,y)=>r.forEach((v,x)=>v&&cell(x,y,v)));
+    if(!over)p.m.forEach((r,j)=>r.forEach((v,i)=>v&&cell(p.x+i,p.y+j,p.c)));
+  }
+  function reset(){b=Array.from({length:R},()=>Array(C).fill(0));sc=ln=0;over=false;paused=false;scE.textContent=0;lnE.textContent=0;m.textContent='';spawn();draw();loop()}
+  const K={ArrowLeft:'L',a:'L',ArrowRight:'R',d:'R',ArrowUp:'U',w:'U',ArrowDown:'D',s:'D',' ':'H'};
+  const key=e=>{if(e.key==='p'){paused=!paused;m.textContent=paused?'متوقفة مؤقتًا':'';return}if(K[e.key]){e.preventDefault();act(K[e.key])}};
+  document.addEventListener('keydown',key);
+  el.querySelectorAll('.tpad button').forEach(x=>x.onclick=()=>act(x.dataset.k));
+  $(el,'#r').onclick=reset;reset();
+  return()=>{clearTimeout(t);over=true;document.removeEventListener('keydown',key)};
+}
+
+/* ---------- كاسحة الألغام ---------- */
+function mines(el){
+  const N=9,M=10,cols=['','#4cc3ff','#2ee6a6','#ff4d8d','#a78bfa','#ffc83d','#14b8a6','#fff','#aaa'];
+  let g,op,fg,over,first,sec,t,fm=false,best=+get('mines')||0;
+  el.innerHTML=`<div class="bar"><span>💣 <b id="f">${M}</b></span><span>⏱ <b id="tm">0</b></span><span>أفضل: <b id="bs">${best||'-'}</b></span></div>
+  <div class="ms" id="g"></div><p class="msg" id="m"></p><button class="btn" id="fm">وضع العلم: مقفول</button> <button class="btn" id="r">لعبة جديدة</button>
+  <p class="sub">كليك يمين على الكمبيوتر، أو فعّل وضع العلم على الموبايل</p>`;
+  const gE=$(el,'#g'),m=$(el,'#m'),tmE=$(el,'#tm'),bs=[];
+  for(let i=0;i<N*N;i++){const b=document.createElement('button');b.setAttribute('aria-label','مربع '+(i+1));b.onclick=()=>click(i);b.oncontextmenu=e=>{e.preventDefault();flag(i)};gE.append(b);bs.push(b)}
+  const nb=i=>{const x=i%N,y=i/N|0,r=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const a=x+dx,b=y+dy;if((dx||dy)&&a>=0&&b>=0&&a<N&&b<N)r.push(b*N+a)}return r};
+  function render(){
+    bs.forEach((b,i)=>{const show=op[i]||(over&&g[i]<0);
+      b.className=show?'o'+(g[i]<0?' bomb':''):'';
+      b.textContent=show?(g[i]<0?'💣':(g[i]||'')):(fg[i]?'🚩':'');
+      b.style.color=show&&g[i]>0?cols[g[i]]:'';});
+    $(el,'#f').textContent=M-fg.reduce((a,v)=>a+v,0);
+  }
+  function reset(){g=Array(N*N).fill(0);op=Array(N*N).fill(0);fg=Array(N*N).fill(0);over=false;first=true;sec=0;clearInterval(t);tmE.textContent=0;m.textContent='اضغط أي مربع للبدء';render()}
+  function place(s){let k=0;while(k<M){const i=Math.random()*N*N|0;if(i!==s&&g[i]>=0){g[i]=-1;k++}}
+    g.forEach((v,i)=>{if(v>=0)g[i]=nb(i).filter(j=>g[j]<0).length})}
+  function reveal(i){const st=[i];while(st.length){const k=st.pop();if(op[k]||fg[k])continue;op[k]=1;if(g[k]===0)st.push(...nb(k))}}
+  function flag(i){if(over||op[i])return;fg[i]^=1;render()}
+  function click(i){
+    if(over)return;if(fm){flag(i);return}
+    if(fg[i]||op[i])return;
+    if(first){first=false;place(i);t=setInterval(()=>{sec++;tmE.textContent=sec},1000);m.textContent=''}
+    if(g[i]<0){over=true;clearInterval(t);m.textContent='بوم! دوست على لغم';render();return}
+    reveal(i);
+    if(op.reduce((a,v)=>a+v,0)===N*N-M){over=true;clearInterval(t);m.textContent='برافو! كسحت الألغام في '+sec+' ثانية';
+      if(!best||sec<best){best=sec;set('mines',best);$(el,'#bs').textContent=best}confetti()}
+    render();
+  }
+  $(el,'#fm').onclick=e=>{fm=!fm;e.target.textContent='وضع العلم: '+(fm?'شغّال':'مقفول')};
+  $(el,'#r').onclick=reset;reset();
+  return()=>clearInterval(t);
+}
+
+/* ---------- 4 في صف ---------- */
+function c4(el){
+  let b,t,over,mode='ai',sc=[0,0,0];
+  el.innerHTML=`<div class="seg"><button data-m="ai" class="on">ضد الكمبيوتر</button><button data-m="2p">لاعبين</button></div>
+  <p class="msg" id="m"></p><div class="c4" id="b"></div><p class="sub" id="s"></p><button class="btn" id="r">جولة جديدة</button>`;
+  const D=[[0,1],[1,0],[1,1],[1,-1]],board=$(el,'#b'),m=$(el,'#m'),s=$(el,'#s');
+  function four(p,bd=b){for(let r=0;r<6;r++)for(let c=0;c<7;c++)for(const[dr,dc]of D){
+    const cs=[0,1,2,3].map(k=>[r+dr*k,c+dc*k]);
+    if(cs.every(([y,x])=>y>=0&&y<6&&x>=0&&x<7&&bd[y*7+x]===p))return cs.map(([y,x])=>y*7+x)}return null}
+  const row=(c,bd=b)=>{for(let r=5;r>=0;r--)if(!bd[r*7+c])return r;return -1};
+  function draw(w,msg){
+    board.innerHTML='';
+    b.forEach((v,i)=>{const e=document.createElement('button');e.className=(v?'p'+v:'')+(w&&w.includes(i)?' win':'');e.setAttribute('aria-label','عمود '+(i%7+1));e.onclick=()=>play(i%7);board.append(e)});
+    m.textContent=msg||(mode==='ai'?'دورك (الأحمر)':'دور '+(t===1?'الأحمر':'الأصفر'));
+    s.textContent=(mode==='ai'?'أنت ':'الأحمر ')+sc[0]+' · '+(mode==='ai'?'الكمبيوتر ':'الأصفر ')+sc[1]+' · تعادل '+sc[2];
+  }
+  function end(){
+    const w=four(t);
+    if(w){sc[t-1]++;over=true;draw(w,mode==='ai'?(t===1?'كسبت!':'الكمبيوتر كسب'):'كسب '+(t===1?'الأحمر':'الأصفر'));if(mode!=='ai'||t===1)confetti();return true}
+    if(b.every(Boolean)){sc[2]++;over=true;draw(null,'تعادل');return true}
+    return false;
+  }
+  function play(c){
+    if(over||(mode==='ai'&&t===2))return;
+    const r=row(c);if(r<0)return;
+    b[r*7+c]=t;if(end())return;t=3-t;draw();
+    if(mode==='ai'&&t===2)setTimeout(ai,400);
+  }
+  function ai(){
+    if(over)return;
+    const v=[0,1,2,3,4,5,6].filter(c=>row(c)>=0);
+    const test=p=>v.find(c=>{const bd=b.slice();bd[row(c)*7+c]=p;return four(p,bd)});
+    let c=test(2);if(c===undefined)c=test(1);
+    if(c===undefined){v.sort((x,y)=>Math.abs(x-3)-Math.abs(y-3)+(Math.random()-.5)*2.5);c=v[0]}
+    b[row(c)*7+c]=2;if(end())return;t=1;draw();
+  }
+  function reset(){b=Array(42).fill(0);t=1;over=false;draw()}
+  el.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>{mode=x.dataset.m;el.querySelectorAll('.seg button').forEach(y=>y.classList.toggle('on',y===x));sc=[0,0,0];reset()});
+  $(el,'#r').onclick=reset;reset();
+}
+
+/* ---------- سايمون ---------- */
+function simon(el){
+  const col=['#ff4d8d','#ffc83d','#2ee6a6','#4cc3ff'],fr=[262,330,392,523];
+  let seq=[],pos=0,play=false,ac,tms=[],best=+get('simon')||0;
+  el.innerHTML=`<div class="bar"><span>الجولة: <b id="rd">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="sm">${col.map((c,i)=>`<button style="--c:${c}" data-i="${i}" aria-label="لون ${i+1}"></button>`).join('')}</div>
+  <p class="msg" id="m">اضغط ابدأ وافتكر الترتيب</p><button class="btn" id="st">ابدأ</button>`;
+  const pads=[...el.querySelectorAll('.sm button')],m=$(el,'#m'),rd=$(el,'#rd');
+  const beep=f=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.3);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)}catch(e){}};
+  function flash(i){pads[i].classList.add('lit');beep(fr[i]);tms.push(setTimeout(()=>pads[i].classList.remove('lit'),300))}
+  function next(){
+    seq.push(Math.random()*4|0);pos=0;play=false;m.textContent='اتفرّج كويس...';
+    seq.forEach((v,k)=>tms.push(setTimeout(()=>flash(v),700+k*600)));
+    tms.push(setTimeout(()=>{play=true;m.textContent='دورك!'},700+seq.length*600));
+  }
+  pads.forEach((b,i)=>b.onclick=()=>{
+    if(!play)return;flash(i);
+    if(i!==seq[pos]){play=false;const r=seq.length-1;m.textContent='غلط! وصلت للجولة '+r;
+      if(r>best){best=r;set('simon',best);$(el,'#bs').textContent=best;if(r>=6)confetti()}return}
+    if(++pos===seq.length){play=false;rd.textContent=seq.length;m.textContent='تمام!';tms.push(setTimeout(next,900))}
+  });
+  $(el,'#st').onclick=()=>{tms.forEach(clearTimeout);tms=[];seq=[];rd.textContent=0;next()};
+  return()=>tms.forEach(clearTimeout);
+}
+
+/* ---------- لعبة الأرقام المتحركة ---------- */
+function slide(el){
+  let n=4,a,mv,over;
+  el.innerHTML=`<div class="seg"><button data-n="3">3×3</button><button data-n="4" class="on">4×4</button></div>
+  <div class="bar" style="margin-top:12px"><span>الحركات: <b id="mv">0</b></span><span>أفضل: <b id="bs">-</b></span></div>
+  <div class="sl" id="g"></div><p class="msg" id="m"></p><button class="btn" id="r">اخلط من جديد</button>`;
+  const gE=$(el,'#g'),m=$(el,'#m'),mvE=$(el,'#mv');
+  function render(){
+    const bst=+get('slide'+n)||0;$(el,'#bs').textContent=bst||'-';mvE.textContent=mv;
+    gE.style.gridTemplateColumns=`repeat(${n},1fr)`;gE.innerHTML='';
+    a.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v||'';b.className=v?'':'z';b.onclick=()=>tap(i);gE.append(b)});
+  }
+  function reset(){
+    a=[...Array(n*n).keys()].map(i=>(i+1)%(n*n));
+    let z=n*n-1,prev=-1;
+    for(let k=0;k<n*n*30;k++){const x=z%n,y=z/n|0,o=[];
+      if(x>0)o.push(z-1);if(x<n-1)o.push(z+1);if(y>0)o.push(z-n);if(y<n-1)o.push(z+n);
+      const c=o.filter(i=>i!==prev),q=c[Math.random()*c.length|0];a[z]=a[q];a[q]=0;prev=z;z=q}
+    mv=0;over=false;m.textContent='رتّب الأرقام من 1 لآخر رقم';render();
+  }
+  function tap(i){
+    if(over||!a[i])return;
+    const z=a.indexOf(0);
+    if(Math.abs(i%n-z%n)+Math.abs((i/n|0)-(z/n|0))!==1)return;
+    a[z]=a[i];a[i]=0;mv++;
+    if(a.every((v,k)=>v===(k+1)%(n*n))){over=true;m.textContent='برافو! رتّبتها في '+mv+' حركة';
+      const bst=+get('slide'+n)||0;if(!bst||mv<bst)set('slide'+n,mv);confetti()}
+    render();
+  }
+  el.querySelectorAll('.seg button').forEach(x=>x.onclick=()=>{n=+x.dataset.n;el.querySelectorAll('.seg button').forEach(y=>y.classList.toggle('on',y===x));reset()});
+  $(el,'#r').onclick=reset;reset();
+}
+
+/* ---------- كسر الطوب ---------- */
+function breakout(el){
+  const W=360,H=480,PW=76,BW=W/8,BH=18,PY=H-28,CL=['#ff4d8d','#ff8a5c','#ffc83d','#2ee6a6','#4cc3ff'];
+  let best=+get('breakout')||0,px,bx,by,vx,vy,br,sc,lv,st,kd={};
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الأرواح: <b id="lv">3</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="كسر الطوب"></canvas>
+  <p class="sub">حرّك الماوس أو اسحب بصباعك أو استخدم الأسهم. المسافة أو الضغط لإطلاق الكرة</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lvE=$(el,'#lv');
+  function serve(){st=0;vx=0;vy=0;bx=px;by=PY-8}
+  function reset(){px=W/2;br=[];for(let r=0;r<5;r++)for(let i=0;i<8;i++)br.push({x:i*BW+2,y:50+r*(BH+4),a:1,c:CL[r]});sc=0;lv=3;scE.textContent=0;lvE.textContent=3;serve();draw()}
+  function launch(){if(st===0){st=1;vx=(Math.random()<.5?-1:1)*2.6;vy=-4.6}else if(st>1)reset()}
+  function end(win){if(sc>best){best=sc;set('breakout',best);$(el,'#bs').textContent=best}if(win||sc>=150)confetti()}
+  function tick(){
+    if(kd.ArrowLeft||kd.a)px-=6;if(kd.ArrowRight||kd.d)px+=6;
+    px=Math.max(PW/2,Math.min(W-PW/2,px));
+    if(st===0)bx=px;
+    if(st===1){
+      bx+=vx;by+=vy;
+      if(bx<6||bx>W-6){vx=-vx;bx=Math.max(6,Math.min(W-6,bx))}
+      if(by<6){vy=Math.abs(vy);by=6}
+      if(vy>0&&by+6>=PY&&by<PY+10&&bx>px-PW/2-4&&bx<px+PW/2+4){vy=-Math.abs(vy);vx=(bx-px)/(PW/2)*4.6}
+      for(const b of br){if(b.a&&bx>b.x&&bx<b.x+BW-4&&by>b.y&&by<b.y+BH){b.a=0;vy=-vy;sc+=10;scE.textContent=sc;break}}
+      if(!br.some(b=>b.a)){st=3;end(true)}
+      else if(by>H){lv--;lvE.textContent=lv;if(lv<=0){st=2;end(false)}else serve()}
+    }
+    draw();
+  }
+  function draw(){
+    c.fillStyle='#0b1226';c.fillRect(0,0,W,H);
+    br.forEach(b=>{if(b.a){c.fillStyle=b.c;c.beginPath();c.roundRect(b.x,b.y,BW-4,BH,5);c.fill()}});
+    c.fillStyle='#f3f1ff';c.beginPath();c.roundRect(px-PW/2,PY,PW,10,5);c.fill();
+    c.fillStyle='#ffc83d';c.beginPath();c.arc(bx,by,6,0,7);c.fill();
+    c.fillStyle='#fff';c.textAlign='center';c.font="700 20px Tajawal,sans-serif";
+    if(st===0)c.fillText('اضغط للإطلاق',W/2,H/2+60);
+    if(st===2)c.fillText('خلصت الأرواح! اضغط للإعادة',W/2,H/2+60);
+    if(st===3)c.fillText('كسبت! اضغط للإعادة',W/2,H/2+60);
+  }
+  const mv=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*W};
+  cv.addEventListener('pointermove',mv);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();mv(e);launch()});
+  const kdn=e=>{if(e.key===' '){e.preventDefault();launch()}else if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){e.preventDefault();kd[e.key]=1}};
+  const kup=e=>{kd[e.key]=0};
+  document.addEventListener('keydown',kdn);document.addEventListener('keyup',kup);
+  const t=setInterval(tick,1000/60);
+  $(el,'#r').onclick=reset;reset();
+  return()=>{clearInterval(t);document.removeEventListener('keydown',kdn);document.removeEventListener('keyup',kup)};
+}
+
+/* ---------- اختبار ردة الفعل ---------- */
+function reaction(el){
+  let st=0,t0,tm,list=[],best=+get('react')||0;
+  el.innerHTML=`<div class="bar"><span>آخر نتيجة: <b id="la">-</b></span><span>أفضل: <b id="bs">${best?best+' م.ث':'-'}</b></span></div>
+  <button class="rx" id="rx">اضغط للبدء</button><p class="sub" id="av">لما اللون يبقى أخضر، اضغط بأسرع ما تقدر</p>`;
+  const rx=$(el,'#rx');
+  function paint(bg,txt,col){rx.style.background=bg;rx.style.color=col||'';rx.textContent=txt}
+  rx.onpointerdown=e=>{
+    e.preventDefault();
+    if(st===0){st=1;paint('#ff4d8d','استنى اللون الأخضر...','#101a2e');tm=setTimeout(()=>{st=2;t0=performance.now();paint('#2ee6a6','دلوقتي!','#101a2e')},1500+Math.random()*2500)}
+    else if(st===1){clearTimeout(tm);st=0;paint('','بدري! اضغط عشان تجرّب تاني')}
+    else{
+      const ms=Math.round(performance.now()-t0);st=0;list.push(ms);if(list.length>5)list.shift();
+      $(el,'#la').textContent=ms+' م.ث';
+      $(el,'#av').textContent='متوسط آخر '+list.length+' محاولات: '+Math.round(list.reduce((a,b)=>a+b,0)/list.length)+' م.ث';
+      paint('',ms+' م.ث. اضغط للمحاولة تاني');
+      if(!best||ms<best){best=ms;set('react',best);$(el,'#bs').textContent=best+' م.ث';if(ms<300)confetti()}
+    }
+  };
+  return()=>clearTimeout(tm);
+}
+
+/* ---------- الكلمة المخفية ---------- */
+function hang(el){
+  const D={'حيوان':[['قطة','حيوان أليف بيموء وبيحب اللبن'],['حصان','حيوان سريع بنركبه'],['جمل','سفينة الصحرا'],['فيل','أكبر حيوان بري وله خرطوم'],['نمر','حيوان مفترس جسمه مخطط'],['بقرة','بتدينا اللبن'],['عصفور','بيطير وبيزقزق'],['ارنب','ودانه طويلة وبيحب الجزر'],['غزال','حيوان رشيق وسريع'],['ثعلب','مشهور بالمكر'],['دلفين','حيوان ذكي بيعيش في البحر'],['زرافة','أطول حيوان في العالم'],['دجاجة','بتبيض'],['سمكة','بتعيش في الميه']],
+    'فاكهة':[['تفاح','أحمر أو أخضر، ومشهور إنه بيبعد الدكتور'],['موز','أصفر وقشرته بتزلّق'],['عنب','بيتعمل منه الزبيب'],['رمان','حباته حمرا زي الياقوت'],['مشمش','بيتعمل منه قمر الدين'],['خوخ','فاكهة صيفي ملمسها ناعم'],['تين','حلو وبيتجفف'],['فراولة','حمرا وصغيرة وبذورها من برة'],['بطيخ','أخضر من برة وأحمر من جوه'],['مانجو','ملكة الفاكهة في الصيف'],['برتقال','غني بفيتامين سي'],['ليمون','حامض وبنعصره'],['جوافة','ريحتها مميزة جدًا']],
+    'بلد':[['مصر','بلد الأهرامات'],['السعودية','فيها مكة والمدينة'],['المغرب','عاصمتها الرباط'],['تونس','عاصمتها بنفس اسمها'],['لبنان','بلد الأرز'],['سوريا','عاصمتها دمشق'],['فلسطين','فيها القدس'],['الكويت','دولة خليجية عاصمتها بنفس اسمها'],['قطر','عاصمتها الدوحة'],['العراق','بلد النهرين'],['الاردن','عاصمتها عمّان وفيها البتراء'],['السودان','النيل الأبيض والأزرق بيتقابلوا فيه'],['اليمن','عاصمتها صنعاء'],['ليبيا','عاصمتها طرابلس']],
+    'حاجة':[['كتاب','بتقراه وله صفحات'],['قلم','بنكتب بيه'],['مدرسة','بنتعلم فيها'],['سيارة','بتمشي على أربع عجلات'],['طيارة','بتسافر بيها في الجو'],['هاتف','بنتصل بيه'],['كمبيوتر','جهاز فيه شاشة وكيبورد'],['شباك','بتتفرج منه على الشارع'],['مفتاح','بيفتح الباب'],['ساعة','بتعرف منها الوقت'],['كرسي','بنقعد عليه'],['مكتب','بنذاكر أو نشتغل عليه'],['حقيبة','بنشيل فيها حاجتنا']]};
+  const L='ابتثجحخدذرزسشصضطظعغفقكلمنهوية'.split('');
+  let w,cl,hs,cat,got,wrong,over,streak=0,best=+get('hang')||0;
+  el.innerHTML=`<div class="bar"><span>الأرواح: <b id="lv"></b></span><span>سلسلة فوز: <b id="st">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <p class="sub" id="ct"></p><p class="msg" id="hint" style="font-size:16px;color:var(--amber)"></p><div class="hw" id="hw"></div><p class="msg" id="m"></p><div class="kb" id="kb"></div><button class="btn" id="hn">تلميح 💡</button> <button class="btn" id="r">كلمة جديدة</button>`;
+  const hw=$(el,'#hw'),kb=$(el,'#kb'),m=$(el,'#m'),kbs={};
+  L.forEach(l=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>pick(l);kb.append(b);kbs[l]=b});
+  const norm=x=>x.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+  function render(){
+    hw.innerHTML='';[...w].forEach(l=>{const sp=document.createElement('span');sp.textContent=got.has(l)||over&&!got.has(l)&&wrong>=6?l:'';if(over&&wrong>=6&&!got.has(l))sp.style.color='var(--pink)';hw.append(sp)});
+    $(el,'#lv').textContent='❤️'.repeat(6-wrong)+'🖤'.repeat(wrong);$(el,'#st').textContent=streak;
+  }
+  function pick(l){
+    if(over||got.has(l)||kbs[l].disabled)return;
+    kbs[l].disabled=true;
+    if(w.includes(l)){got.add(l);if([...w].every(x=>got.has(x))){over=true;streak++;m.textContent='برافو! الكلمة '+w;if(streak>best){best=streak;set('hang',best);$(el,'#bs').textContent=best}confetti()}}
+    else{wrong++;if(wrong>=6){over=true;streak=0;m.textContent='خسرت! الكلمة كانت '+w}}
+    render();
+  }
+  function reset(){
+    const cs=Object.keys(D);cat=cs[Math.random()*cs.length|0];const pr=D[cat][Math.random()*D[cat].length|0];w=norm(pr[0]);cl=pr[1];hs=0;$(el,'#hint').textContent='';$(el,'#hn').textContent='تلميح 💡';
+    got=new Set();wrong=0;over=false;m.textContent='';$(el,'#ct').textContent='التصنيف: '+cat;
+    Object.values(kbs).forEach(b=>b.disabled=false);render();
+  }
+  $(el,'#hn').onclick=()=>{
+    if(over)return;
+    if(hs===0){hs=1;$(el,'#hint').textContent='💡 '+cl;$(el,'#hn').textContent='اكشف حرف (بتخسر روح)';return}
+    if(wrong>=5){m.textContent='أرواحك مش كفاية للتلميح ده';return}
+    const r=[...new Set([...w])].filter(x=>!got.has(x));if(!r.length)return;
+    const l=r[Math.random()*r.length|0];wrong++;kbs[l].disabled=true;got.add(l);m.textContent='';
+    if([...w].every(x=>got.has(x))){over=true;streak++;m.textContent='برافو! الكلمة '+w;if(streak>best){best=streak;set('hang',best);$(el,'#bs').textContent=best}confetti()}
+    render();
+  };
+  const key=e=>{const l=norm(e.key);if(L.includes(l))pick(l)};
+  document.addEventListener('keydown',key);
+  $(el,'#r').onclick=()=>{if(!over)streak=0;reset()};reset();
+  return()=>document.removeEventListener('keydown',key);
+}
+
+/* ---------- لعبة الألوان ---------- */
+function stroop(el){
+  const C=[['أحمر','#ff4d8d'],['أخضر','#2ee6a6'],['أزرق','#4cc3ff'],['أصفر','#ffc83d']];
+  let sc=0,time=30,run=false,ink,t,best=+get('stroop')||0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الوقت: <b id="tm">30</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="bigq" id="w" style="direction:rtl">؟</div>
+  <div class="sw">${C.map((c,i)=>`<button style="--c:${c[1]}" data-i="${i}" aria-label="${c[0]}"></button>`).join('')}</div>
+  <p class="msg" id="m">اضغط على لون الحروف، مش الكلمة المكتوبة</p><button class="btn" id="st">ابدأ</button>`;
+  const w=$(el,'#w'),scE=$(el,'#sc'),tmE=$(el,'#tm'),m=$(el,'#m');
+  function nextW(){const a=Math.random()*4|0,b=Math.random()<.75?(a+1+(Math.random()*3|0))%4:a;ink=b;w.textContent=C[a][0];w.style.color=C[b][1]}
+  function end(){run=false;clearInterval(t);w.textContent='؟';w.style.color='';m.textContent='خلص الوقت! نقاطك '+sc;
+    if(sc>best){best=sc;set('stroop',best);$(el,'#bs').textContent=best;if(sc>=10)confetti()}}
+  el.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>{
+    if(!run)return;sc=+b.dataset.i===ink?sc+1:Math.max(0,sc-1);scE.textContent=sc;nextW()});
+  $(el,'#st').onclick=()=>{clearInterval(t);sc=0;time=30;run=true;scE.textContent=0;tmE.textContent=30;m.textContent='';nextW();
+    t=setInterval(()=>{time--;tmE.textContent=time;if(time<=0)end()},1000)};
+  return()=>{run=false;clearInterval(t)};
+}
+
+/* ---------- حسابات سريعة ---------- */
+function mathq(el){
+  let sc=0,time=30,run=false,ans,t,best=+get('math')||0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الوقت: <b id="tm">30</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="bigq" id="q">؟</div><div class="opts" id="o"></div><p class="msg" id="m">حل أكبر عدد من المسائل في 30 ثانية</p><button class="btn" id="st">ابدأ</button>`;
+  const q=$(el,'#q'),o=$(el,'#o'),scE=$(el,'#sc'),tmE=$(el,'#tm'),m=$(el,'#m');
+  const R=(a,b)=>a+(Math.random()*(b-a+1)|0);
+  function gen(){
+    const lv=sc/5|0,op=['+','-','×'][R(0,2)];let a,b;
+    if(op==='+'){a=R(2,12+lv*10);b=R(2,12+lv*10);ans=a+b}
+    else if(op==='-'){a=R(5,20+lv*10);b=R(1,a);ans=a-b}
+    else{a=R(2,6+lv);b=R(2,9);ans=a*b}
+    q.textContent=`${a} ${op} ${b}`;
+    const set=new Set([ans]);while(set.size<4){const v=ans+R(1,10)*(Math.random()<.5?-1:1);if(v>=0)set.add(v)}
+    o.innerHTML='';[...set].sort(()=>Math.random()-.5).forEach(v=>{const bt=document.createElement('button');bt.textContent=v;bt.onclick=()=>pick(v);o.append(bt)});
+  }
+  function pick(v){if(!run)return;if(v===ans){sc++;m.textContent=''}else{sc=Math.max(0,sc-1);m.textContent='غلط! الإجابة '+ans}scE.textContent=sc;gen()}
+  function end(){run=false;clearInterval(t);o.innerHTML='';q.textContent='؟';m.textContent='خلص الوقت! نقاطك '+sc;
+    if(sc>best){best=sc;set('math',best);$(el,'#bs').textContent=best;if(sc>=10)confetti()}}
+  $(el,'#st').onclick=()=>{clearInterval(t);sc=0;time=30;run=true;scE.textContent=0;tmE.textContent=30;m.textContent='';gen();
+    t=setInterval(()=>{time--;tmE.textContent=time;if(time<=0)end()},1000)};
+  return()=>{run=false;clearInterval(t)};
+}
+
+/* ---------- أطفئ الأنوار ---------- */
+function lights(el){
+  const n=5;let b,mv,over,best=+get('lights')||0;
+  el.innerHTML=`<div class="bar"><span>الحركات: <b id="mv">0</b></span><span>أفضل: <b id="bs">${best||'-'}</b></span></div>
+  <div class="lg" id="g"></div><p class="msg" id="m">اطفي كل الأنوار</p><button class="btn" id="r">لعبة جديدة</button>`;
+  const g=$(el,'#g'),m=$(el,'#m');
+  function press(i){const x=i%n,y=i/n|0;[[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const a=x+dx,c=y+dy;if(a>=0&&c>=0&&a<n&&c<n)b[c*n+a]^=1})}
+  function render(){g.innerHTML='';b.forEach((v,i)=>{const e=document.createElement('button');e.className=v?'on':'';e.setAttribute('aria-label','لمبة '+(i+1));e.onclick=()=>tap(i);g.append(e)});$(el,'#mv').textContent=mv}
+  function reset(){do{b=Array(n*n).fill(0);for(let k=0;k<14;k++)press(Math.random()*n*n|0)}while(!b.some(Boolean));mv=0;over=false;m.textContent='اطفي كل الأنوار. كل ضغطة بتغيّر الجيران';render()}
+  function tap(i){if(over)return;press(i);mv++;
+    if(!b.some(Boolean)){over=true;m.textContent='برافو! طفيتها في '+mv+' حركة';if(!best||mv<best){best=mv;set('lights',best);$(el,'#bs').textContent=best}confetti()}
+    render()}
+  $(el,'#r').onclick=reset;reset();
+}
+
+/* ---------- سودوكو ---------- */
+function sudoku(el){
+  let sol,g,fx,sel=-1,t0,over,best=+get('sudoku')||0;
+  const sh=a=>a.sort(()=>Math.random()-.5);
+  el.innerHTML=`<div class="bar"><span>أفضل وقت: <b id="bs">${best?best+' ث':'-'}</b></span></div><div class="sd" id="sd"></div>
+  <div class="np">${[1,2,3,4].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button data-n="0" aria-label="مسح">⌫</button></div>
+  <p class="msg" id="m"></p><button class="btn" id="r">لعبة جديدة</button>`;
+  const sd=$(el,'#sd'),m=$(el,'#m');
+  function render(){
+    sd.innerHTML='';
+    for(let bx=0;bx<4;bx++){const box=document.createElement('div');
+      for(let k=0;k<4;k++){const r=(bx/2|0)*2+(k/2|0),c=(bx%2)*2+k%2,i=r*4+c;
+        const e=document.createElement('button');e.textContent=g[i]||'';
+        e.className=(fx[i]?'fx ':'')+(sel===i?'sel ':'')+(g[i]&&g[i]!==sol[i]?'bad':'');
+        e.setAttribute('aria-label','خانة '+(i+1));e.onclick=()=>{sel=i;render()};box.append(e)}
+      sd.append(box)}
+  }
+  function reset(){
+    const p=sh([0,1,2,3]),ro=sh([0,1]).flatMap(b=>sh([0,1]).map(x=>b*2+x)),co=sh([0,1]).flatMap(b=>sh([0,1]).map(x=>b*2+x));
+    sol=[];for(let r=0;r<4;r++)for(let c=0;c<4;c++)sol[r*4+c]=p[(ro[r]*2+(ro[r]/2|0)+co[c])%4]+1;
+    g=sol.slice();sh([...Array(16).keys()]).slice(0,9).forEach(i=>g[i]=0);fx=g.map(v=>v>0);
+    sel=-1;over=false;t0=Date.now();m.textContent='املا كل صف وعمود وكل مربع صغير بالأرقام من 1 لـ 4';render();
+  }
+  function put(v){
+    if(over||sel<0||fx[sel])return;g[sel]=v;
+    if(g.every((x,i)=>x===sol[i])){over=true;const t=Math.round((Date.now()-t0)/1000);m.textContent='برافو! خلصتها في '+t+' ثانية';
+      if(!best||t<best){best=t;set('sudoku',best);$(el,'#bs').textContent=best+' ث'}confetti()}
+    render();
+  }
+  el.querySelectorAll('.np button').forEach(b=>b.onclick=()=>put(+b.dataset.n));
+  const key=e=>{if('1234'.includes(e.key)&&e.key)put(+e.key);if(e.key==='Backspace'||e.key==='0')put(0)};
+  document.addEventListener('keydown',key);
+  $(el,'#r').onclick=reset;reset();
+  return()=>document.removeEventListener('keydown',key);
+}
+
+/* ---------- سرعة الضغط ---------- */
+function taps(el){
+  let n=0,st=0,time=10,t,best=+get('taps')||0;
+  el.innerHTML=`<div class="bar"><span>الضغطات: <b id="n">0</b></span><span>الوقت: <b id="tm">10.0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <button class="rx" id="tb">اضغط للبدء</button><p class="sub">اضغط أكتر عدد مرات في ١٠ ثواني</p>`;
+  const tb=$(el,'#tb'),nE=$(el,'#n'),tmE=$(el,'#tm');
+  tb.onpointerdown=e=>{
+    e.preventDefault();
+    if(st===2){st=0;n=0;nE.textContent=0;tmE.textContent='10.0';tb.textContent='اضغط للبدء';return}
+    if(st===0){st=1;time=10;t=setInterval(()=>{time-=.1;tmE.textContent=Math.max(0,time).toFixed(1);
+      if(time<=.05){clearInterval(t);st=2;tb.textContent=n+' ضغطة! اضغط للإعادة';
+        if(n>best){best=n;set('taps',best);$(el,'#bs').textContent=best;if(n>=50)confetti()}}},100)}
+    n++;nE.textContent=n;if(st===1)tb.textContent='كمّل!';
+  };
+  return()=>clearInterval(t);
+}
+
+/* ---------- بينج بونج ---------- */
+function pong(el){
+  const W=360,H=480,PW=70,PY=H-30;
+  let px=W/2,ax=W/2,bx,by,vx,vy,ps,as,st,wins=+get('pong')||0,kd={};
+  el.innerHTML=`<div class="bar"><span>إنت: <b id="ps">0</b></span><span>الكمبيوتر: <b id="as">0</b></span><span>انتصاراتك: <b id="bs">${wins}</b></span></div>
+  <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="بينج بونج"></canvas>
+  <p class="sub">حرّك الماوس أو بصباعك أو الأسهم. أول واحد يوصل ٥ نقاط بيكسب</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  const cv=$(el,'canvas'),c=cv.getContext('2d'),psE=$(el,'#ps'),asE=$(el,'#as');
+  function serve(d){bx=W/2;by=H/2;vx=(Math.random()-.5)*4;vy=3.6*d;st=0}
+  function reset(){ps=as=0;psE.textContent=0;asE.textContent=0;serve(1);draw()}
+  function launch(){if(st===0)st=1;else if(st===2)reset()}
+  function tick(){
+    if(kd.ArrowLeft||kd.a)px-=6;if(kd.ArrowRight||kd.d)px+=6;
+    px=Math.max(PW/2,Math.min(W-PW/2,px));
+    ax+=Math.max(-3.2,Math.min(3.2,(vy<0?bx:W/2)-ax));
+    if(st===1){
+      bx+=vx;by+=vy;
+      if(bx<6||bx>W-6){vx=-vx;bx=Math.max(6,Math.min(W-6,bx))}
+      if(vy>0&&by+6>=PY&&by<PY+12&&Math.abs(bx-px)<PW/2+5){vy=-Math.min(9,vy*1.06);vx=(bx-px)/(PW/2)*5}
+      if(vy<0&&by-6<=32&&by>16&&Math.abs(bx-ax)<PW/2+5){vy=Math.min(9,-vy*1.04);vx=(bx-ax)/(PW/2)*5}
+      if(by>H){as++;asE.textContent=as;serve(-1)}
+      else if(by<0){ps++;psE.textContent=ps;serve(1)}
+      if(ps>=5||as>=5){st=2;if(ps>=5){wins++;set('pong',wins);$(el,'#bs').textContent=wins;confetti()}}
+    }
+    draw();
+  }
+  function draw(){
+    c.fillStyle='#0b1226';c.fillRect(0,0,W,H);
+    c.strokeStyle='rgba(255,255,255,.15)';c.setLineDash([8,8]);c.beginPath();c.moveTo(0,H/2);c.lineTo(W,H/2);c.stroke();c.setLineDash([]);
+    c.fillStyle='#ff4d8d';c.beginPath();c.roundRect(ax-PW/2,22,PW,10,5);c.fill();
+    c.fillStyle='#2ee6a6';c.beginPath();c.roundRect(px-PW/2,PY,PW,10,5);c.fill();
+    c.fillStyle='#ffc83d';c.beginPath();c.arc(bx,by,6,0,7);c.fill();
+    c.fillStyle='#fff';c.textAlign='center';c.font="700 20px Tajawal,sans-serif";
+    if(st===0)c.fillText('اضغط للإطلاق',W/2,H/2+50);
+    if(st===2)c.fillText(ps>=5?'كسبت! اضغط للإعادة':'الكمبيوتر كسب. اضغط للإعادة',W/2,H/2+50);
+  }
+  const mv=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*W};
+  cv.addEventListener('pointermove',mv);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();mv(e);launch()});
+  const kdn=e=>{if(e.key===' '){e.preventDefault();launch()}else if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){e.preventDefault();kd[e.key]=1}};
+  const kup=e=>{kd[e.key]=0};
+  document.addEventListener('keydown',kdn);document.addEventListener('keyup',kup);
+  const t=setInterval(tick,1000/60);
+  $(el,'#r').onclick=reset;reset();
+  return()=>{clearInterval(t);document.removeEventListener('keydown',kdn);document.removeEventListener('keyup',kup)};
+}
+
+/* ---------- تفادى الصخور ---------- */
+function dodge(el){
+  const W=360,H=480,PY=H-34;
+  let px=W/2,rocks=[],fr=0,st=0,best=+get('dodge')||0,kd={};
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="تفادى الصخور"></canvas>
+  <p class="sub">حرّك الصاروخ بالماوس أو بصباعك أو الأسهم وتفادى الصخور</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),score=()=>fr/6|0;
+  function reset(){px=W/2;rocks=[];fr=0;st=0;scE.textContent=0;draw()}
+  function go(){if(st===0)st=1;else if(st===2)reset()}
+  function tick(){
+    if(kd.ArrowLeft||kd.a)px-=6;if(kd.ArrowRight||kd.d)px+=6;
+    px=Math.max(18,Math.min(W-18,px));
+    if(st===1){
+      fr++;
+      if(fr%Math.max(12,34-(fr/150|0))===0)rocks.push({x:14+Math.random()*(W-28),y:-16,r:9+Math.random()*9,v:2.6+fr/700+Math.random()*1.4});
+      rocks.forEach(k=>k.y+=k.v);rocks=rocks.filter(k=>k.y<H+20);
+      scE.textContent=score();
+      if(rocks.some(k=>Math.hypot(k.x-px,k.y-PY)<k.r+11)){st=2;if(score()>best){best=score();set('dodge',best);$(el,'#bs').textContent=best;if(best>=30)confetti()}}
+    }
+    draw();
+  }
+  function draw(){
+    c.fillStyle='#0b1226';c.fillRect(0,0,W,H);
+    rocks.forEach(k=>{c.fillStyle='#94a3b8';c.beginPath();c.arc(k.x,k.y,k.r,0,7);c.fill();c.fillStyle='#64748b';c.beginPath();c.arc(k.x-k.r/3,k.y-k.r/4,k.r/4,0,7);c.fill()});
+    c.textAlign='center';c.font='30px sans-serif';c.fillText('🚀',px,PY+10);
+    c.fillStyle='#fff';c.font="700 20px Tajawal,sans-serif";
+    if(st===0)c.fillText('اضغط للبدء',W/2,H/2);
+    if(st===2)c.fillText('اتخبطت! اضغط للإعادة',W/2,H/2);
+  }
+  const mv=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*W};
+  cv.addEventListener('pointermove',mv);
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();mv(e);go()});
+  const kdn=e=>{if(e.key===' '){e.preventDefault();go()}else if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){e.preventDefault();kd[e.key]=1}};
+  const kup=e=>{kd[e.key]=0};
+  document.addEventListener('keydown',kdn);document.addEventListener('keyup',kup);
+  const t=setInterval(tick,1000/60);
+  $(el,'#r').onclick=reset;reset();
+  return()=>{clearInterval(t);document.removeEventListener('keydown',kdn);document.removeEventListener('keyup',kup)};
+}
+
+/* ---------- ذاكرة الأرقام ---------- */
+function nummem(el){
+  let lv=0,num='',tm,best=+get('nummem')||0,ready=false;
+  el.innerHTML=`<div class="bar"><span>المستوى: <b id="lv">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="bigq" id="d" style="letter-spacing:6px">؟</div>
+  <div class="gs"><input id="in" type="text" inputmode="numeric" autocomplete="off" placeholder="اكتب الرقم" aria-label="الرقم" disabled><button class="btn" id="go" disabled>تأكيد</button></div>
+  <p class="msg" id="m">اضغط ابدأ وافتكر الرقم</p><button class="btn" id="st">ابدأ</button>`;
+  const d=$(el,'#d'),inp=$(el,'#in'),m=$(el,'#m'),goB=$(el,'#go');
+  const lock=v=>{inp.disabled=v;goB.disabled=v};
+  function round(){
+    lv++;$(el,'#lv').textContent=lv;num='';for(let i=0;i<lv+2;i++)num+=Math.random()*10|0;
+    d.textContent=num;lock(true);inp.value='';m.textContent='افتكر الرقم...';ready=false;
+    tm=setTimeout(()=>{d.textContent='؟';lock(false);m.textContent='اكتب الرقم';ready=true;inp.focus()},900+lv*450);
+  }
+  function check(){
+    if(!ready)return;ready=false;lock(true);
+    if(inp.value.trim()===num){m.textContent='صح!';tm=setTimeout(round,700)}
+    else{const r=lv-1;d.textContent=num;m.textContent='غلط! وصلت للمستوى '+r;
+      if(r>best){best=r;set('nummem',best);$(el,'#bs').textContent=best;if(r>=6)confetti()}}
+  }
+  goB.onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};
+  $(el,'#st').onclick=()=>{clearTimeout(tm);lv=0;round()};
+  return()=>clearTimeout(tm);
+}
+
+/* ---------- لاقي المختلف ---------- */
+function odd(el){
+  let sc=0,time=30,run=false,t,oi,best=+get('odd')||0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الوقت: <b id="tm">30</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="og" id="g"></div><p class="msg" id="m">دوّر على المربع المختلف في اللون. الغلطة بتخصم ٣ ثواني</p><button class="btn" id="st">ابدأ</button>`;
+  const g=$(el,'#g'),scE=$(el,'#sc'),tmE=$(el,'#tm'),m=$(el,'#m');
+  function gen(){
+    const n=Math.min(7,2+(sc/3|0)),diff=Math.max(4,20-sc),hue=Math.random()*360|0;oi=Math.random()*n*n|0;
+    g.style.gridTemplateColumns=`repeat(${n},1fr)`;g.innerHTML='';
+    for(let i=0;i<n*n;i++){const b=document.createElement('button');b.style.background=`hsl(${hue} 65% ${i===oi?55+diff:55}%)`;b.setAttribute('aria-label','مربع '+(i+1));b.onclick=()=>pick(i);g.append(b)}
+  }
+  function pick(i){if(!run)return;if(i===oi){sc++;scE.textContent=sc}else{time=Math.max(0,time-3);tmE.textContent=time}gen()}
+  function end(){run=false;clearInterval(t);g.innerHTML='';m.textContent='خلص الوقت! نقاطك '+sc;if(sc>best){best=sc;set('odd',best);$(el,'#bs').textContent=best;if(sc>=12)confetti()}}
+  $(el,'#st').onclick=()=>{clearInterval(t);sc=0;time=30;run=true;scE.textContent=0;tmE.textContent=30;m.textContent='';gen();
+    t=setInterval(()=>{time--;tmE.textContent=Math.max(0,time);if(time<=0)end()},1000)};
+  return()=>{run=false;clearInterval(t)};
+}
+
+/* ---------- أعلى ولا أقل ---------- */
+function hilo(el){
+  const N=['A',2,3,4,5,6,7,8,9,10,'J','Q','K'],S=['♠','♥','♦','♣'],R=()=>1+(Math.random()*13|0);
+  let cur,suit,st=0,best=+get('hilo')||0;
+  el.innerHTML=`<div class="bar"><span>السلسلة: <b id="st">0</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="pc" id="pc"></div><p class="msg" id="m">الورقة الجاية أعلى ولا أقل؟</p>
+  <div class="rps"><button id="hi" style="width:130px;font-size:19px;font-weight:800">أعلى ⬆</button><button id="lo" style="width:130px;font-size:19px;font-weight:800">أقل ⬇</button></div>
+  <p class="sub">A أقل ورقة وK أعلى ورقة</p>`;
+  const pc=$(el,'#pc'),m=$(el,'#m');
+  function show(){pc.textContent=N[cur-1]+suit;pc.className='pc'+(suit==='♥'||suit==='♦'?' r':'');$(el,'#st').textContent=st}
+  function deal(){cur=R();suit=S[Math.random()*4|0];show()}
+  function guess(up){
+    const n=R();
+    if(n===cur){m.textContent='نفس الورقة! كمّل';suit=S[Math.random()*4|0];show();return}
+    const ok=up?n>cur:n<cur;cur=n;suit=S[Math.random()*4|0];
+    if(ok){st++;m.textContent='صح!';if(st>best){best=st;set('hilo',best);$(el,'#bs').textContent=best;if(st>=6)confetti()}}
+    else{m.textContent='غلط! سلسلتك كانت '+st;st=0}
+    show();
+  }
+  $(el,'#hi').onclick=()=>guess(true);$(el,'#lo').onclick=()=>guess(false);deal();
+}
+
+/* ---------- رتّب الحروف ---------- */
+function scramble(el){
+  const WL=['مدرسة','سيارة','كتاب','شمس','قمر','نجمة','بحر','جبل','مطر','سحاب','شجرة','زهرة','نهر','بيت','مطعم','مستشفى','مكتبة','حديقة','طبيب','مهندس','معلم','لاعب','ملعب','كرة','شاطئ','صحراء','عصفور','مفتاح','هاتف','طعام','سفينة','قطار'];
+  let w,pool,ans,sc=0,time=60,run=false,t,best=+get('scr')||0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الوقت: <b id="tm">60</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <div class="hw" id="an"></div><div class="kb" id="pl" style="grid-template-columns:repeat(5,1fr)"></div>
+  <p class="msg" id="m">رتّب الحروف عشان تكوّن كلمة</p><button class="btn" id="sk">تخطي</button> <button class="btn" id="st">ابدأ</button>`;
+  const an=$(el,'#an'),pl=$(el,'#pl'),m=$(el,'#m'),scE=$(el,'#sc'),tmE=$(el,'#tm');
+  function render(){
+    an.innerHTML='';ans.forEach((pi,k)=>{const sp=document.createElement('span');sp.textContent=pool[pi].c;sp.style.cursor='pointer';sp.onclick=()=>{ans.splice(k,1);render()};an.append(sp)});
+    pl.innerHTML='';pool.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.c;b.disabled=ans.includes(i);b.onclick=()=>add(i);pl.append(b)});
+  }
+  function nextW(){
+    w=WL[Math.random()*WL.length|0];let a;do{a=[...w].sort(()=>Math.random()-.5)}while(a.join('')===w&&w.length>1);
+    pool=a.map(c=>({c}));ans=[];render();
+  }
+  function add(i){
+    if(!run)return;ans.push(i);render();
+    if(ans.length===w.length){
+      if(ans.map(k=>pool[k].c).join('')===w){sc++;scE.textContent=sc;m.textContent='صح!';nextW()}
+      else{m.textContent='جرّب تاني';setTimeout(()=>{ans=[];render()},400)}
+    }
+  }
+  function end(){run=false;clearInterval(t);an.innerHTML='';pl.innerHTML='';m.textContent='خلص الوقت! نقاطك '+sc;if(sc>best){best=sc;set('scr',best);$(el,'#bs').textContent=best;if(sc>=6)confetti()}}
+  $(el,'#sk').onclick=()=>{if(run){m.textContent='الكلمة كانت '+w;nextW()}};
+  $(el,'#st').onclick=()=>{clearInterval(t);sc=0;time=60;run=true;scE.textContent=0;tmE.textContent=60;m.textContent='';nextW();
+    t=setInterval(()=>{time--;tmE.textContent=time;if(time<=0)end()},1000)};
+  return()=>{run=false;clearInterval(t)};
+}
+
+/* ---------- لعبة العيدان ---------- */
+function nim(el){
+  let n,over,busy,wins=+get('nim')||0;
+  el.innerHTML=`<div class="bar"><span>المتبقي: <b id="n">0</b></span><span>انتصاراتك: <b id="bs">${wins}</b></span></div>
+  <div class="stk" id="sk"></div><p class="msg" id="m"></p>
+  <div class="rps">${[1,2,3].map(k=>`<button data-k="${k}" style="font-size:28px;font-weight:800">${k}</button>`).join('')}</div>
+  <p class="sub">خد ١ أو ٢ أو ٣ عيدان في دورك. اللي ياخد آخر عود بيخسر</p><button class="btn" id="r">لعبة جديدة</button>`;
+  const sk=$(el,'#sk'),m=$(el,'#m');
+  const render=()=>{sk.innerHTML='<i></i>'.repeat(n);$(el,'#n').textContent=n};
+  function reset(){n=22+(Math.random()*4|0);over=false;busy=false;m.textContent='دورك. ابدأ بأخد عيدان';render()}
+  function move(k){
+    if(over||busy||k>n)return;n-=k;render();
+    if(n===0){over=true;m.textContent='خدت آخر عود، خسرت!';return}
+    busy=true;m.textContent='الكمبيوتر بيفكر...';
+    setTimeout(()=>{
+      let a=(n-1)%4;if(a===0||Math.random()<.15)a=1+(Math.random()*Math.min(3,n)|0);a=Math.min(a,n,3);
+      n-=a;render();
+      if(n===0){over=true;m.textContent='الكمبيوتر خد آخر عود. كسبت!';wins++;set('nim',wins);$(el,'#bs').textContent=wins;confetti()}
+      else m.textContent='الكمبيوتر خد '+a+'. دورك';
+      busy=false;
+    },650);
+  }
+  el.querySelectorAll('.rps button').forEach(b=>b.onclick=()=>move(+b.dataset.k));
+  $(el,'#r').onclick=reset;reset();
+}
+
+/* ---------- مؤثرات ---------- */
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.createElement('canvas');cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';
+  cv.width=innerWidth;cv.height=innerHeight;document.body.append(cv);
+  const c=cv.getContext('2d'),C=['#8b5cf6','#ff4d8d','#2ee6a6','#ffc83d','#4cc3ff'];
+  const P=[...Array(130)].map(()=>({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*15,vy:Math.random()*-13-3,s:Math.random()*7+4,col:C[Math.random()*5|0],r:Math.random()*6}));
+  let f=0;(function a(){c.clearRect(0,0,cv.width,cv.height);
+    P.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=.2;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.col;c.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);c.restore()});
+    ++f<110?requestAnimationFrame(a):cv.remove()})();
+}
+
+/* ---------- الصفحة الرئيسية والتنقل ---------- */
+
+const games=[
+  {id:'xo',n:'إكس أو',d:'الكلاسيكية المعروفة، ضد الكمبيوتر أو ضد صاحبك.',about:'لعبة الاستراتيجية الأشهر. فكّر خطوة قدّام الخصم وكوّن صف من ٣.',i:'⭕',c:'#ff4d8d',c2:'#ff8a5c',tags:['لاعبين','سهلة'],init:xo,how:['اضغط على أي خانة فاضية.','كوّن ٣ علامات في صف أو عمود أو قُطر.','بدّل بين اللعب ضد الكمبيوتر أو صاحبك من فوق.']},
+  {id:'memory',n:'لعبة الذاكرة',d:'لاقي كل البطاقات المتشابهة بأقل حركات.',about:'٨ أزواج مستخبية. كل ما تحفظ أماكنها أحسن، وبتتسجّل أقل حركات خلصت بيها.',i:'🧠',c:'#ffc83d',c2:'#ff9f1c',tags:['لاعب واحد','تركيز'],init:mem,k:'mem',u:' حركة',how:['اقلب بطاقتين في كل دور.','لو اتطابقوا يفضلوا مفتوحين.','اكشف كل الأزواج بأقل عدد حركات.']},
+  {id:'snake',n:'الثعبان',d:'كُل وكبّر وابعد عن الحيطة وعن نفسك.',about:'كل ما تاكل الثعبان بيطول وسرعة اللعب بتفضل ثابتة، فالتركيز هو سر الفوز.',i:'🐍',c:'#2ee6a6',c2:'#14b8a6',tags:['لاعب واحد','سريعة'],init:snake,k:'snake',u:' نقطة',how:['استخدم الأسهم أو W A S D، أو اسحب على الموبايل.','كُل الدايرة الحمرا عشان تاخد نقطة.','ما تخبطش في الحيطة ولا في ذيلك.']},
+  {id:'2048',n:'2048',d:'اجمع الأرقام المتشابهة وصل لـ 2048.',about:'لعبة أرقام بتحتاج تخطيط. ادمج المربعات المتساوية وحاول توصل للرقم الكبير.',i:'🔢',c:'#4cc3ff',c2:'#8b5cf6',tags:['لاعب واحد','تفكير'],init:g2048,k:'2048',u:' نقطة',how:['حرّك كل المربعات بالأسهم أو بالسحب.','المربعين المتساويين بيندمجوا في واحد.','كمّل لحد ما توصل لـ 2048.']},
+  {id:'rps',n:'حجر ورقة مقص',d:'تحدّى الكمبيوتر وابني سلسلة فوز.',about:'اللعبة الشهيرة ضد الكمبيوتر. الحظ بيلعب، بس السلسلة الطويلة بتثبت إنك محظوظ فعلًا.',i:'✂️',c:'#a78bfa',c2:'#ec4899',tags:['لاعب واحد','حظ'],init:rps,k:'rps',u:' فوز متتالي',how:['اختار حجر أو ورقة أو مقص.','الورقة تغطي الحجر، والحجر يكسر المقص، والمقص يقص الورقة.','حاول تكسب أكتر من مرة ورا بعض.']},
+  {id:'guess',n:'خمّن الرقم',d:'رقم سري من 1 لـ 100، وإنت بتدوّر عليه.',about:'أنا مفكّر في رقم، وكل تخمين هقولك لو الرقم أكبر ولا أصغر. جرّب توصله بأقل محاولات.',i:'🎯',c:'#84cc16',c2:'#22c55e',tags:['لاعب واحد','منطق'],init:guess,k:'guess',u:' محاولة',low:1,how:['اكتب رقم من 1 لـ 100 واضغط خمّن.','هقولك لو الرقم أكبر أو أصغر.','قسّم المدى لنصين كل مرة عشان توصل أسرع.']},
+  {id:'mole',n:'اضرب الخلد',d:'٣٠ ثانية وامسك أكبر عدد من الخلدان.',about:'الخلد بيطلع ويختفي بسرعة. اضغط عليه قبل ما يهرب واجمع أعلى نقاط في ٣٠ ثانية.',i:'🐹',c:'#f59e0b',c2:'#ea580c',tags:['لاعب واحد','ردود فعل'],init:mole,k:'mole',u:' نقطة',how:['اضغط ابدأ.','اضغط على الحفرة اللي الخلد طالع منها.','اجمع أكبر عدد نقاط قبل ما الوقت يخلص.']},
+  {id:'flappy',n:'الطائر',d:'طيّر الطائر بين الأنابيب من غير ما تخبط.',about:'لعبة بسيطة ومجنونة. كل ضغطة بتطيّر الطائر لفوق، والجاذبية بتسحبه لتحت.',i:'🐤',c:'#38bdf8',c2:'#22d3ee',tags:['لاعب واحد','صعبة'],init:flappy,k:'flappy',u:' نقطة',how:['اضغط على الشاشة أو المسافة عشان يطير.','عدّي من الفتحة بين الأنابيب.','ما تلمسش الأنابيب ولا الحدود.']},
+  {id:'tetris',n:'تتريس',d:'رتّب القطع وامسح الصفوف قبل ما تتملي.',about:'القطع بتنزل وإنت بترتبها. كل ما تمسح صفوف أكتر مع بعض النقاط بتزيد والسرعة بتعلى.',i:'🧱',c:'#8b5cf6',c2:'#4cc3ff',tags:['لاعب واحد','كلاسيكية'],init:tetris,k:'tetris',u:' نقطة',how:['حرّك القطعة بالأسهم أو بأزرار الموبايل.','لف القطعة بسهم فوق.','كمّل صف كامل عشان يتمسح وتاخد نقاط.']},
+  {id:'mines',n:'كاسحة الألغام',d:'اكتشف الأرض من غير ما تدوس على لغم.',about:'٩×٩ مربع فيهم ١٠ ألغام. الأرقام بتقولك كام لغم حوالين كل مربع، والباقي تفكير.',i:'💣',c:'#64748b',c2:'#ef4444',tags:['لاعب واحد','منطق'],init:mines,k:'mines',u:' ثانية',how:['اضغط على مربع عشان تكشفه.','الرقم هو عدد الألغام المجاورة له.','علّم الألغام بعلم (كليك يمين أو وضع العلم).']},
+  {id:'connect4',n:'4 في صف',d:'اسبق خصمك وكوّن ٤ قطع ورا بعض.',about:'لعبة استراتيجية: نزّل القطع في الأعمدة وحاول تكوّن ٤ في صف، وامنع الكمبيوتر يعمل كده.',i:'🔴',c:'#facc15',c2:'#ef4444',tags:['لاعبين','استراتيجية'],init:c4,how:['اضغط على أي عمود عشان تنزّل قطعتك.','كوّن ٤ قطع في صف أو عمود أو قُطر.','العب ضد الكمبيوتر أو صاحبك.']},
+  {id:'simon',n:'سايمون',d:'افتكر ترتيب الألوان والأصوات وكرره.',about:'اللعبة بتنوّر ألوان بترتيب، وإنت لازم تكرره. كل جولة بتضيف خطوة جديدة.',i:'🎵',c:'#f472b6',c2:'#facc15',tags:['لاعب واحد','ذاكرة'],init:simon,k:'simon',u:' جولة',how:['اضغط ابدأ وشوف الألوان.','كرر نفس الترتيب بالضغط على الألوان.','كل جولة بتزيد لون جديد.']},
+  {id:'slide',n:'لعبة الأرقام',d:'حرّك المربعات ورتّب الأرقام من 1.',about:'أرقام متلخبطة وخانة فاضية واحدة. حرّك الأرقام لحد ما تترتب، بأقل حركات.',i:'🧩',c:'#14b8a6',c2:'#3b82f6',tags:['لاعب واحد','ألغاز'],init:slide,k:'slide4',u:' حركة',how:['اضغط على رقم جنب الخانة الفاضية.','رتّب الأرقام من 1 لآخر رقم.','اختار 3×3 للأسهل أو 4×4 للأصعب.']},
+  {id:'breakout',n:'كسر الطوب',d:'اكسر كل الطوب بالكرة قبل ما تقع.',about:'حرّك المضرب واستقبل الكرة واكسر صفوف الطوب الملونة. عندك ٣ أرواح بس.',i:'🏓',c:'#fb7185',c2:'#f59e0b',tags:['لاعب واحد','أركيد'],init:breakout,k:'breakout',u:' نقطة',how:['حرّك المضرب بالماوس أو الأسهم أو بصباعك.','اضغط أو المسافة لإطلاق الكرة.','اكسر كل الطوب من غير ما تخسر الأرواح.']},
+  {id:'reaction',n:'ردة الفعل',d:'قيس سرعتك لما اللون يتغير.',about:'استنى الشاشة تبقى خضرا واضغط بأسرع ما تقدر. المتوسط عند الناس حوالي ٢٥٠ مللي ثانية.',i:'⚡',c:'#22c55e',c2:'#a3e635',tags:['لاعب واحد','سرعة'],init:reaction,k:'react',u:' م.ث',how:['اضغط عشان تبدأ.','استنى لحد ما اللون يبقى أخضر.','اضغط أسرع ما تقدر. لو ضغطت بدري هتعيد.']},
+  {id:'hangman',n:'الكلمة المخفية',d:'خمّن الكلمة حرف حرف قبل ما أرواحك تخلص.',about:'كلمة عربية مخفية من تصنيف معين. خمّن حروفها من الكيبورد، وعندك ٦ أرواح للأخطاء.',i:'🔤',c:'#e879f9',c2:'#8b5cf6',tags:['لاعب واحد','كلمات'],init:hang,k:'hang',u:' فوز متتالي',how:['اختار حرف من الشاشة أو اكتبه من الكيبورد.','الحرف الصح بيظهر في مكانه.','كل غلطة بتخسرك روح من ٦.']},
+  {id:'colors',n:'لعبة الألوان',d:'اضغط على لون الحروف، مش الكلمة.',about:'الكلمة مكتوبة بلون مختلف عن معناها. مخك هيتلخبط، وإنت لازم تختار لون الكتابة نفسها.',i:'🎨',c:'#06b6d4',c2:'#a855f7',tags:['لاعب واحد','تركيز'],init:stroop,k:'stroop',u:' نقطة',how:['اقرا الكلمة وتجاهل معناها.','اضغط على المربع اللي لونه زي لون الحروف.','الغلطة بتخصم نقطة. معاك ٣٠ ثانية.']},
+  {id:'math',n:'حسابات سريعة',d:'حل أكبر عدد من المسائل في ٣٠ ثانية.',about:'جمع وطرح وضرب بتزيد صعوبتهم كل ما تكسب نقاط. السرعة والدقة هما الأساس.',i:'➗',c:'#f97316',c2:'#facc15',tags:['لاعب واحد','سرعة'],init:mathq,k:'math',u:' نقطة',how:['اقرا المسألة واختار الإجابة الصح.','كل إجابة صح بتديك نقطة.','الغلط بيخصم نقطة والصعوبة بتزيد.']},
+  {id:'lights',n:'أطفئ الأنوار',d:'كل ضغطة بتقلب لمبة وجيرانها. طفّيهم كلهم.',about:'٢٥ لمبة، وكل ضغطة بتغيّر اللمبة اللي ضغطت عليها واللي حواليها. فكّر في الترتيب عشان تطفيها كلها.',i:'💡',c:'#fbbf24',c2:'#f97316',tags:['لاعب واحد','تفكير'],init:lights,k:'lights',u:' حركة',how:['اضغط على لمبة عشان تقلبها هي وجيرانها.','الهدف إن كل اللمبات تنطفي.','حاول توصل لأقل عدد حركات.']},
+  {id:'sudoku',n:'سودوكو مصغّرة',d:'املا الشبكة بأرقام من 1 لـ 4 من غير تكرار.',about:'نسخة 4×4 من السودوكو. كل صف وعمود ومربع صغير لازم يحتوي الأرقام من ١ لـ ٤ مرة واحدة بس.',i:'🔢',c:'#38bdf8',c2:'#6366f1',tags:['لاعب واحد','منطق'],init:sudoku,k:'sudoku',u:' ثانية',how:['اضغط على خانة فاضية واختار رقم.','ما تكررش رقم في نفس الصف أو العمود أو المربع.','الرقم الغلط بيظهر بالأحمر.']},
+  {id:'taps',n:'سرعة الضغط',d:'اضغط أكبر عدد مرات في ١٠ ثواني.',about:'اختبار بسيط لسرعة صباعك. أول ضغطة بتبدأ العد، وبعد ١٠ ثواني بتعرف رقمك.',i:'👆',c:'#f43f5e',c2:'#fb923c',tags:['لاعب واحد','سرعة'],init:taps,k:'taps',u:' ضغطة',how:['اضغط على الزرار الكبير عشان تبدأ.','كمّل ضغط بأقصى سرعة لمدة ١٠ ثواني.','حاول تكسر رقمك القياسي.']},
+  {id:'pong',n:'بينج بونج',d:'تحدّى الكمبيوتر لأول ٥ نقاط.',about:'مباراة سريعة ضد الكمبيوتر. الكرة بتسرع كل ما تتضرب، فحافظ على تركيزك.',i:'🏸',c:'#10b981',c2:'#06b6d4',tags:['لاعب واحد','أركيد'],init:pong,k:'pong',u:' فوز',how:['حرّك المضرب بالماوس أو بصباعك أو الأسهم.','اضرب الكرة عشان ترجع للكمبيوتر.','أول واحد يوصل ٥ نقاط بيكسب.']},
+  {id:'dodge',n:'تفادى الصخور',d:'وجّه الصاروخ بين الصخور الساقطة.',about:'الصخور بتنزل أسرع كل ثانية. اصمد أطول وقت ممكن من غير ما تتخبط.',i:'🚀',c:'#6366f1',c2:'#a855f7',tags:['لاعب واحد','أركيد'],init:dodge,k:'dodge',u:' نقطة',how:['حرّك الصاروخ يمين وشمال.','تفادى كل الصخور.','كل ما تعيش أكتر نقاطك بتزيد.']},
+  {id:'numbers',n:'ذاكرة الأرقام',d:'احفظ الرقم لحظات وبعدين اكتبه.',about:'رقم بيظهر ثواني وبعدين بيختفي، وكل مستوى بيزيد رقم جديد.',i:'🔟',c:'#14b8a6',c2:'#22c55e',tags:['لاعب واحد','ذاكرة'],init:nummem,k:'nummem',u:' مستوى',how:['اضغط ابدأ وركّز في الرقم.','لما يختفي اكتبه واضغط تأكيد.','كل مستوى فيه رقم أطول.']},
+  {id:'odd',n:'لاقي المختلف',d:'دوّر على المربع المختلف في اللون.',about:'مربعات كلها نفس اللون إلا واحد بدرجة مختلفة بسيطة. كل ما تقدم الفرق بيقل والشبكة بتكبر.',i:'🎯',c:'#ec4899',c2:'#8b5cf6',tags:['لاعب واحد','تركيز'],init:odd,k:'odd',u:' نقطة',how:['دوّر على المربع اللي لونه مختلف.','الغلطة بتخصم ٣ ثواني.','معاك ٣٠ ثانية.']},
+  {id:'hilo',n:'أعلى ولا أقل',d:'اتوقع الورقة الجاية أعلى ولا أقل.',about:'لعبة حظ وتوقع. شوف الورقة الحالية واختار لو الجاية أعلى أو أقل، وابني أطول سلسلة صح.',i:'🃏',c:'#ef4444',c2:'#f97316',tags:['لاعب واحد','حظ'],init:hilo,k:'hilo',u:' صح متتالي',how:['شوف الورقة اللي قدامك.','اختار أعلى أو أقل.','الغلط بيصفّر السلسلة.']},
+  {id:'scramble',n:'رتّب الحروف',d:'كوّن الكلمة من حروف متلخبطة.',about:'حروف كلمة عربية متلخبطة، ورتبها بسرعة. معاك دقيقة تحل فيها أكبر عدد كلمات.',i:'🔀',c:'#a78bfa',c2:'#38bdf8',tags:['لاعب واحد','كلمات'],init:scramble,k:'scr',u:' كلمة',how:['اضغط على الحروف بالترتيب.','اضغط على حرف في الإجابة عشان تشيله.','تقدر تتخطى كلمة صعبة.']},
+  {id:'nim',n:'لعبة العيدان',d:'ما تاخدش آخر عود قدام الكمبيوتر.',about:'لعبة استراتيجية قديمة: كل واحد ياخد من ١ لـ ٣ عيدان، واللي ياخد آخر عود بيخسر. في طريقة مضمونة للفوز.',i:'🪵',c:'#d97706',c2:'#84cc16',tags:['لاعب واحد','استراتيجية'],init:nim,k:'nim',u:' فوز',how:['خد ١ أو ٢ أو ٣ عيدان في دورك.','اللي ياخد آخر عود بيخسر.','السر: خلّي اللي بتسيبه للكمبيوتر ٥ أو ٩ أو ١٣ أو ١٧ أو ٢١ عود.']}
+];
+const CATEGORY={snake:'arcade',flappy:'arcade',tetris:'arcade',mines:'puzzle',connect4:'strategy',simon:'classic',slide:'puzzle',breakout:'arcade',reaction:'casual',hangman:'classic',stroop:'casual',math:'casual',lights:'puzzle',sudoku:'puzzle',taps:'casual',pong:'arcade',dodge:'arcade',numbers:'classic',odd:'casual',hilo:'classic',scramble:'classic',nim:'strategy',xo:'strategy',memory:'classic','2048':'puzzle',rps:'classic',guess:'puzzle',mole:'casual'};
+games.forEach(g=>g.category=CATEGORY[g.id]||'casual');
+const home=document.getElementById('home'),view=document.getElementById('view'),stage=document.getElementById('stage'),vt=document.getElementById('vt'),grid=document.getElementById('grid');
+let stop=null;
+function cardHTML(g){const best=g.k?Number(get(g.k))||0:0;return `<a class="card" href="#${g.id}" data-category="${g.category}" style="--c:${g.c};--c2:${g.c2}"><div class="ic" aria-hidden="true">${g.i}</div><div class="card-info"><div class="card-copy"><b>${g.n}</b><span>${g.d}</span></div><span class="play">${best?'أفضل: '+best:'العب الآن'}　▶</span></div></a>`}
+function renderHome(){const q=(document.getElementById('gameSearch')?.value||'').trim().toLowerCase(),cat=document.getElementById('gameFilter')?.value||'all';const filtered=games.filter(g=>(cat==='all'||g.category===cat)&&(!q||(g.n+' '+g.d+' '+g.about).toLowerCase().includes(q)));grid.innerHTML=filtered.map(cardHTML).join('');let empty=document.getElementById('noGames');if(!empty){empty=document.createElement('p');empty.id='noGames';empty.style.cssText='grid-column:1/-1;text-align:center;color:var(--muted);padding:25px';grid.append(empty)}empty.hidden=filtered.length>0;empty.textContent='مفيش ألعاب مطابقة لبحثك.';}
+document.getElementById('gameSearch')?.addEventListener('input',renderHome);document.getElementById('gameFilter')?.addEventListener('change',renderHome);
+function route(){const g=games.find(x=>x.id===location.hash.slice(1));if(stop){stop();stop=null}if(!g){home.hidden=false;view.hidden=true;document.title='GAME ZONE';renderHome();return}home.hidden=true;view.hidden=false;vt.textContent=g.n;document.title=g.n+' - GAME ZONE';stage.className='stage';stage.innerHTML='';stop=g.init(stage)||null;scrollTo(0,0)}
+addEventListener('hashchange',route);renderHome();route();</script>
 </body>
 </html>
