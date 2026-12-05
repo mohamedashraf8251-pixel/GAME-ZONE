@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="GAME ZONE - Play, compete and level up. Discover free browser games.">
+  <title>GAME ZONE | Play. Compete. Level Up.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GAME ZONE home"><span class="brand-mark">G<span>Z</span></span><span>GAME<span class="brand-accent">ZONE</span></span></a>
+    <nav class="main-nav"><a href="#games" data-i18n="navGames">Games</a><a href="#features" data-i18n="navFeatures">Features</a><a href="#leaderboard" data-i18n="navRanks">Leaderboard</a></nav>
+    <div class="top-actions"><button class="icon-btn" id="langBtn" aria-label="Change language">عربي</button><button class="profile-btn" id="profileBtn"><span class="avatar">P</span><span data-i18n="guest">Guest</span></button></div>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">YOUR NEXT LEVEL STARTS HERE</span></div>
+        <h1><span data-i18n="heroLine1">ENTER THE</span><br><span class="gradient-text" data-i18n="heroLine2">GAME ZONE.</span></h1>
+        <p data-i18n="heroDesc">Your playground, your rules. Jump into quick games, beat your best score and climb the ranks.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#games"><span data-i18n="playNow">PLAY NOW</span><span>↗</span></a><a class="secondary-btn" href="#features" data-i18n="explore">Explore the zone</a></div>
+        <div class="hero-stats"><div><strong>04<span>+</span></strong><small data-i18n="statGames">ARCADE GAMES</small></div><i></i><div><strong>∞</strong><small data-i18n="statFun">HOURS OF FUN</small></div><i></i><div><strong>01</strong><small data-i18n="statRule">RULE: HAVE FUN</small></div></div>
+      </div>
+      <div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-core"><span class="core-spark">✦</span><div class="controller">🎮</div><b>PLAY<br><em>YOUR WAY</em></b></div><div class="float-chip chip-top">⚡ <span data-i18n="chipFast">QUICK PLAY</span></div><div class="float-chip chip-bottom">🏆 <span data-i18n="chipWin">CHASE THE HIGH SCORE</span></div><div class="mini-star star-one">✦</div><div class="mini-star star-two">✧</div></div>
+    </section>
+    <section class="ticker"><div><span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦ <span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦</div></section>
+    <section class="section wrap" id="games">
+      <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dash"></span><span data-i18n="arcadeLabel">THE ARCADE</span></div><h2 data-i18n="gamesTitle">Pick your <span class="gradient-text">game.</span></h2><p data-i18n="gamesDesc">No downloads. No waiting. Just press play.</p></div><div class="game-tools"><label class="search-box"><span>⌕</span><input id="gameSearch" type="search" data-i18n-placeholder="search" placeholder="Search games..."></label><select id="gameFilter" aria-label="Filter games"><option value="all" data-i18n="allGames">All games</option><option value="puzzle" data-i18n="puzzle">Puzzle</option><option value="classic" data-i18n="classic">Classic</option></select></div></div>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card featured" data-game="snake" data-category="classic"><div class="game-visual snake-art"><span class="game-tag">ARCADE</span><div class="snake-emoji">🐍</div><div class="pixel-food">✦</div></div><div class="game-info"><div><h3>Snake</h3><p data-i18n="snakeDesc">Eat, grow, don't crash.</p></div><button class="play-btn" data-launch="snake" aria-label="Play Snake">▶</button></div></article>
+        <article class="game-card" data-game="2048" data-category="puzzle"><div class="game-visual tiles-art"><span class="game-tag">BRAIN</span><div class="tiles"><b>2</b><b>4</b><b>8</b><b>16</b></div></div><div class="game-info"><div><h3>2048</h3><p data-i18n="2048Desc">Merge tiles. Reach 2048.</p></div><button class="play-btn" data-launch="2048" aria-label="Play 2048">▶</button></div></article>
+        <article class="game-card" data-game="memory" data-category="puzzle"><div class="game-visual memory-art"><span class="game-tag">FOCUS</span><div class="memory-cards"><b>✦</b><b>?</b><b>?</b><b>✦</b></div></div><div class="game-info"><div><h3 data-i18n="memoryTitle">Memory Match</h3><p data-i18n="memoryDesc">Flip cards. Find the pairs.</p></div><button class="play-btn" data-launch="memory" aria-label="Play Memory Match">▶</button></div></article>
+        <article class="game-card" data-game="xo" data-category="classic"><div class="game-visual xo-art"><span class="game-tag">2 PLAYERS</span><div class="xo-board"><b>×</b><b>○</b><b>×</b><b>○</b><b>×</b><b>○</b><b>○</b><b>×</b><b>○</b></div></div><div class="game-info"><div><h3 data-i18n="xoTitle">Tic Tac Toe</h3><p data-i18n="xoDesc">A classic brain battle.</p></div><button class="play-btn" data-launch="xo" aria-label="Play Tic Tac Toe">▶</button></div></article>
+      </div><p class="empty-state hidden" id="emptyState" data-i18n="empty">No games found. Try another search.</p>
+    </section>
+    <section class="feature-band" id="features"><div class="wrap feature-inner"><div><div class="eyebrow"><span class="eyebrow-dash"></span><span data-i18n="whyLabel">WHY GAME ZONE</span></div><h2 data-i18n="featureTitle">Small breaks.<br><span class="gradient-text">Big wins.</span></h2><p data-i18n="featureDesc">A growing collection of bite-sized games made for the moments between everything else.</p></div><div class="feature-list"><div class="feature-item"><span>⚡</span><div><b data-i18n="feature1Title">Instant play</b><p data-i18n="feature1Desc">Open a game and get straight into it.</p></div></div><div class="feature-item"><span>🎯</span><div><b data-i18n="feature2Title">Beat your best</b><p data-i18n="feature2Desc">Scores are saved on this device.</p></div></div><div class="feature-item"><span>🌍</span><div><b data-i18n="feature3Title">Your language</b><p data-i18n="feature3Desc">Switch between Arabic and English anytime.</p></div></div></div></div></section>
+    <section class="section wrap leaderboard" id="leaderboard"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-dash"></span><span data-i18n="rankLabel">THE HALL OF FAME</span></div><h2 data-i18n="rankTitle">Your high <span class="gradient-text">scores.</span></h2><p data-i18n="rankDesc">Your personal bests, right here.</p></div><div class="rank-cup">🏆</div></div><div class="score-panel" id="scorePanel"></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">G<span>Z</span></span><span>GAME<span class="brand-accent">ZONE</span></span></a><p data-i18n="footer">Made for players. Built to level up.</p><span>© 2026 GAME ZONE</span></footer>
+  <div class="modal hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close></div><div class="modal-panel"><div class="modal-head"><div><span class="eyebrow" data-i18n="nowPlaying">NOW PLAYING</span><h2 id="modalTitle">Snake</h2></div><button class="close-btn" data-close aria-label="Close">×</button></div><div class="game-status" id="gameStatus"></div><div class="game-stage" id="gameStage"></div><div class="modal-foot"><span id="gameHint"></span><button class="secondary-btn small-btn" id="restartBtn" data-i18n="restart">Restart game ↻</button></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body></html>
