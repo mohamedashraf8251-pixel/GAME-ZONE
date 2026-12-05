@@ -255,7 +255,7 @@ function rpsGame(el){
   el.querySelector('#rpsReset').onclick=()=>{you=cpu=0;el.querySelector('#rpsYou').textContent='0';el.querySelector('#rpsCpu').textContent='0';result.textContent='اختار وابدأ!'};
 }
 function quizGame(el){
-  const bank=[['ما عاصمة مصر؟',['القاهرة','الإسكندرية','أسوان'],0],['كم عدد أضلاع المثلث؟',['2','3','4'],1],['ما الكوكب المعروف بالأحمر؟',['الزهرة','المريخ','زحل'],1],['ناتج 8 × 7؟',['54','56','64'],1],['أي حيوان يُلقب بملك الغابة؟',['النمر','الفيل','الأسد'],2],['ما أكبر محيط؟',['الهادئ','الأطلسي','الهندي'],0],['كم دقيقة في الساعة؟',['ต 30','60','90'],1],['ما الغاز الذي تحتاجه النباتات؟',['الأكسجين','ثاني أكسيد الكربون','الهيليوم'],1]];
+  const bank=[['ما عاصمة مصر؟',['القاهرة','الإسكندرية','أسوان'],0],['كم عدد أضلاع المثلث؟',['2','3','4'],1],['ما الكوكب المعروف بالأحمر؟',['الزهرة','المريخ','زحل'],1],['ناتج 8 × 7؟',['54','56','64'],1],['أي حيوان يُلقب بملك الغابة؟',['النمر','الفيل','الأسد'],2],['ما أكبر محيط؟',['الهادئ','الأطلسي','الهندي'],0],['كم دقيقة في الساعة؟',['30','60','90'],1],['ما الغاز الذي تحتاجه النباتات؟',['الأكسجين','ثاني أكسيد الكربون','الهيليوم'],1]];
   let questions=bank.slice().sort(()=>Math.random()-.5),index=0,score=0;
   function draw(){if(index>=questions.length){el.innerHTML='<div class="game-box"><h3>خلصت المسابقة! 🏆</h3><p>نتيجتك: '+score+' من '+questions.length+'</p><button class="primary" id="qAgain">العب تاني</button></div>';el.querySelector('#qAgain').onclick=()=>{questions=bank.slice().sort(()=>Math.random()-.5);index=score=0;draw()};const old=Number(localStorage.getItem('gz_quiz'))||0;if(score>old)localStorage.setItem('gz_quiz',score);return}
   const q=questions[index];el.innerHTML='<div class="game-box"><p>السؤال '+(index+1)+' من '+questions.length+'</p><h3>'+q[0]+'</h3><div id="qOpts" style="display:grid;gap:10px">'+q[1].map((v,i)=>'<button class="primary" data-a="'+i+'">'+v+'</button>').join('')+'</div><p id="qFeedback"></p></div>';
@@ -263,51 +263,36 @@ function quizGame(el){
   draw();
 }
 
-/* ---------- مشغل الألعاب الجاهزة ---------- */
-function embedGame(el,g){
-  el.innerHTML=`<div class="embed-shell">
-    <div class="embed-head"><div><b>🎮 ${g.n}</b><small>لعبة HTML5 مباشرة</small></div><button class="btn" id="gameFullscreen" type="button">ملء الشاشة ⛶</button></div>
-    <iframe class="embed-frame" src="${g.url}?utm_source=game-zone-blush-nine.vercel.app" title="${g.n}" loading="lazy" allow="autoplay; fullscreen; gamepad" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <div class="embed-foot"><span>لو اللعبة اتأخرت، استنى لحظات لحد ما تحمل.</span><a href="${g.url}" target="_blank" rel="noopener noreferrer">فتح اللعبة في نافذة جديدة ↗</a></div>
-  </div>`;
-  const frame=el.querySelector('iframe');
-  el.querySelector('#gameFullscreen').onclick=()=>{if(frame.requestFullscreen)frame.requestFullscreen();else window.open(g.url,'_blank','noopener')};
-}
-/* ---------- الصفحة الرئيسية والتنقل ---------- */
-const games=[];
-const categoryColors={puzzle:'#8e83ff',arcade:'#53e4e7',strategy:'#ffbd69',casual:'#ff83ad',card:'#85cfa8',simulation:'#72b8ff',idle:'#b79aff'};
-function loadCatalog(){
-  grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:35px">جاري تحميل مكتبة الألعاب...</p>';
-  fetch('https://gamezipper.com/api/games.json')
-    .then(r=>{if(!r.ok)throw new Error('catalog unavailable');return r.json()})
-    .then(items=>{
-      if(!Array.isArray(items)||!items.length)throw new Error('empty catalog');
-      games.splice(0,games.length,...items.filter(x=>x&&x.slug&&x.embedUrl).map(x=>({
-        id:x.slug,n:x.name||x.slug,d:Array.isArray(x.tags)?x.tags.slice(0,2).join(' · '):'العب مباشرة من المتصفح',
-        i:x.emoji||'🎮',c:categoryColors[x.category]||'#9272ff',
-        category:['puzzle','arcade','strategy','casual','card','simulation','idle'].includes(x.category)?x.category:'arcade',
-        url:x.embedUrl,init:embedGame
-      })));
-      const stat=document.querySelector('.hero-stats strong');
-      if(stat)stat.innerHTML=games.length+'<span class="gradient">+</span>';
-      const count=document.querySelector('.hero-stats small');
-      if(count)count.textContent='لعبة جاهزة';
-      renderHome();
-    })
-    .catch(()=>{
-      grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)">تعذر تحميل مكتبة الألعاب الآن. حدّث الصفحة وحاول مرة أخرى.</div>';
-    });
-}
+/* ---------- كتالوج الألعاب ---------- */
+const games=[
+{id:"xo",n:"إكس أو",d:"العب ضد الكمبيوتر أو صاحبك",i:"⭕",c:"#ff5d73",category:"board",init:xo},
+{id:"memory",n:"لعبة الذاكرة",d:"لاقي كل البطاقات المتشابهة",i:"🧠",c:"#ffd23f",category:"puzzle",init:mem},
+{id:"snake",n:"الثعبان",d:"كُل وكبّر وابعد عن الحيطة",i:"🐍",c:"#3ddc97",category:"arcade",init:snake},
+{id:"2048",n:"2048",d:"اجمع الأرقام المتشابهة",i:"🔢",c:"#5aa9ff",category:"puzzle",init:g2048},
+{id:"reaction",n:"سرعة رد الفعل",d:"اختبر سرعة استجابتك",i:"⚡",c:"#53e4e7",category:"casual",init:reactionGame},
+{id:"whack",n:"اضرب الهدف",d:"اجمع النقاط قبل انتهاء الوقت",i:"🎯",c:"#ffb454",category:"casual",init:whackGame},
+{id:"rps",n:"حجر ورقة مقص",d:"تحدى الكمبيوتر",i:"✊",c:"#b48cff",category:"board",init:rpsGame},
+{id:"quiz",n:"اختبر معلوماتك",d:"أسئلة متنوعة وسريعة",i:"🧩",c:"#ff7ca8",category:"puzzle",init:quizGame},
+{id:"moto-x3m",n:"Moto X3M",d:"سباق دراجات ومراحل مليانة تحديات",i:"🏍️",c:"#f3a35b",category:"racing",external:"https://www.crazygames.com/game/moto-x3m"},
+{id:"geometry-game",n:"Geometry Game",d:"اقفز مع الإيقاع وتجاوز العقبات",i:"🔷",c:"#8d79ff",category:"arcade",external:"https://www.crazygames.com/game/geometry-dash-online"},
+{id:"four-colors",n:"Four Colors",d:"لعبة ورق ممتعة مع لاعبين آخرين",i:"🃏",c:"#53b7d9",category:"board",external:"https://www.crazygames.com/game/uno-online"},
+{id:"worldguessr",n:"WorldGuessr",d:"اختبر معرفتك بالأماكن حول العالم",i:"🌍",c:"#62c49b",category:"puzzle",external:"https://www.crazygames.com/game/worldguessr"},
+{id:"hangman",n:"Hangman",d:"خمن الكلمة من الحروف",i:"🔤",c:"#b48cff",category:"word",external:"https://www.crazygames.com/game/hangman-cfc"},
+{id:"billiards",n:"8 Ball Billiards Classic",d:"تحدى نفسك في البلياردو",i:"🎱",c:"#68b98c",category:"sports",external:"https://www.crazygames.com/game/8-ball-billiards-classic"},
+{id:"tennis-bits",n:"Tennis Bits",d:"مباريات تنس سريعة ومرحة",i:"🎾",c:"#8acb68",category:"sports",external:"https://www.crazygames.com/game/tennis-bits"},
+{id:"racing-online",n:"Racing: Online!",d:"قد سيارتك وتحدى لاعبين آخرين",i:"🏎️",c:"#e58b5b",category:"racing",external:"https://www.crazygames.com/game/racing-online-fph"},
+{id:"word-wipe",n:"Word Wipe",d:"كوّن كلمات وامسح اللوحة",i:"🔠",c:"#73a7dc",category:"word",external:"https://www.crazygames.com/game/word-wipe"}
+];
 const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),vt=$(document,'#vt'),grid=$(document,'#grid');
 let stop=null;
 function renderHome(){
   grid.innerHTML=games.map(g=>{const b=g.k&&get(g.k);
     const category=g.category||'arcade';
-    const tag=({puzzle:'PUZZLE',classic:'CLASSIC',strategy:'STRATEGY',casual:'CASUAL',arcade:'ARCADE',card:'CARD',simulation:'SIM',idle:'IDLE'})[category]||'GAME';
+    const tag=({puzzle:'ألغاز',classic:'كلاسيك',strategy:'استراتيجية',casual:'خفيفة',arcade:'أركيد',board:'لوحية',racing:'سباق',sports:'رياضة',word:'كلمات'})[category]||'لعبة';
     return`<article class="card" data-game="${g.id}" data-category="${category}" style="--c:${g.c}">
       <div class="ic" aria-hidden="true"><span>${g.i}</span><small class="tag">${tag}</small></div>
       <div class="card-info"><div class="card-copy"><b>${g.n}</b><span>${g.d}</span>${b&&+b?`<small>أفضل نتيجة: ${b}${g.u}</small>`:''}</div>
-      <a class="play" href="#${g.id}" aria-label="العب ${g.n}">▶</a></div></article>`}).join('');
+      <a class="play" href="${g.external||("#"+g.id)}" ${g.external?'target="_blank" rel="noopener noreferrer"':""} aria-label="العب ${g.n}">▶</a></div></article>`}).join('');
   filterGameCards();
 }
 function filterGameCards(){
@@ -330,11 +315,11 @@ document.getElementById('profileBtn')?.addEventListener('click',()=>{alert('نظ
 function route(){
   const g=games.find(x=>x.id===location.hash.slice(1));
   if(stop){stop();stop=null}
-  if(!g){home.hidden=false;view.hidden=true;document.title='ركن اللعب';renderHome();return}
+  if(!g||g.external){home.hidden=false;view.hidden=true;document.title='GAME ZONE';renderHome();return}
   home.hidden=true;view.hidden=false;vt.textContent=g.n;document.title=g.n+' - GAME ZONE';
   stage.innerHTML='';stop=g.init(stage,g)||null;scrollTo(0,0);
 }
-addEventListener('hashchange',route);route();loadCatalog();
+addEventListener('hashchange',route);route();
 
 </script>
 </body>
