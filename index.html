@@ -59,7 +59,7 @@ canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:12px auto;backg
   </section>
   <section class="ticker"><div><span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦ <span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦</div></section>
   <section class="section wrap" id="games">
-    <div class="section-heading"><div><div class="eyebrow"><span class="dash"></span> منطقة الألعاب</div><h2>اختار <span class="gradient">لعبتك.</span></h2><p>ألعاب HTML5 جاهزة بتشتغل داخل الموقع. اختار لعبتك وابدأ فورًا.</p></div><div class="game-tools"><label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="ابحث عن لعبة..."></label><select class="filter" id="gameFilter" aria-label="تصفية الألعاب"><option value="all">كل الألعاب</option><option value="puzzle">ألغاز</option><option value="classic">كلاسيك</option><option value="strategy">استراتيجية</option><option value="casual">خفيفة</option><option value="arcade">أركيد</option><option value="racing">سباق</option><option value="adventure">مغامرات</option></select></div></div>
+    <div class="section-heading"><div><div class="eyebrow"><span class="dash"></span> منطقة الألعاب</div><h2>اختار <span class="gradient">لعبتك.</span></h2><p>ألعاب HTML5 جاهزة بتشتغل داخل الموقع. اختار لعبتك وابدأ فورًا.</p></div><div class="game-tools"><label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="ابحث عن لعبة..."></label><select class="filter" id="gameFilter" aria-label="تصفية الألعاب"><option value="all">كل الألعاب</option><option value="puzzle">ألغاز</option><option value="classic">كلاسيك</option><option value="strategy">استراتيجية</option><option value="casual">خفيفة</option><option value="arcade">أركيد</option><option value="racing">سباق</option><option value="adventure">مغامرات</option><option value="adventure">مغامرات</option></select></div></div>
     <div class="grid" id="grid"></div>
   </section>
   <section class="feature-band" id="features"><div class="wrap feature-inner"><div class="feature-copy"><div class="eyebrow"><span class="dash"></span> ليه GAME ZONE؟</div><h2>استراحة صغيرة.<br><span class="gradient">انتصار كبير.</span></h2><p>ألعاب خفيفة وسريعة للحظات اللي بين كل حاجة والتانية. افتح الموقع من الموبايل أو الكمبيوتر والعب فورًا.</p></div><div class="feature-list"><div class="feature-item"><span>⚡</span><div><b>العب فورًا</b><p>افتح اللعبة وابدأ على طول، من غير تحميل.</p></div></div><div class="feature-item"><span>🎯</span><div><b>حطّم رقمك</b><p>أفضل نتائجك بتتحفظ على نفس الجهاز.</p></div></div><div class="feature-item"><span>📱</span><div><b>على كل الشاشات</b><p>تجربة مناسبة للموبايل والكمبيوتر.</p></div></div></div></div></section>
@@ -265,28 +265,25 @@ function quizGame(el){
 
 /* ---------- كتالوج الألعاب ---------- */
 const games=[
-{id:"xo",n:"إكس أو",d:"العب ضد الكمبيوتر أو صاحبك",i:"⭕",c:"#ff5d73",category:"board",init:xo},
-{id:"memory",n:"لعبة الذاكرة",d:"لاقي كل البطاقات المتشابهة",i:"🧠",c:"#ffd23f",category:"puzzle",init:mem},
-{id:"snake",n:"الثعبان",d:"كُل وكبّر وابعد عن الحيطة",i:"🐍",c:"#3ddc97",category:"arcade",init:snake},
-{id:"2048",n:"2048",d:"اجمع الأرقام المتشابهة",i:"🔢",c:"#5aa9ff",category:"puzzle",init:g2048},
-{id:"reaction",n:"سرعة رد الفعل",d:"اختبر سرعة استجابتك",i:"⚡",c:"#53e4e7",category:"casual",init:reactionGame},
-{id:"whack",n:"اضرب الهدف",d:"اجمع النقاط قبل انتهاء الوقت",i:"🎯",c:"#ffb454",category:"casual",init:whackGame},
-{id:"rps",n:"حجر ورقة مقص",d:"تحدى الكمبيوتر",i:"✊",c:"#b48cff",category:"board",init:rpsGame},
-{id:"quiz",n:"اختبر معلوماتك",d:"أسئلة متنوعة وسريعة",i:"🧩",c:"#ff7ca8",category:"puzzle",init:quizGame},
-{id:"traffic-racing",n:"Traffic Racing",d:"سباق سيارات سريع وسط الطريق",i:"🚘",c:"#e58b5b",category:"racing",embed:"f3ee6674b4ea4579aeefd54d7bf388f0"},
-{id:"racing-go",n:"Racing Go",d:"سباق شوارع برسومات ثلاثية الأبعاد",i:"🏎️",c:"#e9a15d",category:"racing",embed:"5167c5a7d37849d0b3766111500e0146"},
-{id:"road-race-3d",n:"Road Race 3D",d:"تحديات سباق على مسارات مختلفة",i:"🚗",c:"#e58b5b",category:"racing",embed:"361861cb4a054a2eb13f0087013b4f83"},
-{id:"big-bird-racing",n:"Big Bird Racing",d:"سباق طيور ممتع مع أصحابك",i:"🐦",c:"#83b96d",category:"racing",embed:"34396e4038644b2fb4a3315d3a69453d"},
-{id:"shape-transform",n:"Shape Transform",d:"غيّر شكل الشخصية وتجاوز المسارات",i:"🟣",c:"#9c7bff",category:"arcade",embed:"ad1cd79d850e4a678bef640cb51ffa75"},
-{id:"just-right",n:"Just Right",d:"رتّب الأشياء في أماكنها المثالية",i:"🧩",c:"#a68aff",category:"puzzle",embed:"a25ee674ac2742b7a25bb979cc29ea23"},
-{id:"mahjong-classic",n:"Mahjong Classic",d:"طابق القطع وحل اللغز",i:"🀄",c:"#56b99b",category:"puzzle",embed:"5b5499a35d5643b6963fd4f16be3a4cb"},
-{id:"smurfs-cooking",n:"The Smurfs Cooking",d:"حضّر الحلويات والطلبات في المطبخ",i:"🧁",c:"#5baee5",category:"casual",embed:"ec7df258c06147e6a5b2325ee02cf5b3"},
-{id:"yummy-toast",n:"Yummy Toast",d:"حضّر التوست وقدّم الطلبات",i:"🍞",c:"#d99a60",category:"casual",embed:"9cb87bd5379c42dabeae17e8824cd030"},
-{id:"sliding-puzzle",n:"Sliding Puzzle",d:"رتّب الأرقام وافتح مستويات أصعب",i:"🔢",c:"#6ca6dd",category:"puzzle",embed:"99c87a52b50b41e2aade63b067e1a843"},
-{id:"word-jam",n:"Word Jam",d:"صنّف الكلمات واكتشف الروابط",i:"🔤",c:"#73a7dc",category:"puzzle",embed:"b38e851ede3145ed9c9279cf98a71145"},
-{id:"run-now",n:"Run Now",d:"تحديات حركة وألغاز سريعة",i:"🏃",c:"#7ac5a2",category:"arcade",embed:"332805b21f3c4890bb4258477857b0bb"},
-{id:"metro-escape",n:"Metro Escape",d:"اكتشف الأدلة وحل ألغاز الغرفة",i:"🚇",c:"#65a7a0",category:"puzzle",embed:"1e58c5988fb44962a4cd120615d1ca6a"}
-];
+{id:"traffic-racing",n:"Traffic Racing",d:"سباق سريع وسط حركة المرور",i:"🚘",c:"#e58b5b",category:"racing",embed:"f3ee6674b4ea4579aeefd54d7bf388f0"},
+{id:"max-speed",n:"Max Speed",d:"سيارات رياضية وقفزات وتحديات ثلاثية الأبعاد",i:"🏎️",c:"#e9a15d",category:"racing",embed:"48f3d14ced3646b781e256ca7f9bfa30"},
+{id:"road-race-3d",n:"Road Race 3D",d:"سباق ومسارات مليانة تحديات",i:"🚗",c:"#e58b5b",category:"racing",embed:"361861cb4a054a2eb13f0087013b4f83"},
+{id:"pixel-crash-3d",n:"Pixel Crash 3D",d:"قيادة بعالم مكعبات ورسومات ممتعة",i:"🚙",c:"#8e9be8",category:"racing",embed:"fd74263a513045f7b5d1415224cea3b9"},
+{id:"offroad-car-race",n:"Offroad Car Race",d:"اختبر مهارتك على الطرق الوعرة",i:"🚜",c:"#c58a58",category:"racing",embed:"10c802a92daa4b938cc8de6b27913687"},
+{id:"rolling-ball-race",n:"3D Super Rolling Ball Race",d:"وجّه الكرة على مسارات ثلاثية الأبعاد",i:"🔵",c:"#5d9de8",category:"arcade",embed:"c77c8b1ffef242609915d126535b0ca9"},
+{id:"bees-puzzle",n:"BeesPuzzle",d:"ألغاز خلايا النحل بألوان لطيفة",i:"🐝",c:"#e8bd4e",category:"puzzle",embed:"8f4019d2db5c414ea09cc6e2b1b587e4"},
+{id:"just-right",n:"Just Right",d:"رتّب الأشياء في أماكنها الصحيحة",i:"🧩",c:"#a68aff",category:"puzzle",embed:"a25ee674ac2742b7a25bb979cc29ea23"},
+{id:"fruit-match",n:"Fruit Match Juicy Puzzle",d:"طابق الفواكه واجمع النقاط",i:"🍉",c:"#66bd83",category:"puzzle",embed:"f5fa6153725e42e69e4b0de40d2ef9c7"},
+{id:"circuit-master",n:"Circuit Master",d:"وصّل الدوائر وشغّل الأجهزة",i:"⚡",c:"#53c7d0",category:"puzzle",embed:"e90dc6d410f24698b6da64cadbfdc300"},
+{id:"seat-puzzle",n:"That’s My Seat!",d:"حل ألغاز المقاعد بالمنطق والتركيز",i:"💺",c:"#a68aff",category:"puzzle",embed:"e259562925ca4ca2b5392f4f0d7229ea"},
+{id:"guess-drawing",n:"Guess The Drawing",d:"شوف الرسمة وحاول تخمّن المطلوب",i:"🎨",c:"#e78ac7",category:"casual",embed:"30ffb939b2b84062a08df10f07d1dd29"},
+{id:"dream-mania",n:"Dream Mania",d:"طابق 3 عناصر أو أكثر في مغامرة ملونة",i:"🍬",c:"#e78ac7",category:"puzzle",embed:"ff639a87cfdd4eaca9b5f21b97ddd28b"},
+{id:"royal-crown-blast",n:"Royal Crown Blast",d:"فجّر مجموعات الألوان وكمّل المراحل",i:"👑",c:"#e6b94d",category:"puzzle",embed:"3f1f94669400422db98da97674048194"},
+{id:"block-puzzle-king",n:"Block Puzzle King",d:"اسحب القطع واملأ الصفوف والأعمدة",i:"🟦",c:"#6fa9dc",category:"puzzle",embed:"1b57b789f55e4472af1646d75be4decc"},
+{id:"koron-domino",n:"Koron Domino",d:"رتّب قطع الدومينو وصمّم سلسلة متصلة",i:"🁣",c:"#56b99b",category:"puzzle",embed:"58e671f8cd11405e8f120644844c5af1"},
+{id:"way-down",n:"Way Down",d:"تحديات توازن ومسارات ملونة",i:"🟠",c:"#d99a60",category:"arcade",embed:"f06edff73eee4241a2aafa3318725e4b"},
+{id:"acox",n:"Acox",d:"اقفز واجمع البلورات وافتح البوابة",i:"💎",c:"#7b9df0",category:"adventure",embed:"6aaca36de3234d57a7337c9fbdac8e36"}
+];;
 const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),vt=$(document,'#vt'),grid=$(document,'#grid');
 let stop=null;
 function renderHome(){
