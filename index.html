@@ -264,36 +264,11 @@ function quizGame(el){
 }
 
 /* ---------- كتالوج الألعاب ---------- */
-const games=[
-{id:"traffic-racing",n:"Traffic Racing",d:"سباق سريع وسط حركة المرور",i:"🚘",c:"#e58b5b",category:"racing",embed:"f3ee6674b4ea4579aeefd54d7bf388f0"},
-{id:"max-speed",n:"Max Speed",d:"سيارات رياضية وقفزات وتحديات ثلاثية الأبعاد",i:"🏎️",c:"#e9a15d",category:"racing",embed:"48f3d14ced3646b781e256ca7f9bfa30"},
-{id:"road-race-3d",n:"Road Race 3D",d:"سباق ومسارات مليانة تحديات",i:"🚗",c:"#e58b5b",category:"racing",embed:"361861cb4a054a2eb13f0087013b4f83"},
-{id:"pixel-crash-3d",n:"Pixel Crash 3D",d:"قيادة بعالم مكعبات ورسومات ممتعة",i:"🚙",c:"#8e9be8",category:"racing",embed:"fd74263a513045f7b5d1415224cea3b9"},
-{id:"offroad-car-race",n:"Offroad Car Race",d:"اختبر مهارتك على الطرق الوعرة",i:"🚜",c:"#c58a58",category:"racing",embed:"10c802a92daa4b938cc8de6b27913687"},
-{id:"rolling-ball-race",n:"3D Super Rolling Ball Race",d:"وجّه الكرة على مسارات ثلاثية الأبعاد",i:"🔵",c:"#5d9de8",category:"arcade",embed:"c77c8b1ffef242609915d126535b0ca9"},
-{id:"bees-puzzle",n:"BeesPuzzle",d:"ألغاز خلايا النحل بألوان لطيفة",i:"🐝",c:"#e8bd4e",category:"puzzle",embed:"8f4019d2db5c414ea09cc6e2b1b587e4"},
-{id:"just-right",n:"Just Right",d:"رتّب الأشياء في أماكنها الصحيحة",i:"🧩",c:"#a68aff",category:"puzzle",embed:"a25ee674ac2742b7a25bb979cc29ea23"},
-{id:"fruit-match",n:"Fruit Match Juicy Puzzle",d:"طابق الفواكه واجمع النقاط",i:"🍉",c:"#66bd83",category:"puzzle",embed:"f5fa6153725e42e69e4b0de40d2ef9c7"},
-{id:"circuit-master",n:"Circuit Master",d:"وصّل الدوائر وشغّل الأجهزة",i:"⚡",c:"#53c7d0",category:"puzzle",embed:"e90dc6d410f24698b6da64cadbfdc300"},
-{id:"seat-puzzle",n:"That’s My Seat!",d:"حل ألغاز المقاعد بالمنطق والتركيز",i:"💺",c:"#a68aff",category:"puzzle",embed:"e259562925ca4ca2b5392f4f0d7229ea"},
-{id:"guess-drawing",n:"Guess The Drawing",d:"شوف الرسمة وحاول تخمّن المطلوب",i:"🎨",c:"#e78ac7",category:"casual",embed:"30ffb939b2b84062a08df10f07d1dd29"},
-{id:"dream-mania",n:"Dream Mania",d:"طابق 3 عناصر أو أكثر في مغامرة ملونة",i:"🍬",c:"#e78ac7",category:"puzzle",embed:"ff639a87cfdd4eaca9b5f21b97ddd28b"},
-{id:"royal-crown-blast",n:"Royal Crown Blast",d:"فجّر مجموعات الألوان وكمّل المراحل",i:"👑",c:"#e6b94d",category:"puzzle",embed:"3f1f94669400422db98da97674048194"},
-{id:"block-puzzle-king",n:"Block Puzzle King",d:"اسحب القطع واملأ الصفوف والأعمدة",i:"🟦",c:"#6fa9dc",category:"puzzle",embed:"1b57b789f55e4472af1646d75be4decc"},
-{id:"koron-domino",n:"Koron Domino",d:"رتّب قطع الدومينو وصمّم سلسلة متصلة",i:"🁣",c:"#56b99b",category:"puzzle",embed:"58e671f8cd11405e8f120644844c5af1"},
-{id:"way-down",n:"Way Down",d:"تحديات توازن ومسارات ملونة",i:"🟠",c:"#d99a60",category:"arcade",embed:"f06edff73eee4241a2aafa3318725e4b"},
-{id:"acox",n:"Acox",d:"اقفز واجمع البلورات وافتح البوابة",i:"💎",c:"#7b9df0",category:"adventure",embed:"6aaca36de3234d57a7337c9fbdac8e36"}
-];;
+const games=[];;
 const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),vt=$(document,'#vt'),grid=$(document,'#grid');
 let stop=null;
 function renderHome(){
-  grid.innerHTML=games.map(g=>{const b=g.k&&get(g.k);
-    const category=g.category||'arcade';
-    const tag=({puzzle:'ألغاز',classic:'كلاسيك',strategy:'استراتيجية',casual:'خفيفة',arcade:'أركيد',board:'لوحية',racing:'سباق',sports:'رياضة',word:'كلمات'})[category]||'لعبة';
-    return `<article class="card" data-game="${g.id}" data-category="${category}" style="--c:${g.c}">
-      <div class="ic" aria-hidden="true"><span>${g.i}</span><small class="tag">${tag}</small></div>
-      <div class="card-info"><div class="card-copy"><b>${g.n}</b><span>${g.d}</span>${b&&+b?`<small>أفضل نتيجة: ${b}${g.u}</small>`:''}</div>
-      <a class="play" href="#${g.id}" aria-label="العب ${g.n}">▶</a></div></article>`}).join('');
+  grid.innerHTML='';
   filterGameCards();
 }
 function filterGameCards(){
@@ -307,7 +282,7 @@ function filterGameCards(){
     if(!card.hidden)shown++;
   });
   let empty=document.getElementById('noGames');
-  if(!empty){empty=document.createElement('p');empty.id='noGames';empty.textContent='ملقيناش ألعاب مطابقة لبحثك.';empty.style.cssText='text-align:center;color:var(--muted);padding:24px';grid.after(empty)}
+  if(!empty){empty=document.createElement('p');empty.id='noGames';empty.textContent=games.length?'ملقيناش ألعاب مطابقة لبحثك.':'مفيش ألعاب مضافة حاليًا. واجهة GAME ZONE جاهزة لإضافة الألعاب لاحقًا.';empty.style.cssText='text-align:center;color:var(--muted);padding:24px';grid.after(empty)}
   empty.hidden=shown>0;
 }
 document.getElementById('gameSearch')?.addEventListener('input',filterGameCards);
