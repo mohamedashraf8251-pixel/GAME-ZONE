@@ -221,18 +221,62 @@ function g2048(el){
   return()=>document.removeEventListener('keydown',key);
 }
 
+
+/* ---------- ألعاب إضافية ---------- */
+function reactionGame(el){
+  el.innerHTML='<div class="game-box"><h3>اختبار سرعة رد الفعل ⚡</h3><p id="rxMsg">اضغط ابدأ، واستنى اللون الأخضر ثم اضغط بأسرع ما تقدر.</p><div id="rxPad" style="height:190px;border-radius:18px;background:#34384f;display:grid;place-items:center;font-size:24px;font-weight:800;cursor:pointer;margin:18px 0">جاهز؟</div><button class="primary" id="rxStart">ابدأ الاختبار</button><p>أفضل وقت: <b id="rxBest">--</b></p></div>';
+  const pad=el.querySelector('#rxPad'),msg=el.querySelector('#rxMsg'),start=el.querySelector('#rxStart'),best=el.querySelector('#rxBest');
+  let state='idle',timer=null,go=0;
+  best.textContent=localStorage.getItem('gz_reaction')?localStorage.getItem('gz_reaction')+' ms':'--';
+  function begin(){clearTimeout(timer);state='wait';pad.style.background='#b94b55';pad.textContent='استنى اللون الأخضر...';msg.textContent='ممنوع الضغط بدري!';start.disabled=true;timer=setTimeout(()=>{state='go';go=performance.now();pad.style.background='#25a66a';pad.textContent='اضغط الآن!';msg.textContent='يلا بسرعة!'},1200+Math.random()*3000)}
+  start.onclick=begin;
+  pad.onclick=()=>{if(state==='wait'){clearTimeout(timer);state='idle';pad.style.background='#34384f';pad.textContent='بدري أوي!';msg.textContent='ضغطت قبل الإشارة. جرّب تاني.';start.disabled=false}else if(state==='go'){const ms=Math.round(performance.now()-go);state='done';pad.style.background='#34384f';pad.textContent=ms+' ms';msg.textContent='نتيجتك: '+ms+' مللي ثانية';const old=Number(localStorage.getItem('gz_reaction'))||99999;if(ms<old){localStorage.setItem('gz_reaction',ms);best.textContent=ms+' ms'}start.disabled=false}};
+  return()=>clearTimeout(timer);
+}
+function whackGame(el){
+  el.innerHTML='<div class="game-box"><h3>اضرب الهدف 🎯</h3><p>اجمع أكبر عدد من النقاط خلال 30 ثانية.</p><div style="display:flex;justify-content:space-between;margin:12px 0"><b>النقاط: <span id="whScore">0</span></b><b>الوقت: <span id="whTime">30</span></b></div><div id="whGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"></div><button class="primary" id="whStart" style="margin-top:16px">ابدأ الجولة</button><p id="whMsg"></p></div>';
+  const grid=el.querySelector('#whGrid'),scoreEl=el.querySelector('#whScore'),timeEl=el.querySelector('#whTime'),btn=el.querySelector('#whStart'),msg=el.querySelector('#whMsg');
+  let score=0,left=30,active=-1,clock=null,mover=null;
+  grid.innerHTML=Array.from({length:9},(_,i)=>'<button data-i="'+i+'" style="height:86px;border:0;border-radius:14px;background:#252a43;font-size:30px;cursor:pointer">·</button>').join('');
+  const cells=[...grid.children];
+  function move(){cells.forEach(c=>c.textContent='·');active=Math.floor(Math.random()*9);cells[active].textContent='🎯'}
+  function end(){clearInterval(clock);clearInterval(mover);active=-1;cells.forEach(c=>c.textContent='·');btn.disabled=false;msg.textContent='انتهت الجولة! نتيجتك '+score+' نقطة.';const old=Number(localStorage.getItem('gz_whack'))||0;if(score>old)localStorage.setItem('gz_whack',score)}
+  btn.onclick=()=>{score=0;left=30;scoreEl.textContent=0;timeEl.textContent=30;msg.textContent='';btn.disabled=true;move();mover=setInterval(move,750);clock=setInterval(()=>{left--;timeEl.textContent=left;if(left<=0)end()},1000)};
+  grid.onclick=e=>{const b=e.target.closest('button');if(!b||!btn.disabled)return;const i=Number(b.dataset.i);if(i===active){score++;scoreEl.textContent=score;move()}};
+  return()=>{clearInterval(clock);clearInterval(mover)};
+}
+function rpsGame(el){
+  el.innerHTML='<div class="game-box"><h3>حجر ورقة مقص ✊</h3><p>اختار حركتك والعب ضد الكمبيوتر.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="primary" data-v="حجر">✊ حجر</button><button class="primary" data-v="ورقة">✋ ورقة</button><button class="primary" data-v="مقص">✌️ مقص</button></div><h3 id="rpsResult">اختار وابدأ!</h3><p>أنت: <b id="rpsYou">0</b> | الكمبيوتر: <b id="rpsCpu">0</b></p><button id="rpsReset">تصفير النتيجة</button></div>';
+  let you=0,cpu=0;const result=el.querySelector('#rpsResult');
+  const choices=['حجر','ورقة','مقص'];
+  el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const a=b.dataset.v,c=choices[Math.floor(Math.random()*3)];let t='تعادل!';if(a!==c){if((a==='حجر'&&c==='مقص')||(a==='ورقة'&&c==='حجر')||(a==='مقص'&&c==='ورقة')){you++;t='كسبت الجولة!'}else{cpu++;t='الكمبيوتر كسب الجولة.'}}result.textContent='أنت: '+a+' | الكمبيوتر: '+c+'، '+t;el.querySelector('#rpsYou').textContent=you;el.querySelector('#rpsCpu').textContent=cpu});
+  el.querySelector('#rpsReset').onclick=()=>{you=cpu=0;el.querySelector('#rpsYou').textContent='0';el.querySelector('#rpsCpu').textContent='0';result.textContent='اختار وابدأ!'};
+}
+function quizGame(el){
+  const bank=[['ما عاصمة مصر؟',['القاهرة','الإسكندرية','أسوان'],0],['كم عدد أضلاع المثلث؟',['2','3','4'],1],['ما الكوكب المعروف بالأحمر؟',['الزهرة','المريخ','زحل'],1],['ناتج 8 × 7؟',['54','56','64'],1],['أي حيوان يُلقب بملك الغابة؟',['النمر','الفيل','الأسد'],2],['ما أكبر محيط؟',['الهادئ','الأطلسي','الهندي'],0],['كم دقيقة في الساعة؟',['ต 30','60','90'],1],['ما الغاز الذي تحتاجه النباتات؟',['الأكسجين','ثاني أكسيد الكربون','الهيليوم'],1]];
+  let questions=bank.slice().sort(()=>Math.random()-.5),index=0,score=0;
+  function draw(){if(index>=questions.length){el.innerHTML='<div class="game-box"><h3>خلصت المسابقة! 🏆</h3><p>نتيجتك: '+score+' من '+questions.length+'</p><button class="primary" id="qAgain">العب تاني</button></div>';el.querySelector('#qAgain').onclick=()=>{questions=bank.slice().sort(()=>Math.random()-.5);index=score=0;draw()};const old=Number(localStorage.getItem('gz_quiz'))||0;if(score>old)localStorage.setItem('gz_quiz',score);return}
+  const q=questions[index];el.innerHTML='<div class="game-box"><p>السؤال '+(index+1)+' من '+questions.length+'</p><h3>'+q[0]+'</h3><div id="qOpts" style="display:grid;gap:10px">'+q[1].map((v,i)=>'<button class="primary" data-a="'+i+'">'+v+'</button>').join('')+'</div><p id="qFeedback"></p></div>';
+  el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(el.querySelector('[data-a][disabled]'))return;const ok=Number(b.dataset.a)===q[2];if(ok)score++;el.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);el.querySelector('#qFeedback').textContent=ok?'إجابة صحيحة!':'الإجابة الصحيحة: '+q[1][q[2]];const next=document.createElement('button');next.className='primary';next.textContent='التالي';next.onclick=()=>{index++;draw()};el.querySelector('#qOpts').after(next)})}
+  draw();
+}
+
 /* ---------- الصفحة الرئيسية والتنقل ---------- */
 const games=[
   {id:'xo',n:'إكس أو',d:'العب ضد الكمبيوتر أو صاحبك',i:'⭕',c:'#ff5d73',init:xo},
   {id:'memory',n:'لعبة الذاكرة',d:'لاقي كل البطاقات المتشابهة',i:'🧠',c:'#ffd23f',init:mem,k:'mem',u:' حركة',low:1},
   {id:'snake',n:'الثعبان',d:'كُل وكبّر وابعد عن الحيطة',i:'🐍',c:'#3ddc97',init:snake,k:'snake',u:' نقطة'},
-  {id:'2048',n:'2048',d:'اجمع الأرقام المتشابهة',i:'🔢',c:'#5aa9ff',init:g2048,k:'2048',u:' نقطة'}
+  {id:'2048',n:'2048',d:'اجمع الأرقام المتشابهة',i:'🔢',c:'#5aa9ff',init:g2048,k:'2048',u:' نقطة'},
+  {id:'reaction',n:'اختبار سرعة رد الفعل',d:'اختبر سرعة استجابتك',i:'⚡',c:'#53e4e7',init:reactionGame},
+  {id:'whack',n:'اضرب الهدف',d:'اجمع النقاط قبل انتهاء الوقت',i:'🎯',c:'#ffb454',init:whackGame},
+  {id:'rps',n:'حجر ورقة مقص',d:'تحدى الكمبيوتر',i:'✊',c:'#b48cff',init:rpsGame},
+  {id:'quiz',n:'اختبر معلوماتك',d:'أسئلة متنوعة وسريعة',i:'🧩',c:'#ff7ca8',init:quizGame}
 ];
 const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),vt=$(document,'#vt'),grid=$(document,'#grid');
 let stop=null;
 function renderHome(){
   grid.innerHTML=games.map(g=>{const b=g.k&&get(g.k);
-    const category=(g.id==='memory'||g.id==='2048')?'puzzle':'classic';
+    const category=(g.id==='memory'||g.id==='2048'||g.id==='quiz')?'puzzle':'classic';
     const tag=category==='puzzle'?'BRAIN':'ARCADE';
     return`<article class="card" data-game="${g.id}" data-category="${category}" style="--c:${g.c}">
       <div class="ic" aria-hidden="true"><span>${g.i}</span><small class="tag">${tag}</small></div>
