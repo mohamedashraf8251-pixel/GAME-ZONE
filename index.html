@@ -53,13 +53,13 @@ canvas{display:block;width:min(100%,360px);aspect-ratio:1;margin:12px auto;backg
       <h1>ادخل إلى<br><span class="gradient">GAME ZONE.</span></h1>
       <p>بوابتك لألعاب المتصفح الجاهزة. اختار من عشرات الألعاب في الألغاز والأركيد والاستراتيجية والألعاب الخفيفة، والعب مباشرة من غير تنزيل.</p>
       <div class="hero-actions"><a class="primary" href="#games">العب الآن <span>↗</span></a><a class="secondary" href="#features">اكتشف المميزات</a></div>
-      <div class="hero-stats"><div><strong>50<span class="gradient">+</span></strong><small>ألعاب أركيد</small></div><i></i><div><strong>∞</strong><small>ساعات من المتعة</small></div><i></i><div><strong>01</strong><small>القاعدة: استمتع</small></div></div>
+      <div class="hero-stats"><div><strong>100<span class="gradient">+</span></strong><small>ألعاب أركيد</small></div><i></i><div><strong>∞</strong><small>ساعات من المتعة</small></div><i></i><div><strong>01</strong><small>القاعدة: استمتع</small></div></div>
     </div>
     <div class="hero-art"><div class="orbit a"></div><div class="orbit b"></div><div class="hero-core"><div class="controller">🎮</div><b>PLAY<br><em>YOUR WAY</em></b></div><div class="chip top">⚡ لعب سريع</div><div class="chip bottom">🏆 اطارد أعلى نتيجة</div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
   </section>
   <section class="ticker"><div><span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦ <span>PLAY</span> ✦ <span>COMPETE</span> ✦ <span>LEVEL UP</span> ✦ <span>REPEAT</span> ✦</div></section>
   <section class="section wrap" id="games">
-    <div class="section-heading"><div><div class="eyebrow"><span class="dash"></span> منطقة الألعاب</div><h2>اختار <span class="gradient">لعبتك.</span></h2><p>ألعاب HTML5 جاهزة بتشتغل داخل الموقع. اختار لعبتك وابدأ فورًا.</p></div><div class="game-tools"><label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="ابحث عن لعبة..."></label><select class="filter" id="gameFilter" aria-label="تصفية الألعاب"><option value="all">كل الألعاب</option><option value="puzzle">ألغاز</option><option value="classic">كلاسيك</option><option value="strategy">استراتيجية</option><option value="casual">خفيفة</option><option value="arcade">أركيد</option></select></div></div>
+    <div class="section-heading"><div><div class="eyebrow"><span class="dash"></span> منطقة الألعاب</div><h2>اختار <span class="gradient">لعبتك.</span></h2><p>ألعاب HTML5 جاهزة بتشتغل داخل الموقع. اختار لعبتك وابدأ فورًا.</p></div><div class="game-tools"><label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="ابحث عن لعبة..."></label><select class="filter" id="gameFilter" aria-label="تصفية الألعاب"><option value="all">كل الألعاب</option><option value="puzzle">ألغاز</option><option value="classic">كلاسيك</option><option value="strategy">استراتيجية</option><option value="casual">خفيفة</option><option value="arcade">أركيد</option><option value="card">ورق</option><option value="simulation">محاكاة</option><option value="idle">تطوير</option></select></div></div>
     <div class="grid" id="grid"></div>
   </section>
   <section class="feature-band" id="features"><div class="wrap feature-inner"><div class="feature-copy"><div class="eyebrow"><span class="dash"></span> ليه GAME ZONE؟</div><h2>استراحة صغيرة.<br><span class="gradient">انتصار كبير.</span></h2><p>ألعاب خفيفة وسريعة للحظات اللي بين كل حاجة والتانية. افتح الموقع من الموبايل أو الكمبيوتر والعب فورًا.</p></div><div class="feature-list"><div class="feature-item"><span>⚡</span><div><b>العب فورًا</b><p>افتح اللعبة وابدأ على طول، من غير تحميل.</p></div></div><div class="feature-item"><span>🎯</span><div><b>حطّم رقمك</b><p>أفضل نتائجك بتتحفظ على نفس الجهاز.</p></div></div><div class="feature-item"><span>📱</span><div><b>على كل الشاشات</b><p>تجربة مناسبة للموبايل والكمبيوتر.</p></div></div></div></div></section>
@@ -274,70 +274,36 @@ function embedGame(el,g){
   el.querySelector('#gameFullscreen').onclick=()=>{if(frame.requestFullscreen)frame.requestFullscreen();else window.open(g.url,'_blank','noopener')};
 }
 /* ---------- الصفحة الرئيسية والتنقل ---------- */
-const catalog=[
-['snake','الثعبان الكلاسيكي','اجمع النقاط وكبّر الثعبان','🐍','#3ddc97','classic','snake'],
-['2048','2048 جالاكسي','ادمج الأرقام للوصول إلى 2048','🔢','#5aa9ff','puzzle','2048'],
-['tetris','تتريس','رتّب القطع وامنع امتلاء اللوحة','🧱','#9b8cff','classic','tetris'],
-['pong','بونج','تحدى الخصم في لعبة الأركيد الكلاسيكية','🏓','#53e4e7','classic','pong'],
-['brick-breaker','تكسير الطوب','اكسر كل الطوب بالكرة','🧱','#ffb454','arcade','brick-breaker'],
-['t-rex','عدّاء الديناصور','اقفز فوق العقبات واجمع المسافة','🦖','#a3d977','arcade','t-rex'],
-['flappy-wings','فلاپي وينجز','حافظ على الطيران وتفادى الحواجز','🐦','#74c9ff','arcade','flappy-wings'],
-['ball-catch','التقط الكرات','التقط كل كرة في السلة المطابقة','🏀','#ff9d69','casual','ball-catch'],
-['dessert-blast','انفجار الحلويات','طابق الحلويات واصنع كومبوهات','🍩','#ff7ca8','casual','dessert-blast'],
-['catch-turkey','التقط الأهداف','تحرك بين المسارات واجمع النقاط','🦃','#c9a16b','casual','catch-turkey'],
-['whack-a-mole','اضرب الخلد','اختبر سرعتك في لعبة الخلد','🐹','#e5bb62','casual','whack-a-mole'],
-['reaction-time','سرعة رد الفعل','اختبر سرعة استجابتك','⚡','#53e4e7','casual','reaction-time'],
-['bubble-pop','فرقع الفقاعات','اجمع الألوان المتشابهة','🫧','#66c8ff','casual','bubble-pop'],
-['bubble-shooter','فقاعات الألوان','طابق ثلاث فقاعات أو أكثر','🔵','#8b9bff','arcade','bubble-shooter'],
-['block-blast','بلوك بلاست','رتّب القطع وامسح الصفوف','🟪','#9c83ff','puzzle','block-blast'],
-['parking-jam','زحمة الركن','حرّك السيارات وافتح الطريق','🚗','#ff9d69','puzzle','parking-jam'],
-['bounce-bot','نطّة روبوت','ساعد الروبوت يوصل للهدف','🤖','#72d6d0','arcade','bounce-bot'],
-['tangle-master','فك التشابك','فك الخيوط من غير تقاطع','🧶','#e59ac9','puzzle','tangle-master'],
-['sudoku','سودوكو','املأ الشبكة بالأرقام الصحيحة','🔢','#70b8ff','puzzle','sudoku'],
-['crossword','كلمات متقاطعة','حل الكلمات من التلميحات','📝','#a58bff','puzzle','crossword'],
-['nonogram','نونوجرام','اكشف الصورة باستخدام الأرقام','🧩','#69d8c7','puzzle','nonogram'],
-['jigsaw-puzzle','تركيب الصور','ركّب القطع لتكتمل الصورة','🧩','#f2a5bd','puzzle','jigsaw-puzzle'],
-['number-match','تطابق الأرقام','اعثر على أزواج الأرقام','🔣','#78b8ff','puzzle','number-match'],
-['unblock-me','افتح الطريق','حرّك القطع لإخراج السيارة','🚙','#e9a96a','puzzle','unblock-me'],
-['pipe-connect','وصل الأنابيب','كوّن مسارًا متصلًا للمياه','🚰','#69c9e7','puzzle','pipe-connect'],
-['flow-connect','وصل الألوان','صل النقاط المتشابهة من غير تقاطع','🔗','#a58bff','puzzle','flow-connect'],
-['word-connections','روابط الكلمات','قسّم الكلمات إلى مجموعات','🔤','#d69be8','puzzle','word-connections'],
-['letter-boxed','صندوق الحروف','كوّن كلمات من الحروف المتاحة','🔠','#72c8b5','puzzle','letter-boxed'],
-['circuit-logic','دوائر منطقية','وصل الدوائر لتشغيل المصابيح','💡','#f2d36d','puzzle','circuit-logic'],
-['fulcrum-balance','توازن ووزن','وازن الكتل باستخدام الفيزياء','⚖️','#8ac6ff','puzzle','fulcrum-balance'],
-['word-puzzle','لغز الكلمات اليومي','كوّن الكلمات من شبكة الحروف','📚','#c49aff','puzzle','word-puzzle'],
-['wordscapes','مناظر الكلمات','كوّن كلمات من مجموعة حروف','🌄','#8ed0a7','puzzle','wordscapes'],
-['chess','الشطرنج','خطط لحركاتك وتحدى الخصم','♟️','#c2b7ff','strategy','chess'],
-['checkers','الداما','اقفز فوق القطع وخطط للفوز','🔴','#ff8f9d','strategy','checkers'],
-['solitaire','سوليتير','رتّب أوراق اللعب بالترتيب','🃏','#81cfae','strategy','solitaire'],
-['reversi','ريفيرسي','حوّل قطع الخصم لصالحك','⚫','#a4b4c8','strategy','reversi'],
-['dots-and-boxes','النقط والمربعات','أغلق المربعات واجمع النقاط','🔲','#8db5ff','strategy','dots-and-boxes'],
-['queens','لغز الملكات','ضع الملكات حسب قواعد اللوحة','👑','#d6b1ff','puzzle','queens'],
-['mahjong-solitaire','ما جونغ','طابق القطع المتاحة لإخلاء اللوحة','🀄','#e8c17c','puzzle','mahjong-solitaire'],
-['sliding-puzzle','اللغز المنزلق','رتّب القطع لتكوين الصورة','🧩','#81c8d6','puzzle','sliding-puzzle'],
-['one-line-puzzle','خط واحد','ارسم مسارًا يمر بكل النقاط','✍️','#b39aff','puzzle','one-line-puzzle'],
-['tic-tac-toe','إكس أو','العب ضد صديق أو الكمبيوتر','⭕','#ff7d91','strategy','tic-tac-toe'],
-['trivia-crack','تحدي المعلومات','اختبر معلوماتك في أسئلة متنوعة','❓','#f4bd65','casual','trivia-crack'],
-['brain-out','فكّر خارج الصندوق','حل ألغازًا غير تقليدية','🧠','#79baff','puzzle','brain-out'],
-['cut-the-rope','اقطع الحبل','وصل الحلوى للشخصية','🍬','#7bd8a7','puzzle','cut-the-rope'],
-['tangram','تانجرام','كوّن أشكالًا باستخدام القطع','🔷','#b39aff','puzzle','tangram'],
-['hex-block','الكتل السداسية','رتّب القطع على شبكة سداسية','⬡','#6bcfd0','puzzle','hex-block'],
-['kitchen-rush','مطبخ سريع','حضّر الطلبات في الوقت المناسب','👨‍🍳','#ffad75','casual','kitchen-rush'],
-['physics-draw-puzzle','ارسم وحل','ارسم أشكالًا لحل التحديات','✏️','#9f9aff','puzzle','physics-draw-puzzle'],
-['sand-balls','كرات ورمال','ارسم المسارات لتوجيه الكرات','🏖️','#e8c17c','puzzle','sand-balls'],
-['glyph-quest','مهمة الرموز','طابق الرموز وافتح المراحل','🔮','#a995ff','puzzle','glyph-quest'],
-['stacker','رصّ المكعبات','ابنِ أعلى برج ممكن','🏗️','#7bd5ca','arcade','stacker'],
-['memory-match','اختبار الذاكرة','اقلب البطاقات واعثر على الأزواج','🧠','#f2c76d','puzzle','memory-match'],
-['typing-speed','سرعة الكتابة','اختبر سرعتك ودقتك في الكتابة','⌨️','#7cbcff','casual','typing-speed'],
-['basketball-shoot','تصويب السلة','صوّب الكرة نحو السلة','🏀','#ed9b67','casual','basketball-shoot']
-];
-const games=catalog.map(([id,n,d,i,c,category,slug])=>({id,n,d,i,c,category,url:'https://gamezipper.com/'+slug+'/',init:embedGame}));
+const games=[];
+const categoryColors={puzzle:'#8e83ff',arcade:'#53e4e7',strategy:'#ffbd69',casual:'#ff83ad',card:'#85cfa8',simulation:'#72b8ff',idle:'#b79aff'};
+function loadCatalog(){
+  grid.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:35px">جاري تحميل مكتبة الألعاب...</p>';
+  fetch('https://gamezipper.com/api/games.json')
+    .then(r=>{if(!r.ok)throw new Error('catalog unavailable');return r.json()})
+    .then(items=>{
+      if(!Array.isArray(items)||!items.length)throw new Error('empty catalog');
+      games.splice(0,games.length,...items.filter(x=>x&&x.slug&&x.embedUrl).map(x=>({
+        id:x.slug,n:x.name||x.slug,d:Array.isArray(x.tags)?x.tags.slice(0,2).join(' · '):'العب مباشرة من المتصفح',
+        i:x.emoji||'🎮',c:categoryColors[x.category]||'#9272ff',
+        category:['puzzle','arcade','strategy','casual','card','simulation','idle'].includes(x.category)?x.category:'arcade',
+        url:x.embedUrl,init:embedGame
+      })));
+      const stat=document.querySelector('.hero-stats strong');
+      if(stat)stat.innerHTML=games.length+'<span class="gradient">+</span>';
+      const count=document.querySelector('.hero-stats small');
+      if(count)count.textContent='لعبة جاهزة';
+      renderHome();
+    })
+    .catch(()=>{
+      grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)">تعذر تحميل مكتبة الألعاب الآن. حدّث الصفحة وحاول مرة أخرى.</div>';
+    });
+}
 const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),vt=$(document,'#vt'),grid=$(document,'#grid');
 let stop=null;
 function renderHome(){
   grid.innerHTML=games.map(g=>{const b=g.k&&get(g.k);
-    const category=g.category||'classic';
-    const tag=({puzzle:'PUZZLE',classic:'CLASSIC',strategy:'STRATEGY',casual:'CASUAL',arcade:'ARCADE'})[category]||'GAME';
+    const category=g.category||'arcade';
+    const tag=({puzzle:'PUZZLE',classic:'CLASSIC',strategy:'STRATEGY',casual:'CASUAL',arcade:'ARCADE',card:'CARD',simulation:'SIM',idle:'IDLE'})[category]||'GAME';
     return`<article class="card" data-game="${g.id}" data-category="${category}" style="--c:${g.c}">
       <div class="ic" aria-hidden="true"><span>${g.i}</span><small class="tag">${tag}</small></div>
       <div class="card-info"><div class="card-copy"><b>${g.n}</b><span>${g.d}</span>${b&&+b?`<small>أفضل نتيجة: ${b}${g.u}</small>`:''}</div>
@@ -368,7 +334,7 @@ function route(){
   home.hidden=true;view.hidden=false;vt.textContent=g.n;document.title=g.n+' - GAME ZONE';
   stage.innerHTML='';stop=g.init(stage,g)||null;scrollTo(0,0);
 }
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();loadCatalog();
 
 </script>
 </body>
