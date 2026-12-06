@@ -904,40 +904,56 @@ function slide(el){
 
 /* ---------- كسر الطوب ---------- */
 function breakout(el){
-  const W=360,H=480,PW=76,BW=W/8,BH=18,PY=H-28,CL=['#ff4d8d','#ff8a5c','#ffc83d','#2ee6a6','#4cc3ff'];
-  let best=+get('breakout')||0,px,bx,by,vx,vy,br,sc,lv,st,kd={};
-  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الأرواح: <b id="lv">3</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
-  <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="كسر الطوب"></canvas>
-  <p class="sub">حرّك الماوس أو اسحب بصباعك أو استخدم الأسهم. المسافة أو الضغط لإطلاق الكرة</p><button class="btn" id="r">ابدأ من جديد</button>`;
-  const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lvE=$(el,'#lv');
+  const W=360,H=480,PY=H-28,CL=['#ff4d8d','#ff8a5c','#ffc83d','#2ee6a6','#4cc3ff','#a78bfa'];
+  let best=+get('breakout')||0,px,bx,by,vx,vy,br,sc,life,level,st,kd={},drops=[],pw=76,wideUntil=0,slowUntil=0;
+  el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الأرواح: <b id="lv">3</b></span><span>المستوى: <b id="level">1</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
+  <canvas width="${W}" height="${H}" style="aspect-ratio:3/4;max-width:100%;touch-action:none" aria-label="كسر الطوب"></canvas>
+  <p class="sub">حرّك المضرب بالماوس أو اسحب بصباعك أو استخدم الأسهم. بعض الطوبات تسقط مميزات اجمعها بالمضرب!</p>
+  <p class="msg" id="power">المميزات: 🟦 مضرب أكبر · 🐢 كرة أبطأ · ❤️ حياة إضافية</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lvE=$(el,'#lv'),levE=$(el,'#level'),pwE=$(el,'#power');
   function serve(){st=0;vx=0;vy=0;bx=px;by=PY-8}
-  function reset(){px=W/2;br=[];for(let r=0;r<5;r++)for(let i=0;i<8;i++)br.push({x:i*BW+2,y:50+r*(BH+4),a:1,c:CL[r]});sc=0;lv=3;scE.textContent=0;lvE.textContent=3;serve();draw()}
-  function launch(){if(st===0){st=1;vx=(Math.random()<.5?-1:1)*2.6;vy=-4.6}else if(st>1)reset()}
-  function end(win){if(sc>best){best=sc;set('breakout',best);$(el,'#bs').textContent=best}if(win||sc>=150)confetti()}
+  function makeLevel(){
+    br=[];const rows=Math.min(4+level,9),cols=8,bw=W/cols,bh=17;
+    for(let r=0;r<rows;r++)for(let i=0;i<cols;i++){
+      if(level>2&&Math.random()<.10)continue;
+      const tough=level>=3&&r<Math.floor(rows/2)?2:1;
+      br.push({x:i*bw+2,y:45+r*(bh+4),w:bw-4,h:bh,hp:tough,max:tough,c:CL[(r+level-1)%CL.length],drop:Math.random()<.22});
+    }
+    drops=[];serve();levE.textContent=level;
+  }
+  function reset(){px=W/2;sc=0;life=3;level=1;pw=76;wideUntil=slowUntil=0;scE.textContent=0;lvE.textContent=3;pwE.textContent='المميزات: 🟦 مضرب أكبر · 🐢 كرة أبطأ · ❤️ حياة إضافية';makeLevel();draw()}
+  function launch(){if(st===0){st=1;const speed=4.4+level*.22;vx=(Math.random()<.5?-1:1)*speed*.58;vy=-speed}else if(st===2||st===3)reset()}
+  function power(type){if(type==='wide'){pw=118;wideUntil=Date.now()+9000;pwE.textContent='🟦 المضرب أكبر لمدة 9 ثواني!'}else if(type==='slow'){slowUntil=Date.now()+8000;pwE.textContent='🐢 الكرة أبطأ لمدة 8 ثواني!'}else{life=Math.min(5,life+1);lvE.textContent=life;pwE.textContent='❤️ حصلت على حياة إضافية!'}}
+  function finish(){if(sc>best){best=sc;set('breakout',best);$(el,'#bs').textContent=best}}
   function tick(){
     if(kd.ArrowLeft||kd.a)px-=6;if(kd.ArrowRight||kd.d)px+=6;
-    px=Math.max(PW/2,Math.min(W-PW/2,px));
+    px=Math.max(pw/2,Math.min(W-pw/2,px));
+    if(Date.now()>wideUntil)pw=76;
     if(st===0)bx=px;
     if(st===1){
-      bx+=vx;by+=vy;
+      const factor=Date.now()<slowUntil?.68:1;
+      bx+=vx*factor;by+=vy*factor;
       if(bx<6||bx>W-6){vx=-vx;bx=Math.max(6,Math.min(W-6,bx))}
       if(by<6){vy=Math.abs(vy);by=6}
-      if(vy>0&&by+6>=PY&&by<PY+10&&bx>px-PW/2-4&&bx<px+PW/2+4){vy=-Math.abs(vy);vx=(bx-px)/(PW/2)*4.6}
-      for(const b of br){if(b.a&&bx>b.x&&bx<b.x+BW-4&&by>b.y&&by<b.y+BH){b.a=0;vy=-vy;sc+=10;scE.textContent=sc;break}}
-      if(!br.some(b=>b.a)){st=3;end(true)}
-      else if(by>H){lv--;lvE.textContent=lv;if(lv<=0){st=2;end(false)}else serve()}
+      if(vy>0&&by+6>=PY&&by<PY+10&&bx>px-pw/2-4&&bx<px+pw/2+4){vy=-Math.abs(vy);vx=(bx-px)/(pw/2)*4.8}
+      for(const brick of br){if(brick.hp>0&&bx>brick.x&&bx<brick.x+brick.w&&by>brick.y&&by<brick.y+brick.h){brick.hp--;vy=-vy;sc+=10;scE.textContent=sc;if(brick.hp===0&&brick.drop){const types=['wide','slow','life'];drops.push({x:brick.x+brick.w/2,y:brick.y, type:types[Math.random()*types.length|0]})}break}}
+      for(const d of drops){if(!d.got){d.y+=2.4;if(d.y>=PY-4&&d.y<=PY+12&&d.x>px-pw/2-8&&d.x<px+pw/2+8){d.got=true;power(d.type)}}}
+      drops=drops.filter(d=>!d.got&&d.y<H+20);
+      if(!br.some(x=>x.hp>0)){level++;if(level>10){st=3;finish();confetti()}else{makeLevel();st=0;pwE.textContent='مستوى جديد! 🎉 اضغط لإطلاق الكرة'}} 
+      else if(by>H){life--;lvE.textContent=life;if(life<=0){st=2;finish()}else serve()}
     }
     draw();
   }
   function draw(){
     c.fillStyle='#0b1226';c.fillRect(0,0,W,H);
-    br.forEach(b=>{if(b.a){c.fillStyle=b.c;c.beginPath();c.roundRect(b.x,b.y,BW-4,BH,5);c.fill()}});
-    c.fillStyle='#f3f1ff';c.beginPath();c.roundRect(px-PW/2,PY,PW,10,5);c.fill();
+    br.forEach(b=>{if(b.hp>0){c.fillStyle=b.hp===1?b.c:'#fff';c.globalAlpha=b.hp===1?1:.92;c.beginPath();c.roundRect(b.x,b.y,b.w,b.h,4);c.fill();c.globalAlpha=1;if(b.max>1){c.fillStyle='#101a2e';c.font='bold 10px sans-serif';c.textAlign='center';c.fillText('2',b.x+b.w/2,b.y+12)}}});
+    drops.forEach(d=>{c.fillStyle=d.type==='wide'?'#4cc3ff':d.type==='slow'?'#ffc83d':'#ff4d8d';c.beginPath();c.arc(d.x,d.y,10,0,Math.PI*2);c.fill();c.fillStyle='#101a2e';c.font='bold 12px sans-serif';c.textAlign='center';c.fillText(d.type==='wide'?'↔':d.type==='slow'?'🐢':'♥',d.x,d.y+4)});
+    c.fillStyle='#f3f1ff';c.beginPath();c.roundRect(px-pw/2,PY,pw,10,5);c.fill();
     c.fillStyle='#ffc83d';c.beginPath();c.arc(bx,by,6,0,7);c.fill();
-    c.fillStyle='#fff';c.textAlign='center';c.font="700 20px Tajawal,sans-serif";
-    if(st===0)c.fillText('اضغط للإطلاق',W/2,H/2+60);
-    if(st===2)c.fillText('خلصت الأرواح! اضغط للإعادة',W/2,H/2+60);
-    if(st===3)c.fillText('كسبت! اضغط للإعادة',W/2,H/2+60);
+    c.fillStyle='#fff';c.textAlign='center';c.font='700 18px Tajawal,sans-serif';
+    if(st===0)c.fillText(level===1?'اضغط لإطلاق الكرة':'المستوى '+level+' · اضغط للإطلاق',W/2,H/2+70);
+    if(st===2)c.fillText('انتهت الأرواح! اضغط للإعادة',W/2,H/2+70);
+    if(st===3)c.fillText('أسطوري! أنهيت 10 مستويات 🎉',W/2,H/2+70);
   }
   const mv=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*W};
   cv.addEventListener('pointermove',mv);
@@ -945,8 +961,7 @@ function breakout(el){
   const kdn=e=>{if(e.key===' '){e.preventDefault();launch()}else if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){e.preventDefault();kd[e.key]=1}};
   const kup=e=>{kd[e.key]=0};
   document.addEventListener('keydown',kdn);document.addEventListener('keyup',kup);
-  const t=setInterval(tick,1000/60);
-  $(el,'#r').onclick=reset;reset();
+  const t=setInterval(tick,1000/60);$(el,'#r').onclick=reset;reset();
   return()=>{clearInterval(t);document.removeEventListener('keydown',kdn);document.removeEventListener('keyup',kup)};
 }
 
