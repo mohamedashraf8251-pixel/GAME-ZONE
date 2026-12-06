@@ -986,13 +986,13 @@ function hang(el){
   L.forEach(l=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>pick(l);kb.append(b);kbs[l]=b});
   const norm=x=>x.replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
   function render(){
-    hw.innerHTML='';[...w].forEach(l=>{const sp=document.createElement('span');sp.textContent=got.has(l)||over&&!got.has(l)&&wrong>=6?l:'';if(over&&wrong>=6&&!got.has(l))sp.style.color='var(--pink)';hw.append(sp)});
+    hw.innerHTML='';[...w].forEach(l=>{if(l===' '){const gap=document.createElement('span');gap.className='word-gap';gap.textContent=' ';gap.setAttribute('aria-hidden','true');hw.append(gap);return}const sp=document.createElement('span');sp.textContent=got.has(l)||over&&!got.has(l)&&wrong>=6?l:'';if(over&&wrong>=6&&!got.has(l))sp.style.color='var(--pink)';hw.append(sp)});
     $(el,'#lv').textContent='❤️'.repeat(6-wrong)+'🖤'.repeat(wrong);$(el,'#st').textContent=streak;
   }
   function pick(l){
     if(over||got.has(l)||kbs[l].disabled)return;
     kbs[l].disabled=true;
-    if(w.includes(l)){got.add(l);if([...w].every(x=>got.has(x))){over=true;streak++;m.textContent='برافو! الكلمة '+w;if(streak>best){best=streak;set('hang',best);$(el,'#bs').textContent=best}confetti()}}
+    if(w.includes(l)){got.add(l);if([...w].filter(x=>x!==' ').every(x=>got.has(x))){over=true;streak++;m.textContent='برافو! الكلمة '+w;if(streak>best){best=streak;set('hang',best);$(el,'#bs').textContent=best}confetti()}}
     else{wrong++;if(wrong>=6){over=true;streak=0;m.textContent='خسرت! الكلمة كانت '+w}}
     render();
   }
@@ -1005,9 +1005,9 @@ function hang(el){
     if(over)return;
     if(hs===0){hs=1;$(el,'#hint').textContent='💡 '+cl;$(el,'#hn').textContent='اكشف حرف (بتخسر روح)';return}
     if(wrong>=5){m.textContent='أرواحك مش كفاية للتلميح ده';return}
-    const r=[...new Set([...w])].filter(x=>!got.has(x));if(!r.length)return;
+    const r=[...new Set([...w].filter(x=>x!==' '))].filter(x=>!got.has(x));if(!r.length)return;
     const l=r[Math.random()*r.length|0];wrong++;kbs[l].disabled=true;got.add(l);m.textContent='';
-    if([...w].every(x=>got.has(x))){over=true;streak++;m.textContent='برافو! الكلمة '+w;if(streak>best){best=streak;set('hang',best);$(el,'#bs').textContent=best}confetti()}
+    if([...w].filter(x=>x!==' ').every(x=>got.has(x))){over=true;streak++;m.textContent='برافو! الكلمة '+w;if(streak>best){best=streak;set('hang',best);$(el,'#bs').textContent=best}confetti()}
     render();
   };
   const key=e=>{const l=norm(e.key);if(L.includes(l))pick(l)};
