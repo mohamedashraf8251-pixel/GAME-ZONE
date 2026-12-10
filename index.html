@@ -199,6 +199,23 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
 .stage{user-select:none;-webkit-user-select:none}
 .stage input{user-select:text;-webkit-user-select:text}
 .bar .seg button{padding:4px 12px;font-size:13px}
+
+/* GAME ZONE universal game upgrade */
+.game-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:10px 12px;border:1px solid var(--bd);border-radius:18px;background:rgba(8,5,15,.48)}
+.game-tools .gt-left,.game-tools .gt-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.game-tools button{border:1px solid var(--bd);background:var(--cell);color:var(--ink);border-radius:11px;padding:7px 11px;font:700 13px 'Tajawal',sans-serif;cursor:pointer}
+.game-tools button:hover{background:var(--glass2);border-color:var(--violet)}
+.game-tools .gt-xp{font-size:12px;color:var(--mut);font-weight:800}
+.game-tools .gt-xp b{color:#d8b4fe;font-size:15px}
+.game-tools .gt-progress{width:72px;height:6px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden;display:inline-block;vertical-align:middle}
+.game-tools .gt-progress i{display:block;height:100%;background:linear-gradient(90deg,#7e22ce,#d8b4fe);width:0}
+.daily-card{margin:18px 0 26px;padding:18px 20px;border:1px solid rgba(168,85,247,.38);border-radius:22px;background:linear-gradient(120deg,rgba(88,28,135,.34),rgba(12,8,22,.85));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.daily-card p{color:var(--mut);font-size:14px;margin-top:3px}
+.daily-card .daily-play{border:0;border-radius:13px;padding:10px 18px;background:linear-gradient(120deg,#7e22ce,#c084fc);color:white;font:800 14px 'Tajawal',sans-serif;cursor:pointer}
+.game-toast{position:fixed;z-index:300;bottom:22px;left:50%;transform:translateX(-50%);padding:11px 18px;border:1px solid rgba(216,180,254,.4);border-radius:14px;background:#170b25;color:#f7f2ff;font-weight:800;box-shadow:0 12px 40px #0008;animation:gtin .25s ease}
+@keyframes gtin{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@media(max-width:650px){.game-tools{justify-content:center}.game-tools .gt-left,.game-tools .gt-right{justify-content:center}.daily-card{align-items:flex-start}}
+
 </style>
 </head>
 <body>
@@ -219,6 +236,7 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
       <div><b id="st-plays">0</b><span>مرات اللعب</span></div>
       <div><b id="st-rec">0</b><span>ألعاب سجّلت فيها رقم</span></div>
     </section>
+    <div id="dailyChallenge"></div>
     <h2 class="sec" id="games">كل الألعاب</h2>
     <div class="chips" id="chips"></div>
     <div id="grid"></div>
@@ -2087,7 +2105,7 @@ const games=[
   {id:'space',n:'حرب الفضاء',d:'دمّر الأعداء وواجه الزعماء واستخدم القنابل.',about:'٥ مستويات تطوير للسلاح، قنابل بتمسح الشاشة، كومبو بيضاعف النقاط، وأعداء بأنواع (غطاسين، تشكيلات، رماة). والزعيم بيغيّر هجومه كل مرة.',i:'🛸',c:'#6366f1',c2:'#0ea5e9',tags:['لاعب واحد','أكشن','أركيد'],init:space,k:'space',u:' نقطة',how:['اسحب بصباعك أو حرّك الماوس عشان تتحرك. النار أوتوماتيك.','💥 القنبلة: زرار الركن أو Space أو B، بتمسح الرصاص وتضرب الكل.','P سلاح أقوى، S درع، B قنبلة، ♥ قلب.','اقتل بسرعة عشان الكومبو يزيد.']}
 ];
 const home=$(document,'#home'),view=$(document,'#view'),stage=$(document,'#stage'),grid=$(document,'#grid'),vinfo=$(document,'#vinfo');
-let stop=null;
+let stop=null,sessionTimer=null,sessionSeconds=0,sessionGame='',soundOn=true,audioCtx=null;
 const CATS=[['أركيد','🕹️'],['ألغاز','🧩'],['ذاكرة وتركيز','🧠'],['سرعة وردود فعل','⚡'],['استراتيجية','♟️'],['حظ وكلمات','🎲'],['أكشن','💥']];
 const CAT={snake:0,flappy:0,tetris:0,breakout:0,pong:0,dodge:0,'2048':1,guess:1,mines:1,slide:1,lights:1,sudoku:1,memory:2,simon:2,colors:2,numbers:2,odd:2,mole:3,reaction:3,math:3,taps:3,xo:4,connect4:4,nim:4,battleship:4,rps:5,hangman:5,hilo:5,scramble:5,royale:6,zombie:6,tanks:6,space:6};
 games.forEach(g=>g.cat=CATS[CAT[g.id]][0]);
@@ -2099,23 +2117,65 @@ function renderHome(){
   grid.innerHTML=CATS.filter(([n])=>!flt||n===flt).map(([n,ic])=>{const l=games.filter(g=>g.cat===n);
     return`<section class="catsec"><h3><span class="ci" aria-hidden="true">${ic}</span>${n}<small>${l.length} ألعاب</small></h3><div class="grid">${l.map(cardHTML).join('')}</div></section>`}).join('');
   $(document,'#st-n').textContent=games.length;$(document,'#st-plays').textContent=plays;$(document,'#st-rec').textContent=rec;
+  const day=Math.floor(Date.now()/86400000),daily=games[(day*17+Math.floor(day/7))%games.length];
+  const done=get('daily_'+day)==='1';
+  $('#dailyChallenge').innerHTML=`<div class="daily-card"><div><b>🏆 تحدي اليوم</b><p>العب ${daily.n} لمدة دقيقة كاملة واكسب 25 XP. ${done?'أنهيت تحدي النهارده، برافو!':'التحدي بيتغير كل يوم.'}</p></div><a class="daily-play" href="#${daily.id}">${done?'العب تاني':'ابدأ التحدي'} ←</a></div>`;
 }
 const chips=$(document,'#chips');
 chips.innerHTML=[['','🎮 الكل'],...CATS.map(([n,ic])=>[n,ic+' '+n])].map(([f,t],k)=>`<button data-f="${f}" class="${k?'':'on'}">${t}</button>`).join('');
 chips.onclick=e=>{const x=e.target.closest('button');if(!x)return;flt=x.dataset.f;chips.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));renderHome()};
 grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')});
+function stopSession(){
+  if(sessionTimer){clearInterval(sessionTimer);sessionTimer=null}
+}
+function gameXP(){return Math.max(0,+get('game_xp')||0)}
+function showGameToast(msg){
+  const t=document.createElement('div');t.className='game-toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);
+}
+function addXP(n){
+  const total=gameXP()+n;set('game_xp',total);
+  const day=Math.floor(Date.now()/86400000);set('daily_'+day,'1');
+  showGameToast('✨ +' + n + ' XP! إجمالي خبرتك ' + total);
+}
+function playTone(freq=520,duration=.07){
+  if(!soundOn)return;
+  try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+}
+function addGameTools(g){
+  const total=gameXP(),level=Math.floor(total/100)+1,progress=total%100;
+  const tools=document.createElement('div');tools.className='game-tools';
+  tools.innerHTML=`<div class="gt-left"><span class="gt-xp">⭐ المستوى <b>${level}</b></span><span class="gt-progress"><i style="width:${progress}%"></i></span><span class="gt-xp">${progress}/100 XP</span></div><div class="gt-right"><button type="button" data-tool="sound">${soundOn?'🔊 الصوت':'🔇 كتم الصوت'}</button><button type="button" data-tool="restart">↻ إعادة</button><button type="button" data-tool="full">⛶ ملء الشاشة</button></div>`;
+  tools.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.tool==='sound'){soundOn=!soundOn;b.textContent=soundOn?'🔊 الصوت':'🔇 كتم الصوت';if(soundOn)playTone(660)}
+    if(b.dataset.tool==='restart'){stopSession();if(stop){stop();stop=null}stage.innerHTML='';stop=g.init(stage)||null;addGameTools(g);startSession(g);showGameToast('بدأنا جولة جديدة!')}
+    if(b.dataset.tool==='full'){if(!document.fullscreenElement){(stage.requestFullscreen||stage.webkitRequestFullscreen)?.call(stage)}else{(document.exitFullscreen||document.webkitExitFullscreen)?.call(document)}}
+  });
+  stage.insertBefore(tools,stage.firstChild);
+}
+function startSession(g){
+  sessionGame=g.id;sessionSeconds=0;stopSession();
+  sessionTimer=setInterval(()=>{
+    sessionSeconds++;
+    const day=Math.floor(Date.now()/86400000);
+    if(sessionSeconds===60&&get('daily_'+day)!=='1')addXP(25);
+    if(sessionSeconds===30&&get('session_'+day+'_'+g.id)!=='1'){set('session_'+day+'_'+g.id,'1');addXP(5)}
+  },1000);
+}
 function route(){
   const g=games.find(x=>x.id===location.hash.slice(1));
+  stopSession();
   if(stop){stop();stop=null}
   if(!g){home.hidden=false;view.hidden=true;document.title='GAME ZONE';renderHome();return}
   home.hidden=true;view.hidden=false;document.title=g.n+' - GAME ZONE';
   set('plays',(+get('plays')||0)+1);
   vinfo.innerHTML=`<div class="ic" style="--c:${g.c};--c2:${g.c2}" aria-hidden="true">${g.i}</div><h2>${g.n}</h2><div class="tags"><em>${g.cat}</em></div><p>${g.about}</p><h3>طريقة اللعب</h3><ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol><h3>ألعاب تانية</h3><div class="more">${games.filter(x=>x!==g).map(x=>`<a href="#${x.id}">${x.i} ${x.n}</a>`).join('')}</div>`;
-  stage.innerHTML='';stop=g.init(stage)||null;scrollTo(0,0);
+  stage.innerHTML='';stop=g.init(stage)||null;addGameTools(g);startSession(g);scrollTo(0,0);
 }
 const th=$(document,'#theme'),paint=()=>th.textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️';
 th.onclick=()=>{const n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;set('theme',n);paint()};
 paint();
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.stage button,.stage .btn,.stage input'))playTone(430,.045)},{passive:true});
 $(document,'#cta').onclick=()=>$(document,'#games').scrollIntoView({behavior:'smooth'});
 addEventListener('hashchange',route);route();
 </script>
