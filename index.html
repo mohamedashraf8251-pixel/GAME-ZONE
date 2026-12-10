@@ -355,9 +355,9 @@ function snake(el){
 
 /* ---------- 2048 ---------- */
 function g2048(el){
-  let g,score,best=+get('2048')||0,over;
+  let g,score,best=+get('2048')||0,over,previous=null;
   el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>أفضل نتيجة: <b id="bs">${best}</b></span></div>
-  <div class="b48" id="bd"></div><p class="msg" id="gm"></p><p class="sub">الأسهم أو W A S D، أو اسحب على اللوحة</p><button class="btn" id="gr">لعبة جديدة</button>`;
+  <div class="bar"><span>أعلى بلاطة: <b id="tile">0</b></span><span>الهدف: <b>2048</b></span></div><div class="b48" id="bd"></div><p class="msg" id="gm"></p><div class="rps"><button class="btn" id="undo" disabled>↶ تراجع عن الحركة</button><button class="btn" id="gr">لعبة جديدة</button></div><p class="sub">الأسهم أو W A S D، أو اسحب على اللوحة. تقدر تتراجع عن آخر حركة مرة واحدة.</p>`;
   const bd=$(el,'#bd'),scE=$(el,'#sc'),gm=$(el,'#gm');
   const cells=[...Array(16)].map(()=>{const x=document.createElement('div');bd.append(x);return x});
   const add=()=>{const e=[];g.forEach((v,i)=>v||e.push(i));if(e.length)g[e[Math.random()*e.length|0]]=Math.random()<.9?2:4};
@@ -366,7 +366,7 @@ function g2048(el){
     while(r.length<4)r.push(0);return[r,gain]};
   function render(){
     g.forEach((v,i)=>{const x=cells[i];x.textContent=v||'';x.style.background=v?`hsl(${(Math.log2(v)*34+8)%360} 70% 62%)`:'';x.style.fontSize=v>=1024?'clamp(16px,5.5vw,24px)':''});
-    scE.textContent=score;
+    scE.textContent=score;$('#tile').textContent=Math.max(...g);
   }
   function stuck(){
     if(g.includes(0))return false;
@@ -384,12 +384,13 @@ function g2048(el){
       gain+=gn;
     }
     if(!moved)return;
-    score+=gain;add();render();
+    previous={g:[...g],score};$('#undo').disabled=false;score+=gain;add();render();
     if(score>best){best=score;set('2048',best);$(el,'#bs').textContent=best}
     if(g.includes(2048)&&!gm.textContent){gm.textContent='وصلت لـ 2048! كمّل لو تقدر';confetti()};
     if(stuck()){over=true;gm.textContent='خلصت الحركات. نقاطك '+score}
   }
-  function reset(){g=Array(16).fill(0);score=0;over=false;gm.textContent='';add();add();render()}
+  function reset(){g=Array(16).fill(0);score=0;over=false;previous=null;$('#undo').disabled=true;gm.textContent='';add();add();render()}
+  $('#undo').onclick=()=>{if(!previous)return;g=[...previous.g];score=previous.score;previous=null;over=false;gm.textContent='تم التراجع عن آخر حركة';$('#undo').disabled=true;render()};
   const K={ArrowLeft:0,a:0,ArrowRight:1,d:1,ArrowUp:2,w:2,ArrowDown:3,s:3};
   const key=e=>{if(e.key in K){e.preventDefault();move(K[e.key])}};
   document.addEventListener('keydown',key);
