@@ -723,14 +723,14 @@ function slide(el){
 /* ---------- كسر الطوب ---------- */
 function breakout(el){
   const W=360,H=480,BW=W/8,BH=18,PY=H-28,CL=['#ff4d8d','#ff8a5c','#ffc83d','#2ee6a6','#4cc3ff'];
-  let PW=76,best=+get('breakout')||0,px,balls=[],br,sc,lv,st,kd={},drops=[],wide=0,slow=0,lives=3;
+  let PW=76,best=+get('breakout')||0,px,balls=[],br,sc,lv,st,kd={},drops=[],wide=0,slow=0,lives=3,paused=false;
   el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الأرواح: <b id="life">3</b></span><span>المرحلة: <b id="level">1</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
   <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="كسر الطوب"></canvas>
-  <p class="sub">حرّك المضرب واجمع ⭐ توسعة المضرب، ❄️ تبطيء الكرة، ❤️ حياة، ✚2 حياتين، 🔵 تضاعف الكرات.</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  <p class="sub">حرّك المضرب واجمع ⭐ توسعة المضرب، ❄️ تبطيء الكرة، ❤️ حياة، ✚2 حياتين، 🔵 تضاعف الكرات.</p><div class="rps"><button class="btn" id="pause" type="button">⏸ إيقاف مؤقت</button><button class="btn" id="r" type="button">ابدأ من جديد</button></div>`;
   const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lvE=$(el,'#life'),levelE=$(el,'#level');
   function makeLevel(){br=[];for(let r=0;r<5+Math.min(2,Math.floor((lv-1)/2));r++)for(let i=0;i<8;i++){const hp=1+((r+lv-1)%4===0?Math.min(2,Math.floor((lv-1)/3)):0);br.push({x:i*45+2,y:48+r*22,a:hp,hp,c:CL[(r+lv-1)%CL.length]})}drops=[];levelE.textContent=lv}
   function serve(){st=0;balls=[{x:px,y:PY-8,vx:0,vy:0}]}
-  function reset(){PW=76;wide=slow=0;px=W/2;sc=0;lv=1;st=0;lives=3;makeLevel();scE.textContent=0;lvE.textContent=lives;serve();draw()}
+  function reset(){PW=76;wide=slow=0;px=W/2;sc=0;lv=1;st=0;lives=3;paused=false;$('#pause').textContent='⏸ إيقاف مؤقت';makeLevel();scE.textContent=0;lvE.textContent=lives;serve();draw()}
   function launch(){if(st===0){st=1;balls.forEach((b,i)=>{b.vx=(i%2?-1:1)*2.6;b.vy=-4.6})}else if(st>1)reset()}
   function end(win){if(sc>best){best=sc;set('breakout',best);$(el,'#bs').textContent=best}if(win)confetti()}
   function collect(d){
@@ -741,6 +741,7 @@ function breakout(el){
     else if(d.k==='multi'&&balls.length){const originals=[...balls];originals.forEach((b,i)=>{if(balls.length<12){const ang=(i%2?-.55:.55);balls.push({x:b.x,y:b.y,vx:b.vx*Math.cos(ang)-b.vy*Math.sin(ang),vy:b.vx*Math.sin(ang)+b.vy*Math.cos(ang)})}});showGameToast('🔵 تضاعفت الكرات!')}
   }
   function tick(){
+    if(paused){draw();return}
     if(kd.ArrowLeft||kd.a)px-=6;if(kd.ArrowRight||kd.d)px+=6;
     px=Math.max(PW/2,Math.min(W-PW/2,px));
     if(wide>0)wide--;else PW=76;
@@ -772,15 +773,18 @@ function breakout(el){
     c.fillStyle='#fff';c.textAlign='center';c.font="700 20px Tajawal,sans-serif";
     if(st===0)c.fillText('اضغط للإطلاق',W/2,H/2+60);
     if(st===2)c.fillText('خلصت الأرواح! اضغط للإعادة',W/2,H/2+60);
+    if(paused){c.fillStyle='rgba(3,7,18,.76)';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.font="800 28px Tajawal,sans-serif";c.fillText('⏸ اللعبة متوقفة',W/2,H/2);c.font="15px Tajawal,sans-serif";c.fillText('اضغط متابعة للرجوع للعب',W/2,H/2+30)}
     if(st===3)c.fillText('كسبت! اضغط للإعادة',W/2,H/2+60);
   }
   const mv=e=>{const r=cv.getBoundingClientRect();px=(e.clientX-r.left)/r.width*W};
   cv.addEventListener('pointermove',mv);
-  cv.addEventListener('pointerdown',e=>{e.preventDefault();mv(e);launch()});
-  const kdn=e=>{if(e.key===' '){e.preventDefault();launch()}else if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){e.preventDefault();kd[e.key]=1}};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();if(paused)return;mv(e);launch()});
+  const kdn=e=>{if(e.key===' '){e.preventDefault();if(paused){paused=false;$('#pause').textContent='⏸ إيقاف مؤقت';draw()}else launch()}else if(['ArrowLeft','ArrowRight','a','d'].includes(e.key)){e.preventDefault();kd[e.key]=1}};
   const kup=e=>{kd[e.key]=0};
   document.addEventListener('keydown',kdn);document.addEventListener('keyup',kup);
   const t=setInterval(tick,1000/60);
+  $('#pause').onclick=()=>{if(st!==1&&!paused)return;paused=!paused;$('#pause').textContent=paused?'▶ متابعة':'⏸ إيقاف مؤقت';kd={};draw()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&st===1&&!paused){paused=true;$('#pause').textContent='▶ متابعة';draw()}});
   $(el,'#r').onclick=reset;reset();
   return()=>{clearInterval(t);document.removeEventListener('keydown',kdn);document.removeEventListener('keyup',kup)};
 }
