@@ -711,43 +711,52 @@ function slide(el){
 /* ---------- كسر الطوب ---------- */
 function breakout(el){
   const W=360,H=480,BW=W/8,BH=18,PY=H-28,CL=['#ff4d8d','#ff8a5c','#ffc83d','#2ee6a6','#4cc3ff'];
-  let PW=76,best=+get('breakout')||0,px,bx,by,vx,vy,br,sc,lv,st,kd={},drops=[],wide=0,slow=0;
+  let PW=76,best=+get('breakout')||0,px,balls=[],br,sc,lv,st,kd={},drops=[],wide=0,slow=0,lives=3;
   el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الأرواح: <b id="life">3</b></span><span>المرحلة: <b id="level">1</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
   <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="كسر الطوب"></canvas>
-  <p class="sub">حرّك المضرب واسقط الطوب. اجمع ⭐ توسعة المضرب، ❄️ تبطيء الكرة، ❤️ حياة إضافية.</p><button class="btn" id="r">ابدأ من جديد</button>`;
+  <p class="sub">حرّك المضرب واجمع ⭐ توسعة المضرب، ❄️ تبطيء الكرة، ❤️ حياة، ✚2 حياتين، 🔵 تضاعف الكرات.</p><button class="btn" id="r">ابدأ من جديد</button>`;
   const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lvE=$(el,'#life'),levelE=$(el,'#level');
   function makeLevel(){br=[];for(let r=0;r<5+Math.min(2,Math.floor((lv-1)/2));r++)for(let i=0;i<8;i++){const hp=1+((r+lv-1)%4===0?Math.min(2,Math.floor((lv-1)/3)):0);br.push({x:i*45+2,y:48+r*22,a:hp,hp,c:CL[(r+lv-1)%CL.length]})}drops=[];levelE.textContent=lv}
-  function serve(){st=0;vx=0;vy=0;bx=px;by=PY-8}
-  function reset(){PW=76;wide=slow=0;px=W/2;sc=0;lv=1;st=0;drops=[];makeLevel();scE.textContent=0;lvE.textContent=3;serve();draw()}
-  function launch(){if(st===0){st=1;vx=(Math.random()<.5?-1:1)*2.6;vy=-4.6}else if(st>1)reset()}
+  function serve(){st=0;balls=[{x:px,y:PY-8,vx:0,vy:0}]}
+  function reset(){PW=76;wide=slow=0;px=W/2;sc=0;lv=1;st=0;lives=3;makeLevel();scE.textContent=0;lvE.textContent=lives;serve();draw()}
+  function launch(){if(st===0){st=1;balls.forEach((b,i)=>{b.vx=(i%2?-1:1)*2.6;b.vy=-4.6})}else if(st>1)reset()}
   function end(win){if(sc>best){best=sc;set('breakout',best);$(el,'#bs').textContent=best}if(win)confetti()}
+  function collect(d){
+    if(d.k==='wide'){wide=600;PW=112}
+    else if(d.k==='slow')slow=480;
+    else if(d.k==='life'){lives++;lvE.textContent=lives}
+    else if(d.k==='life2'){lives+=2;lvE.textContent=lives;showGameToast('❤️ +2 أرواح!')}
+    else if(d.k==='multi'&&balls.length){const originals=[...balls];originals.forEach((b,i)=>{if(balls.length<12){const ang=(i%2?-.55:.55);balls.push({x:b.x,y:b.y,vx:b.vx*Math.cos(ang)-b.vy*Math.sin(ang),vy:b.vx*Math.sin(ang)+b.vy*Math.cos(ang)})}});showGameToast('🔵 تضاعفت الكرات!')}
+  }
   function tick(){
     if(kd.ArrowLeft||kd.a)px-=6;if(kd.ArrowRight||kd.d)px+=6;
     px=Math.max(PW/2,Math.min(W-PW/2,px));
     if(wide>0)wide--;else PW=76;
     if(slow>0)slow--;
-    if(st===0)bx=px;
+    if(st===0&&balls[0]){balls[0].x=px;balls[0].y=PY-8}
     if(st===1){
-      bx+=vx*(slow>0?.72:1);by+=vy*(slow>0?.72:1);
-      if(bx<6||bx>W-6){vx=-vx;bx=Math.max(6,Math.min(W-6,bx))}
-      if(by<6){vy=Math.abs(vy);by=6}
-      if(vy>0&&by+6>=PY&&by<PY+10&&bx>px-PW/2-4&&bx<px+PW/2+4){vy=-Math.abs(vy);vx=(bx-px)/(PW/2)*4.6}
-      for(const d of drops){d.y+=2.2;if(d.y>PY-3&&d.y<PY+15&&Math.abs(d.x-px)<PW/2+10){if(d.k==='wide'){wide=600;PW=112}else if(d.k==='slow')slow=480;else{lvE.textContent=++lives;}}}
-      drops=drops.filter(d=>d.y<H+10);
-      for(const b of br){if(b.a&&bx>b.x&&bx<b.x+BW-4&&by>b.y&&by<b.y+BH){b.a--;if(!b.a){sc+=10;scE.textContent=sc;if(sc%50===0)drops.push({x:b.x+BW/2,y:b.y,k:['wide','slow','life'][Math.random()*3|0]})}vy=-vy;break}}
-      if(!br.some(b=>b.a)){lv++;makeLevel();vx*=1.08;vy*=1.08;serve();if(lv>1)showLevel()}
-      else if(by>H){lives--;lvE.textContent=lives;if(lives<=0){st=2;end(false)}else serve()}
+      for(const d of drops){d.y+=2.2;if(d.y>PY-3&&d.y<PY+15&&Math.abs(d.x-px)<PW/2+10){collect(d);d.got=true}}
+      drops=drops.filter(d=>d.y<H+10&&!d.got);
+      for(const ball of balls){
+        ball.x+=ball.vx*(slow>0?.72:1);ball.y+=ball.vy*(slow>0?.72:1);
+        if(ball.x<6||ball.x>W-6){ball.vx=-ball.vx;ball.x=Math.max(6,Math.min(W-6,ball.x))}
+        if(ball.y<6){ball.vy=Math.abs(ball.vy);ball.y=6}
+        if(ball.vy>0&&ball.y+6>=PY&&ball.y<PY+10&&ball.x>px-PW/2-4&&ball.x<px+PW/2+4){ball.vy=-Math.abs(ball.vy);ball.vx=(ball.x-px)/(PW/2)*4.6}
+        for(const b of br){if(b.a&&ball.x>b.x&&ball.x<b.x+BW-4&&ball.y>b.y&&ball.y<b.y+BH){b.a--;if(!b.a){sc+=10;scE.textContent=sc;if(sc%50===0){const types=['wide','slow','life','multi','life2'];drops.push({x:b.x+BW/2,y:b.y,k:types[Math.random()*types.length|0]})}}ball.vy=-ball.vy;break}}
+      }
+      balls=balls.filter(b=>b.y<=H);
+      if(!br.some(b=>b.a)){lv++;makeLevel();balls=[{x:px,y:PY-8,vx:0,vy:0}];st=0;if(lv>1)showLevel()}
+      else if(!balls.length){lives--;lvE.textContent=lives;if(lives<=0){st=2;end(false)}else serve()}
     }
     draw();
   }
-  let lives=3;
   function showLevel(){const old=$(el,'#level');old.textContent=lv+' ✨'}
   function draw(){
     c.fillStyle='#0b1226';c.fillRect(0,0,W,H);
     br.forEach(b=>{if(b.a){c.fillStyle=b.c;c.globalAlpha=.55+.45*b.a/b.hp;c.beginPath();c.roundRect(b.x,b.y,BW-4,BH,5);c.fill();c.globalAlpha=1;if(b.hp>1){c.fillStyle='#fff';c.font='10px sans-serif';c.textAlign='center';c.fillText(b.a,b.x+BW/2-2,b.y+13)}}});
-    drops.forEach(d=>{c.fillStyle=d.k==='wide'?'#facc15':d.k==='slow'?'#67e8f9':'#fb7185';c.beginPath();c.arc(d.x,d.y,9,0,7);c.fill();c.fillStyle='#101a2e';c.font='12px sans-serif';c.textAlign='center';c.fillText(d.k==='wide'?'⭐':d.k==='slow'?'❄':'♥',d.x,d.y+4)});
+    drops.forEach(d=>{const col={wide:'#facc15',slow:'#67e8f9',life:'#fb7185',multi:'#60a5fa',life2:'#f472b6'}[d.k];const icon={wide:'⭐',slow:'❄',life:'♥',multi:'🔵',life2:'+2'}[d.k];c.fillStyle=col;c.beginPath();c.arc(d.x,d.y,10,0,7);c.fill();c.fillStyle='#101a2e';c.font='12px sans-serif';c.textAlign='center';c.fillText(icon,d.x,d.y+4)});
     c.fillStyle='#f3f1ff';c.beginPath();c.roundRect(px-PW/2,PY,PW,10,5);c.fill();
-    c.fillStyle='#ffc83d';c.beginPath();c.arc(bx,by,6,0,7);c.fill();
+    balls.forEach(ball=>{c.fillStyle='#ffc83d';c.beginPath();c.arc(ball.x,ball.y,6,0,7);c.fill()});
     c.fillStyle='#fff';c.textAlign='center';c.font="700 20px Tajawal,sans-serif";
     if(st===0)c.fillText('اضغط للإطلاق',W/2,H/2+60);
     if(st===2)c.fillText('خلصت الأرواح! اضغط للإعادة',W/2,H/2+60);
@@ -760,7 +769,7 @@ function breakout(el){
   const kup=e=>{kd[e.key]=0};
   document.addEventListener('keydown',kdn);document.addEventListener('keyup',kup);
   const t=setInterval(tick,1000/60);
-  $(el,'#r').onclick=()=>{lives=3;reset()};reset();
+  $(el,'#r').onclick=reset;reset();
   return()=>{clearInterval(t);document.removeEventListener('keydown',kdn);document.removeEventListener('keyup',kup)};
 }
 
