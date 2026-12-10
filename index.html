@@ -2134,7 +2134,6 @@ function showGameToast(msg){
 }
 function addXP(n){
   const total=gameXP()+n;set('game_xp',total);
-  const day=Math.floor(Date.now()/86400000);set('daily_'+day,'1');
   showGameToast('✨ +' + n + ' XP! إجمالي خبرتك ' + total);
 }
 function playTone(freq=520,duration=.07){
@@ -2158,7 +2157,7 @@ function startSession(g){
   sessionTimer=setInterval(()=>{
     sessionSeconds++;
     const day=Math.floor(Date.now()/86400000);
-    if(sessionSeconds===60&&get('daily_'+day)!=='1')addXP(25);
+    if(sessionSeconds===60&&get('daily_'+day)!=='1'){set('daily_'+day,'1');addXP(25)}
     if(sessionSeconds===30&&get('session_'+day+'_'+g.id)!=='1'){set('session_'+day+'_'+g.id,'1');addXP(5)}
   },1000);
 }
