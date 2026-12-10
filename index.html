@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ركن اللعب</title>
+<title>GAME ZONE</title>
 <meta name="description" content="ألعاب خفيفة تشتغل على الموبايل والكمبيوتر: إكس أو، الذاكرة، الثعبان، 2048.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,7 +204,7 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="wrap">
-  <nav class="nav"><a class="logo" href="#"><span>🎮</span>ركن اللعب</a><button class="icon-btn" id="theme" aria-label="تبديل الوضع الفاتح والغامق">🌙</button></nav>
+  <nav class="nav"><a class="logo" href="#"><span>🎮</span>GAME ZONE</a><button class="icon-btn" id="theme" aria-label="تبديل الوضع الفاتح والغامق">🌙</button></nav>
   <main id="home">
     <section class="hero">
       <div>
@@ -227,7 +227,7 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:center}
     <a class="back" href="#">الرجوع للألعاب</a>
     <div class="gv"><aside class="info" id="vinfo"></aside><div class="stage" id="stage"></div></div>
   </section>
-  <footer>ركن اللعب · ألعاب مجانية، ونتايجك بتتحفظ على جهازك بس.</footer>
+  <footer>GAME ZONE · ألعاب مجانية، ونتايجك بتتحفظ على جهازك بس.</footer>
 </div>
 <script>
 const get=k=>{try{return localStorage.getItem('gh_'+k)}catch(e){return null}};
@@ -2107,8 +2107,8 @@ grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)
 function route(){
   const g=games.find(x=>x.id===location.hash.slice(1));
   if(stop){stop();stop=null}
-  if(!g){home.hidden=false;view.hidden=true;document.title='ركن اللعب';renderHome();return}
-  home.hidden=true;view.hidden=false;document.title=g.n+' - ركن اللعب';
+  if(!g){home.hidden=false;view.hidden=true;document.title='GAME ZONE';renderHome();return}
+  home.hidden=true;view.hidden=false;document.title=g.n+' - GAME ZONE';
   set('plays',(+get('plays')||0)+1);
   vinfo.innerHTML=`<div class="ic" style="--c:${g.c};--c2:${g.c2}" aria-hidden="true">${g.i}</div><h2>${g.n}</h2><div class="tags"><em>${g.cat}</em></div><p>${g.about}</p><h3>طريقة اللعب</h3><ol>${g.how.map(x=>`<li>${x}</li>`).join('')}</ol><h3>ألعاب تانية</h3><div class="more">${games.filter(x=>x!==g).map(x=>`<a href="#${x.id}">${x.i} ${x.n}</a>`).join('')}</div>`;
   stage.innerHTML='';stop=g.init(stage)||null;scrollTo(0,0);
