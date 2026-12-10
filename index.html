@@ -726,7 +726,7 @@ function breakout(el){
   let PW=76,best=+get('breakout')||0,px,balls=[],br,sc,lv,st,kd={},drops=[],wide=0,slow=0,lives=3,paused=false;
   el.innerHTML=`<div class="bar"><span>النقاط: <b id="sc">0</b></span><span>الأرواح: <b id="life">3</b></span><span>المرحلة: <b id="level">1</b></span><span>أفضل: <b id="bs">${best}</b></span></div>
   <canvas width="${W}" height="${H}" style="aspect-ratio:3/4" aria-label="كسر الطوب"></canvas>
-  <p class="sub">حرّك المضرب واجمع ⭐ توسعة المضرب، ❄️ تبطيء الكرة، ❤️ حياة، ✚2 حياتين، 🔵 تضاعف الكرات.</p><div class="rps"><button class="btn" id="pause" type="button">⏸ إيقاف مؤقت</button><button class="btn" id="r" type="button">ابدأ من جديد</button></div>`;
+  <p class="sub">حرّك المضرب واجمع ⭐ توسعة المضرب، ❄️ تبطيء الكرة، ❤️ حياة إضافية، 🟣 +2 كرات، 🔵 تضاعف الكرات.</p><div class="rps"><button class="btn" id="pause" type="button">⏸ إيقاف مؤقت</button><button class="btn" id="r" type="button">ابدأ من جديد</button></div>`;
   const cv=$(el,'canvas'),c=cv.getContext('2d'),scE=$(el,'#sc'),lvE=$(el,'#life'),levelE=$(el,'#level');
   function makeLevel(){br=[];for(let r=0;r<5+Math.min(2,Math.floor((lv-1)/2));r++)for(let i=0;i<8;i++){const hp=1+((r+lv-1)%4===0?Math.min(2,Math.floor((lv-1)/3)):0);br.push({x:i*45+2,y:48+r*22,a:hp,hp,c:CL[(r+lv-1)%CL.length]})}drops=[];levelE.textContent=lv}
   function serve(){st=0;balls=[{x:px,y:PY-8,vx:0,vy:0}]}
@@ -737,7 +737,7 @@ function breakout(el){
     if(d.k==='wide'){wide=600;PW=112}
     else if(d.k==='slow')slow=480;
     else if(d.k==='life'){lives++;lvE.textContent=lives}
-    else if(d.k==='life2'){lives+=2;lvE.textContent=lives;showGameToast('❤️ +2 أرواح!')}
+    else if(d.k==='extra2'&&balls.length){const src=balls[0];for(let i=0;i<2;i++){const ang=i===0?-.42:.42;balls.push({x:src.x,y:src.y,vx:src.vx*Math.cos(ang)-src.vy*Math.sin(ang),vy:src.vx*Math.sin(ang)+src.vy*Math.cos(ang)})}showGameToast('🟣 +2 كرات جديدة!')}
     else if(d.k==='multi'&&balls.length){const originals=[...balls];originals.forEach((b,i)=>{if(balls.length<12){const ang=(i%2?-.55:.55);balls.push({x:b.x,y:b.y,vx:b.vx*Math.cos(ang)-b.vy*Math.sin(ang),vy:b.vx*Math.sin(ang)+b.vy*Math.cos(ang)})}});showGameToast('🔵 تضاعفت الكرات!')}
   }
   function tick(){
@@ -755,7 +755,7 @@ function breakout(el){
         if(ball.x<6||ball.x>W-6){ball.vx=-ball.vx;ball.x=Math.max(6,Math.min(W-6,ball.x))}
         if(ball.y<6){ball.vy=Math.abs(ball.vy);ball.y=6}
         if(ball.vy>0&&ball.y+6>=PY&&ball.y<PY+10&&ball.x>px-PW/2-4&&ball.x<px+PW/2+4){ball.vy=-Math.abs(ball.vy);ball.vx=(ball.x-px)/(PW/2)*4.6}
-        for(const b of br){if(b.a&&ball.x>b.x&&ball.x<b.x+BW-4&&ball.y>b.y&&ball.y<b.y+BH){b.a--;if(!b.a){sc+=10;scE.textContent=sc;if(sc%50===0){const types=['wide','slow','life','multi','life2'];drops.push({x:b.x+BW/2,y:b.y,k:types[Math.random()*types.length|0]})}}ball.vy=-ball.vy;break}}
+        for(const b of br){if(b.a&&ball.x>b.x&&ball.x<b.x+BW-4&&ball.y>b.y&&ball.y<b.y+BH){b.a--;if(!b.a){sc+=10;scE.textContent=sc;if(sc%50===0){const types=['wide','slow','life','multi','extra2'];drops.push({x:b.x+BW/2,y:b.y,k:types[Math.random()*types.length|0]})}}ball.vy=-ball.vy;break}}
       }
       balls=balls.filter(b=>b.y<=H);
       if(!br.some(b=>b.a)){lv++;makeLevel();balls=[{x:px,y:PY-8,vx:0,vy:0}];st=0;if(lv>1)showLevel()}
@@ -767,7 +767,7 @@ function breakout(el){
   function draw(){
     c.fillStyle='#0b1226';c.fillRect(0,0,W,H);
     br.forEach(b=>{if(b.a){c.fillStyle=b.c;c.globalAlpha=.55+.45*b.a/b.hp;c.beginPath();c.roundRect(b.x,b.y,BW-4,BH,5);c.fill();c.globalAlpha=1;if(b.hp>1){c.fillStyle='#fff';c.font='10px sans-serif';c.textAlign='center';c.fillText(b.a,b.x+BW/2-2,b.y+13)}}});
-    drops.forEach(d=>{const col={wide:'#facc15',slow:'#67e8f9',life:'#fb7185',multi:'#60a5fa',life2:'#f472b6'}[d.k];const icon={wide:'⭐',slow:'❄',life:'♥',multi:'🔵',life2:'+2'}[d.k];c.fillStyle=col;c.beginPath();c.arc(d.x,d.y,10,0,7);c.fill();c.fillStyle='#101a2e';c.font='12px sans-serif';c.textAlign='center';c.fillText(icon,d.x,d.y+4)});
+    drops.forEach(d=>{const col={wide:'#facc15',slow:'#67e8f9',life:'#fb7185',multi:'#60a5fa',extra2:'#c084fc'}[d.k];const icon={wide:'⭐',slow:'❄',life:'♥',multi:'🔵',extra2:'+2'}[d.k];c.fillStyle=col;c.beginPath();c.arc(d.x,d.y,10,0,7);c.fill();c.fillStyle='#101a2e';c.font='12px sans-serif';c.textAlign='center';c.fillText(icon,d.x,d.y+4)});
     c.fillStyle='#f3f1ff';c.beginPath();c.roundRect(px-PW/2,PY,PW,10,5);c.fill();
     balls.forEach(ball=>{c.fillStyle='#ffc83d';c.beginPath();c.arc(ball.x,ball.y,6,0,7);c.fill()});
     c.fillStyle='#fff';c.textAlign='center';c.font="700 20px Tajawal,sans-serif";
